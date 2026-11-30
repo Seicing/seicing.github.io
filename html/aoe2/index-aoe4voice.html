@@ -49,6 +49,10 @@
         height: auto;
         display: block;
     }
+
+    #aasb {
+        filter: grayscale(100%) brightness(0.55) contrast(0.9);
+    }
 </style>
 </head>
 
@@ -90,7 +94,8 @@
                         <div style="clear: both;">&nbsp;</div>
                         <div class="entry"><div id="lavipage" page="45"></div>
 点击对应文明的兵种来进入对应语音页面<br>
-不可能完成所有的语音，但是会尽可能收集现有已知的语音<br>
+灰色：检测到已知语音台词，但未实际制作页面<br>
+留空台词：台词待补充<br>
 <br>
 <div class="civ-voice-row">
     <div class="civ-flag">
@@ -134,8 +139,8 @@
     </div>
     <div class="civ-units">
         <a href="https://seicing.com/html/aoe2/voiceaoe4/hre_knight.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士.png"></a>
-        <a href="https://seicing.com/html/aoe2/voiceaoe4/hre_landsknecht.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/国土佣仆.png"></a>
         <a href="https://seicing.com/html/aoe2/voiceaoe4/hre_handcannoneer.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火枪兵.png"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/hre_landsknecht.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/国土佣仆.png"></a>
     </div>
 </div>
 
@@ -145,7 +150,9 @@
         <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/CivIcon-English.png">
     </div>
     <div class="civ-units">
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/eng_villager.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/村民.png" id="aasb"></a>
         <a href="https://seicing.com/html/aoe2/voiceaoe4/eng_archer.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/步弓手.png"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/eng_knight.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士.png" id="aasb"></a>
     </div>
 </div>
 <div class="civ-voice-row">
@@ -154,6 +161,7 @@
     </div>
     <div class="civ-units">
         <a href="https://seicing.com/html/aoe2/voiceaoe4/mon_knight.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士.png"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/mon_khan.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/汗.png" id="aasb"></a>
     </div>
 </div>
 <div class="civ-voice-row">
@@ -170,6 +178,7 @@
         <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/CivIcon-French.png">
     </div>
     <div class="civ-units">
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/fre_scout.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/侦察兵.png" id="aasb"></a>
         <a href="https://seicing.com/html/aoe2/voiceaoe4/fre_knight.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士.png"></a>
     </div>
 </div>
@@ -180,7 +189,9 @@
         <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/CivIcon-Rus.png">
     </div>
     <div class="civ-units">
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/rus_manatarms.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/武士.png" id="aasb"></a>
         <a href="https://seicing.com/html/aoe2/voiceaoe4/rus_handcannoneer.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火枪兵.png"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/rus_knight.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士.png" id="aasb"></a>
     </div>
 </div>
 
@@ -190,6 +201,8 @@
         <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/CivIcon-Ottomans.png">
     </div>
     <div class="civ-units">
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/ott_horseman.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑手.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/ott_knight.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士.png" id="aasb"></a>
         <a href="https://seicing.com/html/aoe2/voiceaoe4/ott_handcannoneer.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火枪兵.png"></a>
     </div>
 </div>
@@ -209,16 +222,50 @@
         <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/CivIcon-Byzantines.png">
     </div>
     <div class="civ-units">
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_villager.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/村民.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_scout.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/侦察兵.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_monk.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/僧侣.png" id="aasb"></a>
+
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_spearman.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/长矛兵.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_manatarms.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/武士.png" id="aasb"></a>
+
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_horseman.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑手.png" id="aasb"></a>
         <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_knight.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士.png"></a>
+
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_archer.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/步弓手.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_crossbowman.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/弩手.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_handcannoneer.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火枪兵.png"
+                id="aasb"></a>
+
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_ram.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/攻城锤.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_springald.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/扭力弩炮.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_fishingboat.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/渔船.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_transportship.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/运输船.png"
+                id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_archership.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/箭船.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_fireship.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/爆破船.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/byz_warship.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/战船.png" id="aasb"></a>
     </div>
 </div>
+
+
 <div class="civ-voice-row">
     <div class="civ-flag">
         <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/CivIcon-Japanese.png">
     </div>
     <div class="civ-units">
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/jpn_scout.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/侦察兵.png" id="aasb"></a>
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/jpn_monk.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/僧侣.png" id="aasb"></a>
+
         <a href="https://seicing.com/html/aoe2/voiceaoe4/jpn_manatarms.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/武士.png"></a>
+
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/jpn_knight.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士.png" id="aasb"></a>
+
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/jpn_archer.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/步弓手.png" id="aasb"></a>
         <a href="https://seicing.com/html/aoe2/voiceaoe4/jpn_handcannoneer.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火枪兵.png"></a>
+
+        <a href="https://seicing.com/html/aoe2/voiceaoe4/jpn_onnabugeisa.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/女武艺者.png"
+                id="aasb"></a>
         <a href="https://seicing.com/html/aoe2/voiceaoe4/jpn_ozutsu.html"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大筒兵.png"></a>
     </div>
 </div>
