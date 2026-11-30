@@ -1,16 +1,59 @@
-﻿<!DOCTYPE html>
-<html>
+﻿<meta charset="UTF-8" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
-    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
-    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
-    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<!--Title-->
+
+<!--Content-->
+<div id="lavipage" page="33"></div>
+
+<div id="aoe4page">
+    <div class="civ-selector">
+        <a id="greButton0" @click.prevent="showCiv('gre')"><img src="$res/3fatcatpool/aoem/civgre.png"></a>
+        <a id="norButton0" @click.prevent="showCiv('nor')"><img src="$res/3fatcatpool/aoem/civnor.png"></a>
+        <a id="egyButton0" @click.prevent="showCiv('egy')"><img src="$res/3fatcatpool/aoem/civegy.png"></a>
+        <a id="atlButton0" @click.prevent="showCiv('atl')"><img src="$res/3fatcatpool/aoem/civatl.png"></a>
+        <a id="chiButton0" @click.prevent="showCiv('chi')"><img src="$res/3fatcatpool/aoem/civchi.png"></a>
+        <a id="jpnButton0" @click.prevent="showCiv('jpn')"><img src="$res/3fatcatpool/aoem/civjpn.png"></a>
+        <a id="aztButton0" @click.prevent="showCiv('azt')"><img src="$res/3fatcatpool/aoem/civazt.png"></a>
+    </div>
+    <div :id="`${civ}Text0`" style="text-align:left;">
+        <table id="customers2" width="780px">
+            <tr v-for="sec in sections" :key="sec">
+                <td class="bcF5F8FA" style="width:50px">{{ sec }}</td>
+                <td style="text-align:left;">
+                    <div style="display: flex; flex-wrap: wrap; border: 0; align-items: flex-start;">
+                        <table v-for="unit in civItems.filter(i => i.section === sec)" :key="unit.name"
+                            style="border-collapse:collapse">
+                            <tr>
+                                <td width="48px" height="48px" style="border:0;">
+                                    <a :href="`${unit.link}.html?civ=${unit.civ}`">
+                                        <img :src="`$res/3fatcatpool/aoem/tech/${unit.img}.png`" width="48px">
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="48px" style="border:0;text-align:center">
+                                    <a :href="`${unit.link}.html?civ=${unit.civ}`" class="special-link">{{ unit.name
+                                        }}</a>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+
+<!--List-->
+
+<!--Bottom-->
+<a href="$html/index.html"><b>返回上一页</b></a>
+
+<!--Head-->
 <title data-pagefind-meta="title">神话时代 单位</title>
-<link href="https://seicing.com/css/table_dnfclass.css" media="screen" rel="stylesheet" type="text/css">
-<link href="https://seicing.com/css/table.css" rel="stylesheet" type="text/css" media="screen" />
+<link href="$css/table_dnfclass.css" media="screen" rel="stylesheet" type="text/css">
+<link href="$css/table.css" rel="stylesheet" type="text/css" media="screen" />
 <style>
     #customers2 {
         border-collapse: collapse;
@@ -38,115 +81,20 @@
         width: 40px !important
     }
 </style>
-<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"> </script>
-<script type="text/javascript" src="https://seicing.com/js/vue3.js"></script>
+<script type="text/javascript" src="$js/jquery-3.1.1.min.js"> </script>
+<script type="text/javascript" src="$js/vue3.js"></script>
 <script type="text/javascript">
     $(document).ready(function () {
-        $('#sidebar').load('https://seicing.com/js/list/list_aoe.html');
+        $('#sidebar').load('$js/list/list_aoe.html');
     })
 </script>
-</head>
 
-<body id='scroll-2'>
-    <script>
-        (function () {
-            const getCookie = (name) => {
-                const nameEQ = name + "=";
-                const ca = document.cookie.split(';');
-                for (let i = 0; i < ca.length; i++) {
-                    let c = ca[i];
-                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-                }
-                return null;
-            };
-            const theme = getCookie('theme') || 'light';
-            if (theme === 'dark') {
-                document.body.classList.add('theme-dark');
-            }
-        })();
-    </script>
-    <button id="sidebar-toggle-button">☰</button>
-    <button id="back-to-top-button">▲</button>
-    <div id="sidebar-overlay"></div>
-    <div id="wrapper" style="width:1280px ; margin:auto">
-        <div id="wrapper2">
-            <div id="header" class="container">
-                <div id="logo">
-                    <H1>
-                        <span style="color: #FFFFFF">肥猫的秘密基地</span>
-                    </H1>
-                </div>
-            </div>
-            <div id="page">
-                <div id="content">
-                    <div class="post">
-                        <h2 class="title"><a href="#"><b></b></a></h2>
-                        <div style="clear: both;">&nbsp;</div>
-                        <div class="entry"><div id="lavipage" page="33"></div>
-
-<div id="aoe4page">
-    <div class="civ-selector">
-        <a id="greButton0" @click.prevent="showCiv('gre')"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoem/civgre.png"></a>
-        <a id="norButton0" @click.prevent="showCiv('nor')"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoem/civnor.png"></a>
-        <a id="egyButton0" @click.prevent="showCiv('egy')"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoem/civegy.png"></a>
-        <a id="atlButton0" @click.prevent="showCiv('atl')"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoem/civatl.png"></a>
-        <a id="chiButton0" @click.prevent="showCiv('chi')"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoem/civchi.png"></a>
-        <a id="jpnButton0" @click.prevent="showCiv('jpn')"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoem/civjpn.png"></a>
-        <a id="aztButton0" @click.prevent="showCiv('azt')"><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoem/civazt.png"></a>
-    </div>
-    <div :id="`${civ}Text0`" style="text-align:left;">
-        <table id="customers2" width="780px">
-            <tr v-for="sec in sections" :key="sec">
-                <td class="bcF5F8FA" style="width:50px">{{ sec }}</td>
-                <td style="text-align:left;">
-                    <div style="display: flex; flex-wrap: wrap; border: 0; align-items: flex-start;">
-                        <table v-for="unit in civItems.filter(i => i.section === sec)" :key="unit.name"
-                            style="border-collapse:collapse">
-                            <tr>
-                                <td width="48px" height="48px" style="border:0;">
-                                    <a :href="`${unit.link}.html?civ=${unit.civ}`">
-                                        <img :src="`https://data.seicing.com/seicingdepot/3fatcatpool/aoem/tech/${unit.img}.png`" width="48px">
-                                    </a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td width="48px" style="border:0;text-align:center">
-                                    <a :href="`${unit.link}.html?civ=${unit.civ}`" class="special-link">{{ unit.name
-                                        }}</a>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </td>
-            </tr>
-        </table>
-    </div>
-</div>
-</div>
-                    </div>
-                </div>
-                <div id="sidebar" style="position:relative; left:-20px">
-                    
-                </div>
-                <div style="clear: both;">&nbsp;</div>
-                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
-                    
-<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
-                </div>
-                <div style="clear: both;">&nbsp;</div>
-
-            </div>
-
-        </div>
-    </div>
-</body>
-
-<script language="javascript" src="https://seicing.com/js/tech.js" onload="aoetechPoeRush()"></script>
-<script language="javascript" src="https://seicing.com/js/aoe4button.js"></script>
+<!--Tail-->
+<script language="javascript" src="$js/tech.js" onload="aoetechPoeRush()"></script>
+<script language="javascript" src="$js/aoe4button.js"></script>
 <script type="module">
     // 【已修改】更新默认导入的路径
-    import { aoe4list as defaultAoe4List } from "https://seicing.com/js/aoe4civ/aoeMlist_chi.js";
+    import { aoe4list as defaultAoe4List } from "$js/aoe4civ/aoeMlist_chi.js";
 
     const app = Vue.createApp({
         data() {
@@ -184,7 +132,7 @@
                         this.aoe4list = defaultAoe4List;
                     } else {
                         // 【已修改】更新动态导入的路径
-                        const module = await import(`https://seicing.com/js/aoe4civ/aoeMlist_${civ}.js`);
+                        const module = await import(`$js/aoe4civ/aoeMlist_${civ}.js`);
                         this.aoe4list = module.aoe4list;
                     }
                 } catch (error) {
@@ -227,5 +175,3 @@
 
     app.mount("#aoe4page");
 </script>
-
-</html>
