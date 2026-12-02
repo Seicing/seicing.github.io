@@ -1012,7 +1012,7 @@ let ayanami = {
     "集合厅等级2": /*html*/`集合厅等级2<br><img src='https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/集合厅.png' width='20px'>集合厅2级：在集合厅附近建造 6 座军事生产建筑升级到等级2，降低20%集合成本，并增加一次集合次数`,
     "集合厅等级3": /*html*/`集合厅等级3<br><img src='https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/集合厅.png' width='20px'>集合厅3级：在集合厅附近建造 10 座军事生产建筑升级到等级3，再降低20%集合成本(总降低40%)，并增加一次集合次数。这批集合的战士生命值 +20%`,
     "命运之石柯克曼": /*html*/`命运之石柯克曼<br><img src='https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/命运之石.png' width='20px'>命运之石：提前一个时代生产柯克曼`,
-    "三湖瞭望台充能": /*html*/`三湖瞭望台充能<br><img src='https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/三湖瞭望台.png' width='20px'>三湖瞭望台：为集合厅或三湖瞭望台增加 3 次集合冲锋，通过集合获得的战士数量提升 75%`,
+    "三湖瞭望台充能": /*html*/`三湖瞭望台充能<br><img src='https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/三湖瞭望台.png' width='20px'>三湖瞭望台：为集合厅或三湖瞭望台增加 3 次集合次数，通过集合获得的战士数量提升 75%`,
     "敦埃丁降价": /*html*/`敦埃丁降价<br><img src='https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/敦埃丁.png' width='20px'>敦埃丁：火药攻城器械黄金成本 -100 黄金，射程提升 1 格`,
     "圣徒之遗": /*html*/`圣徒之遗<br><img src='https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/爱奥那修道院.png' width='20px'>爱奥那修道院：圣徒之遗可在军事和科技建筑间移动，提升放置建筑 135% 的研究与生产速度`,
     "命运之石返还黄金": /*html*/`命运之石返还黄金<br><img src='https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/命运之石.png' width='20px'>命运之石：在命运之石 10 格范围内建造的建筑物返还 30% 的建造费用为黄金`,
