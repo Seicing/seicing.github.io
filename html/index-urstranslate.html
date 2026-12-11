@@ -1,0 +1,1049 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">乌尔斯文字转写系统</title>
+<link href="https://seicing.com/css/lavibana.css" rel="stylesheet" type="text/css" media="screen" />
+<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"></script>
+<script type="text/javascript" src="https://seicing.com/js/vue3.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro"></script>
+<style>
+    textarea {
+        font-size: 1.25em;
+        width: 100%;
+        height: 150px;
+        resize: vertical;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .button-area {
+        text-align: right;
+        margin-top: 5px;
+    }
+
+    .regbutton {
+        padding: 8px 20px;
+        font-size: 1.2em;
+        cursor: pointer;
+    }
+
+    .result {
+        font-size: 1.25em;
+        margin-top: 20px;
+        border: 1px solid #ccc;
+        padding: 15px;
+        min-height: 60px;
+        word-break: break-all;
+        font-family: 'Tangut', 'Illazurydr', 'Iuire', system-ui;
+    }
+
+    @font-face {
+        font-family: 'Tangut';
+        src: url('https://seicing.com/res/Tangut.ttf');
+        unicode-range: U+17000-187FF;
+    }
+
+    @font-face {
+        font-family: 'Iuire';
+        src: url('https://seicing.com/res/UniHentaiKana-Regular.otf');
+        unicode-range: U+1B001-1B11E;
+    }
+
+    @font-face {
+        font-family: 'Illazurydr';
+        src: url('https://seicing.com/res/Ponomar-Regular.ttf');
+        unicode-range: U+0400-04FF, U+0500-052F;
+    }
+</style>
+</head>
+
+<body id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <button id="back-to-top-button">▲</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="width:1280px ; margin:auto">
+        <div id="wrapper2">
+            <div id="header" class="container">
+                <div id="logo">
+                    <H1>
+                        <span style="color: #FFFFFF">肥猫的秘密基地</span>
+                    </H1>
+                </div>
+            </div>
+            <div id="page">
+                <div id="content">
+                    <div class="post">
+                        <h2 class="title"><a href="#"><b></b></a></h2>
+                        <div style="clear: both;">&nbsp;</div>
+                        <div class="entry">某些字体需要加载，在加载过程中会显示为方块<br>
+<textarea id="input" placeholder="片假名→尤伊字母，汉字→西景文字，拉丁字母→艾特拉塔字母/卡哈扎塔字母(根据开关决定)"></textarea>
+<div class="button-area">
+    <button class="regbutton" onclick="convert()">转换</button>
+</div>
+<div class="switch-area">
+    <label>
+        <input type="checkbox" id="persianMode">
+        拉丁字母→卡哈扎塔字母
+    </label>
+</div>
+<div class="result" id="result"></div>
+<br><br><br>
+一些测试用的文字<br>
+I’m Anastasia, the Divine of the Niederung, I'm curious—are you friend or foe?<br>
+アイム アナスタシア，ザ ディヴァイン オブ ニーデルング，アイム キュリオス——アー ユー フレンド オア フォー？<br>
+<br>
+It is truly hard to believe that you would say something like that, I am really disappointed.<br>
+イット イズ トゥルーリー ハード トゥ ビリーヴ ザット ユー ウッド セイ サムシング ライク ザット，アイム リアリー ディサポインテッド。<br>
+<br>
+Die erste Bürgerpflicht ist, seinem Vaterlande zu dienen. Wir streben danach mit unserem ganzen Wesen, koste es auch
+unser Blut und unsere Ruhe.<br>
+ディー エアステ ビュルガープフリヒト イスト，ザイネム ファーターランデ ツー ディーネン。ヴィア シュトレーベン ダーナーハ ミット ウンゼレム ガンツェン ヴェーゼン，コステ エス アオホ ウンゼア ブルート ウント ウンゼレ
+ルーエ。<br>
+<br>
+xšāyaθiya<br>
+kunshtan al mu<br>
+Airiiθišai ahuruu-kāra-ta frāzəθra-tarəθraiti? Raθa asti.<br>
+你那帮乌合之众居然敢挑战世界主宰？真是愚蠢至极。<br>
+<br>
+<button onclick="showRule('PINYIN_RULES')">显示西夏文拼音对应表</button>
+<button onclick="showRule('REPLACE_RULES')">显示变体假名对应表</button>
+<button onclick="showRule('GOTHIC_RULES')">显示哥特字母对应表</button>
+<button onclick="showRule('PERSIAN_RULES')">显示古波斯楔形字母对应表</button>
+<pre id="ruleOutput" style="display:none;
+font-family: 'Tangut','Illazurydr', 'Iuire', system-ui;
+border:1px solid #ccc;
+padding:10px;
+margin-top:10px;"></pre></div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:relative; left:-20px">
+                    <b>
+    <a id="bigfonter" style="color:#857E6E;cursor:pointer;">大字体</a>
+    <a id="darkmoder" style="color:#857E6E;cursor:pointer;">夜间模式</a>
+</b>
+<br><br>
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
+                    
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<script id="pinyin_rules">
+    const REPLACE_RULES = {
+        "ア": "𛀄",
+        "イ": "𛀆",
+        "ウ": "𛀍",
+        "ヴ": "𛀍",
+        "エ": "𛀒",
+        "オ": "𛀔",
+
+        "カ": "𛀙",
+        "キ": "𛀦",
+        "ク": "𛀬",
+        "ケ": "𛀶",
+        "コ": "𛀻",
+
+        "ガ": "𛀜",
+        "ギ": "𛀥",
+        "グ": "𛀰",
+        "ゲ": "𛀵",
+        "ゴ": "𛀹",
+
+        "サ": "𛀿",
+        "シ": "𛁅",
+        "ス": "𛁑",
+        "セ": "𛁒",
+        "ソ": "𛁛",
+
+        "ザ": "𛁂",
+        "ジ": "𛁄",
+        "ズ": "𛁏",
+        "ゼ": "𛁓",
+        "ゾ": "𛁝",
+
+        "タ": "𛁠",
+        "チ": "𛁢",
+        "ツ": "𛁪",
+        "テ": "𛁮",
+        "ト": "𛁷",
+
+        "ダ": "𛁟",
+        "ヂ": "𛁦",
+        "ヅ": "𛁭",
+        "デ": "𛁵",
+        "ド": "𛁽",
+
+        "ナ": "𛁿",
+        "ニ": "𛂌",
+        "ヌ": "𛂑",
+        "ネ": "𛂒",
+        "ノ": "𛂙",
+
+        "ハ": "𛂦",
+        "ヒ": "𛂪",
+        "フ": "𛂰",
+        "ヘ": "𛂹",
+        "ホ": "𛃀",
+
+        "バ": "𛂡",
+        "ビ": "𛂯",
+        "ブ": "𛂲",
+        "ベ": "𛂷",
+        "ボ": "𛂼",
+
+        "パ": "𛂨",
+        "ピ": "𛂬",
+        "プ": "𛂱",
+        "ペ": "𛂶",
+        "ポ": "𛂿",
+
+        "マ": "𛃄",
+        "ミ": "𛃉",
+        "ム": "𛃒",
+        "メ": "𛃔",
+        "モ": "𛃘",
+
+        "ヤ": "𛃡",
+        "ユ": "𛃤",
+        "ヨ": "𛃫",
+
+        "ラ": "𛃰",
+        "リ": "𛃶",
+        "ル": "𛃻",
+        "レ": "𛃿",
+        "ロ": "𛄃",
+
+        "ワ": "𛄊",
+        "ヰ": "𛄑",
+        "ヱ": "𛄓",
+        "ヲ": "𛄖",
+
+        "ン": "𛄞",
+        "ァ": "𛀄",
+        "ィ": "𛀆",
+        "ゥ": "𛀍",
+        "ェ": "𛀒",
+        "ォ": "𛀔",
+        "ャ": "𛃡",
+        "ュ": "𛃤",
+        "ョ": "𛃫",
+        "ヮ": "𛄊",
+        "ッ": "𛁪",
+        "ー": "",
+    };
+
+    const GOTHIC_RULES = {
+        "th": "𐌸",
+        "hw": "𐍈",
+        "gw": "𐍈",
+        "kw": "𐍈",
+        "kh": "𐌷",
+        "þ": "𐌸",
+        "a": "𐌰",
+        "b": "𐌱",
+        "c": "𐌺",
+        "g": "𐌲",
+        "d": "𐌳",
+        "e": "𐌴",
+        "q": "𐌵",
+        "z": "𐌶",
+        "h": "𐌷",
+        "i": "𐌹",
+        "k": "𐌺",
+        "l": "𐌻",
+        "m": "𐌼",
+        "n": "𐌽",
+        "j": "𐌾",
+        "u": "𐌿",
+        "v": "𐍅",
+        "y": "𐌹",
+        "p": "𐍀",
+        "r": "𐍂",
+        "s": "𐍃",
+        "t": "𐍄",
+        "w": "𐍅",
+        "f": "𐍆",
+        "x": "𐍇",
+        "o": "𐍉"
+    };
+
+    const PERSIAN_RULES = {
+        "θa": "𐎰",
+        "θi": "𐎰",
+        "θu": "𐎰",
+        "tha": "𐎰",
+        "thi": "𐎰",
+        "thu": "𐎰",
+        "θ": "𐎰",
+        "th": "𐎰",
+
+        "ša": "𐏁",
+        "ši": "𐏁",
+        "šu": "𐏁",
+        "sha": "𐏁",
+        "shi": "𐏁",
+        "shu": "𐏁",
+        "š": "𐏁",
+        "sh": "𐏁",
+
+        "ça": "𐏂",
+        "çi": "𐏂",
+        "çu": "𐏂",
+        "tsa": "𐏂",
+        "tsi": "𐏂",
+        "tsu": "𐏂",
+        "ç": "𐏂",
+        "ts": "𐏂",
+
+        "ka": "𐎣",
+        "ki": "𐎣𐎡",
+        "ku": "𐎤",
+        "k": "𐎣",
+
+        "xa": "𐎧",
+        "xi": "𐎧",
+        "xu": "𐎧",
+        "x": "𐎧",
+
+        "ga": "𐎥",
+        "gi": "𐎥𐎡",
+        "gu": "𐎦",
+        "g": "𐎥",
+
+        "ca": "𐎨",
+        "ci": "𐎨",
+        "cu": "𐎨",
+        "c": "𐎨",
+
+        "ja": "𐎩",
+        "ji": "𐎪",
+        "ju": "𐎩𐎢",
+        "j": "𐎩",
+
+        "ta": "𐎫",
+        "ti": "𐎫",
+        "tu": "𐎬",
+        "t": "𐎫",
+
+        "da": "𐎭",
+        "di": "𐎮",
+        "du": "𐎯",
+        "d": "𐎭",
+
+        "pa": "𐎱",
+        "pi": "𐎱",
+        "pu": "𐎱",
+        "p": "𐎱",
+
+        "fa": "𐎳",
+        "fi": "𐎳",
+        "fu": "𐎳",
+        "f": "𐎳",
+
+        "ba": "𐎲",
+        "bi": "𐎲",
+        "bu": "𐎲",
+        "b": "𐎲",
+
+        "na": "𐎴",
+        "ni": "𐎴",
+        "nu": "𐎵",
+        "n": "𐎴",
+
+        "ma": "𐎶",
+        "mi": "𐎷",
+        "mu": "𐎸",
+        "m": "𐎶",
+
+        "ya": "𐎹",
+        "yi": "𐎹",
+        "yu": "𐎹",
+        "y": "𐎹",
+
+        "va": "𐎺",
+        "vi": "𐎺",
+        "vu": "𐎺𐎢",
+        "v": "𐎺",
+
+        "ra": "𐎼",
+        "ri": "𐎼",
+        "ru": "𐎽",
+        "r": "𐎼",
+
+        "la": "𐎾",
+        "li": "𐎾",
+        "lu": "𐎾",
+        "l": "𐎾",
+
+        "sa": "𐎿",
+        "si": "𐎿",
+        "su": "𐎿",
+        "s": "𐎿",
+
+        "za": "𐏀",
+        "zi": "𐏀",
+        "zu": "𐏀",
+        "z": "𐏀",
+
+        "ha": "𐏃",
+        "hi": "𐏃",
+        "hu": "𐏃",
+        "h": "𐏃",
+
+        "a": "𐎠",
+        "i": "𐎡",
+        "u": "𐎢",
+        "ā": "𐎠",
+        "ī": "𐎡",
+        "ū": "𐎢",
+
+        "e": "𐎡",
+        "ē": "𐎡",
+        "ə": "𐎡",
+        "o": "𐎢",
+        "ü": "𐎢",
+
+        "q": "𐎨",
+        "ḥ": "𐏃",
+        "ṣ": "𐏁",
+        "w": "𐎢",
+    };
+
+    const PINYIN_RULES = {
+        "匈": "𗪌", // kjwɨ̱r 匈奴
+        "州": "𗍁", // we 城、州
+
+        "a": "𗠝", // ˑja 阿
+        "ai": "𗙟", // ge̱j 愛艾哀
+        "an": "𗑹", // ã 安庵
+        "ang": "𗑹", // ã 安庵
+        "ao": "𗸖", // ga̱ 閼嚣奡敖
+        "e": "𘍞", // ˑiọ 訛
+        "en": "𘚬", // ɣẽ 恩
+        "eng": "𘚬", // ɣẽ 恩
+        "er": "𗗚", // ŋjow 鵝
+        "ei": "𗗉", // ŋwej 嵬
+        "ou": "𘕪", // ɣew 漚嚎哀歐
+        "o": "𗊖", //ˑo 酒
+
+        "ba": "𘊿", // pja 爸
+        "bai": "𗥻", // phie 白
+        "ban": "𗼬",// bã 纏繞，音坂
+        "bang": "𗼬",// bã 纏繞，音坂
+        "bao": "𘐬",// bo 勃拔
+        "bei": "𗈽", // pe 北
+        "ben": "𗥲", // pẽ 本朋
+        "beng": "𗥲", // pẽ 本朋
+        "bi": "𗢪", // pji 壁裨鼻畢秘比
+        "bian": "𗪶", // pe̱r 邊
+        "biao": "𗃫", // pjiw 表
+        "bie": "𘉓", // bja 别
+        "bin": "𗬡", // bjĩ 頻
+        "bing": "𘋛", // bjɨj 并
+        "bo": "𗿋", // bo 孵
+        "bu": "𗦵", // pə 不
+
+        "pa": "𘄒",  // pa 般
+        "pai": "𗥻", // phie 白
+        "pan": "𗼞", // phjã 潘
+        "pang": "𘜌", // phjow 胖
+        "pao": "𘜊", // phjar 抛
+        "pei": "𗏲", // phej 沛裴
+        "pen": "𗥲", // pẽ 本朋
+        "peng": "𗥲", // pẽ 本朋
+        "pi": "𗻀", // bie 毗
+        "pian": "𗪶", // pe̱r 邊
+        "piao": "𗃫", // pjiw 表
+        "pie": "𗁶", // phji̱j 撇
+        "pin": "𗙚", // phjĩ 憑頻
+        "ping": "𗦮", // phjij 平瓶病
+        "po": "𗀫", // pho̱ 破
+        "pu": "𗩙", // phu 普葡鋪
+
+        "ma": "𗓚", // ma 抹
+        "mai": "𗼭", // miej 孟猛埋賣
+        "man": "𗏵", // mja  嘛末摩麽謨莫曼
+        "mang": "𗼯", // mo 摩蒙莽
+        "mao": "𘁑", // bio̱ 貓
+        "mei": "𗀵", // mej 梅
+        "men": "𗐺", // mẽ 門
+        "meng": "𗼳", // miej 孟猛埋賣
+        "mi": "𗳣", // bji̱ 米眉密迷
+        "mian": "𗓮", // mja 綿咩
+        "miao": "𘁑", // bio̱ 貓
+        "mie": "𘈞", // mji̱j 灭
+        "min": "𗒝", // mjĩ 旻民名閔愍泯
+        "ming": "𗔦", // mjijr 名
+        "mo": "𘖟", // bẹ 墨
+        "mou": "𗮻", // bju 谋
+        "mu": "𘂯", // bo̱ 牡目木
+        "me": "𗶣", // me 妹
+
+        "fa": "𗼽", // wa 伐
+        "fan": "𗏆", // xiwã 凡梵
+        "fang": "𗐐", // xjow 方
+        "fei": "𘋇", // xjwi 飛妃費
+        "fen": "𗞖", // xjwĩ 分
+        "feng": "𗼵", // xjow 房方逢風匈興奉雄
+        "fo": "𘒶", // xwjɨ 佛
+        "fou": "𘒶", // xwjɨ 佛
+        "fu": "𗥑", // xu 富福父服
+
+        "da": "𗍤", // da 達
+        "dai": "𗽆", // tjwa 帶
+        "dan": "𗟓", // tã 丹旦鄲
+        "dang": "𗸰", // tow 黨
+        "dao": "𗯺", // djwar 刀
+        "de": "𗁓", // tə 德得
+        "dei": "𗁓", // tə 德得
+        "den": "𘊽", // thẽ 騰鄧
+        "deng": "𘊽", // thẽ 騰鄧
+        "di": "𗶩", // thji 地
+        "dian": "𘆪", // tja 点
+        "diao": "𗽐", // do̱ 調
+        "die": "𗣠", // djịj 跌
+        "ding": "𗅆", // djɨj 定
+        "diu": "𗽐", // do̱ 調
+        "dong": "𗌃", // tũ. 东董冬
+        "dou": "𗽕", // tụ 都
+        "du": "𗣑", // du 杜奴
+        "duan": "𗌔", // thwã 段
+        "dui": "𗄴", // twe̱ 对堆
+        "dun": "𗽙", // tũ. 東董敦
+        "duo": "𘈪", // tja 怛多哆
+        "dia": "𗣠", // djịj 跌
+
+        "ta": "𘅪",  // ta 答
+        "tai": "𗽜", // thej 臺
+        "tan": "𘞈", // tã 担袋大太胎泰
+        "tang": "𗁬", // thow 唐道陀拓桃糖通
+        "tao": "𗣩", // tha 桃道他大
+        "te": "𗲊", // thjɨ 特
+        "teng": "𗝜", // djɨr 藤
+        "ti": "𗱽", // dzjɨ 卽
+        "tian": "𗳏", // thjɨj 廷田天
+        "tiao": "𗽤", // thja̱ 條銚
+        "tie": "𗇊", // thjij 定亭鐡蝶聽
+        "ting": "𗇊", // thjij 定亭鐡蝶聽
+        "tong": "𗁬", // thow 唐道陀拓桃糖通
+        "tou": "𘁢", // thew 頭
+        "tu": "𗽩", // thu 徒度菟吐土
+        "tui": "𘊼", // thwej 腿兌退
+        "tuan": "𗟓", // tã 丹旦鄲 
+        "tun": "𗽙", // tũ. 東董敦
+        "tuo": "𘈛", // thwo 唾
+        "tei": "𘃔", // djɨ 特
+
+        "na": "𗢰", // na 那
+        "nai": "𗨔", // new 奶
+        "nan": "𘂓", // djã 難
+        "nang": "𘑴", // lhowr 囊
+        "nao": "𘟃", // no 腦
+        "ne": "𘈬", // dji̱j 涅
+        "nei": "𘂓", // djã 難
+        "nen": "𗼾", // nẽ 能南
+        "neng": "𘔕", // njij 能
+        "ni": "𗦓", // djɨ 尼
+        "nian": "𘔒", // njij 年念你
+        "niang": "𗌜", // njo̱r 娘
+        "niao": "𗒃", // lja̱ 遼
+        "nie": "𘈬", // dji̱j 涅
+        "nin": "𗙦", // dźjĩ 寧
+        "ning": "𗙦", // dźjĩ 寧
+        "niu": "𗜟", // gji̱w 牛
+        "nong": "𗥡", // lu 露鹿爐農
+        "nou": "𘟃", // no 腦
+        "nuan": "𗾂", // dwã 暖
+        "nuo": "𗩄", // do 諾
+        "nue": "𗕼", // lju 掠
+        "nüe": "𗕼", // lju 掠
+        "nu": "𘊷", // nụ 奴怒
+        "nü": "𗓗", // dźju̱ 女
+
+        "la": "𗒉", // la 拉
+        "lai": "𘅊", // lej 來賴
+        "lan": "𗻅", // lã 兰
+        "lang": "𗓽", // lo 郎
+        "lao": "𘓋", // ljow 牢
+        "le": "𘒤", // le 樂
+        "lei": "𗍧", // lẹ 累
+        "leng": "𗛝", // lhejr 冷
+        "li": "𗚕", // lji 梨藜
+        "lia": "𗊮", // lia 剌
+        "lian": "𘍑", // ljɨj 靈林菱廉
+        "liang": "𗽣", // ljow 量
+        "liao": "𗒃", // lja̱ 遼
+        "lie": "𘛙", // lji 列
+        "lin": "𗙃", // ljĩ 林檁鄰
+        "ling": "𘟀", // ljij 禮麗令
+        "liu": "𘛫", // ljiw 劉柳榴流留琉婁繚
+        "long": "𘔾", // lhowr 龙
+        "lou": "𗜪", // lew 楼
+        "luan": "𗇬", // lwã 亂
+        "lun": "𗙓", // ljwĩ 臨倫琳輪林
+        "luo": "𗥰", // lja 罗
+        "lue": "𗕼", // lju 掠
+        "lüe": "𗕼", // lju 掠
+        "lu": "𗥡", // lu 魯陸盧
+        "lü": "𗵛", // ljụ 呂
+
+        "ga": "𗿵", // ɣa  匣
+        "gai": "𗐍", // kej 盖
+        "gan": "𘑫", // kã 甘
+        "gang": "𗐪", // khjow 亢
+        "gao": "𗔶", // kowr 高
+        "ge": "𗫳", // kier 格
+        "gei": "𗐍", // kej 盖
+        "gen": "𗙙", // kẽ 根梗艮
+        "geng": "𗑌", //kiej 芥更粳庚耕喈
+        "gong": "𘓖", // kow 公翁軍貢工
+        "gou": "𗘆", // kew 狗
+        "gu": "𘝻", // kwo 固孤寇廣國谷古
+        "gua": "𗽝", // kiwa 瓜
+        "guai": "𗘐", // kwej 怪
+        "guan": "𗼐", // kiwã 關
+        "guang": "𗋳", // kwã 管
+        "gui": "𘅧", // kjwi 鬼癸龜貴歸
+        "gun": "𘞬", // ɣwẽ 混
+        "guo": "𗂀", // ko 果光
+
+        "ka": "𗠽", // ka 哥
+        "kai": "𗝖", // khej 開
+        "kan": "𗅘", // khã 坎
+        "kang": "𗑋", // khjow 康
+        "kao": "𗭠", // khã 考
+        "ke": "𗗲", // khiẹ 克
+        "ken": "𗙙", // kẽ 根梗艮
+        "keng": "𗑌", //kiej 芥更粳庚耕喈
+        "kong": "𗥴", // khow 穹空孔
+        "kou": "𗘆", // kew 狗
+        "ku": "𗼼", // khu 庫窟
+        "kua": "𘋑", // kiwa 剩下
+        "kuai": "𗘒", // kwej 會
+        "kuan": "𗼐", // kiwã 關
+        "kuang": "𗋳", // kwã 管
+        "kui": "𗗰", // khjwɨ 葵
+        "kun": "𘞬", // ɣwẽ 混
+        "kuo": "𗦬", // gu 廓交
+
+        "ha": "𗊡", // xa 哈合褐皓闔
+        "hai": "𗃰", // xej 海
+        "han": "𘟑", // xã 汗
+        "hang": "𗫫", // xow 行
+        "hao": "𗊺", // xa 昊
+        "he": "𗦱", // xwa 和
+        "hei": "𗬦", // xew 黑
+        "hen": "𗻟", // xẽ 贺
+        "heng": "𘌴", // xiwəj 横
+        "hong": "𘔘", // xũ 洪和虹鴻弘
+        "hou": "𗺹", // xew 侯呼厚篌後
+        "hu": "𗍀", // ɣu 胡
+        "hua": "𗒆", // xiwa 華花反
+        "huai": "𘌴", // xiwəj 懷獲横淮隗
+        "huan": "𗏆", // xiwã 凡梵
+        "huang": "𘙾", // xow 黃璜皇和 
+        "hui": "𗦃", // xwej 回
+        "hun": "𗹋", // xwẽ 渾
+        "huo": "𗰂", // xwo 活
+
+        "ji": "𘘹", // kjɨ 季
+        "jia": "𗗧",  // kia 加
+        "jian": "𗇹", // kiã 簡
+        "jiang": "𘂡", // tsjwo 将
+        "jiao": "𘋘", // kio 教
+        "jie": "𗋜", // tsja 節癤接
+        "jin": "𗙾", // kiwəj 金
+        "jing": "𘊐", // kjij 結敬雉鷄景荆涇
+        "jiong": "𘓯", // khjow 窮
+        "jiu": "𗹉", // gjow 旧
+        "ju": "𘉿", // tsju 且苴
+        "juan": "𗻃", // kjwa̱ 卷
+        "jue": "𘀁", // kja̱ 決
+        "jun": "𗑪", // kjwĩ 軍郡究
+
+        "qi": "𗒯", // khji 奇錡起騎祗耆企崎卻杞忌靳岐
+        "qia": "𘀳", // khja 恰
+        "qian": "𗣆", // tshja 潜千賤淺錢踐
+        "qiang": "𘔻", // khjo 强
+        "qiao": "𘃭", // khio 巧
+        "qie": "𘀈", // tshjị 竊
+        "qin": "𗍠", // khjĩ 琴禽清頃
+        "qing": "𗓔", // tshjij 清青
+        "qiong": "𘓯", // khjow 窮
+        "qiu": "𗴼", // khjiw 舅求臼毬
+        "qu": "𗻵", // kjụ 菊
+        "quan": "𗪑", // khjwar 圈
+        "que": "𗘊", // tshjwu 鵲
+        "qun": "𗢿", // tshjwĩ 寸
+
+        "xi": "𗪏", //  sji 西息 
+        "xia": "𘒂", // xia 夏下孝
+        "xian": "𗌅", // sjã 先
+        "xiang": "𘏆", // sjọ 相象
+        "xiao": "𗼽", // sew 小簫霄
+        "xie": "𗾥", // sja 泄謝仙先僧
+        "xin": "𗸹", // sjɨ 辛
+        "xing": "𘛭", // sjij 星
+        "xiong": "𗂠", // xjow 雄
+        "xiu": "𘏱", // sew 簫修秀琇
+        "xu": "𗹇", // sjwɨ 恤
+        "xuan": "𗘬", //sjwa 宣修
+        "xue": "𗊴", // sjij 血
+        "xun": "𗓪", // sjwĩ 旬
+
+        "za": "𗺖", // tsa 紫
+        "zai": "𘁦", // tsej 災宰
+        "zan": "𗤕", // tsã 贊
+        "zang": "𗋻", // dzow 奘
+        "zao": "𗊛", // tshew 造
+        "ze": "𗩨", // tsə̣ 則
+        "zei": "𗄂", // tśjwij 這
+        "zen": "𗬌", // zẽ 
+        "zeng": "𗻩", // zẽ 
+        "zi": "𘕘", // tsə 子
+        "zong": "𗜰", // tsũ 宗
+        "zou": "𗉔", //tśjiw 州周晝昭
+        "zu": "𘄀", // tśju 朱竺諸
+        "zuan": "𘖴", // tswã 钻
+        "zui": "𘐤", // tshwej 崔摧
+        "zun": "𗵖", // tsjwĩ 遵
+        "zuo": "𗉋", // tśiow 桌卓蒺涿莊淖
+
+        "zha": "𗲁", //tśia 吒
+        "zhai": "𘁦", // tsej 災宰
+        "zhan": "𗔈", // tśiã 占
+        "zhang": "𗔷", // tśiow 章張
+        "zhao": "𗯼", // dźja̱ 趙
+        "zhe": "𗡚", // tsew 則
+        "zhen": "𗑃", // tśjĩ 證蒸針震
+        "zheng": "𗝿", // tśhjij 政鄭程
+        "zhi": "𗿌", // tśjij 支
+        "zhong": "𘀨", // tśjow 忠鐘衆中章
+        "zhou": "𗉔", //tśjiw 州周晝昭
+        "zhu": "𗦳", // dzju 主
+        "zhua": "𗬄", // tswa 札
+        "zhuai": "𗬄", // tswa 札
+        "zhuan": "𘖴", // tswã 钻
+        "zhuang": "𘞡", // dzow 裝
+        "zhui": "𘐤", // tshwej 崔摧
+        "zhun": "𗵖", // tsjwĩ 遵
+        "zhuo": "𗉋", // tśiow 桌卓蒺涿莊淖
+
+        "ca": "𘀰", // tshja 擦
+        "cai": "𘁷", // tshej 財菜裁蔡才
+        "can": "𗚮", // tshow 燦
+        "cang": "𗛹", // tshow 蒼
+        "cao": "𗯒", // tsha 操粲朝
+        "ce": "𘉨", // dzwə 截
+        "cen": "𗣭", // tshjĩ 曾
+        "ceng": "𗣭", // tshjĩ 曾
+        "ci": "𘜸", // tshə 次
+        "cong": "𗕸", // tśhjow 蟲重長
+        "cou": "𗼔", // tśhjo 丑
+        "cu": "𗤰", // tśhjwɨr 出
+        "cuan": "𗲪", // dźã 船
+        "cui": "𘐤", // tshwej 崔摧
+        "cun": "𘂄", // tshjwĩ 寸
+        "cuo": "𗪅", // tśio 卓
+
+        "cha": "𗽇", // tśhia 叉茶
+        "chai": "𘁷", // tshej 財菜裁蔡才
+        "chan": "𗇁", // śjã 禪
+        "chang": "𗕸", // tśhjow 蟲重長
+        "chao": "𗙵", // tśja̱ 昭照朝
+        "che": "𘛶", // tśjɨ̱r 折
+        "chen": "𘔜", // tśhjĩ 陈
+        "cheng": "𘌯", // tśhjɨj 稱
+        "chi": "𘍔", // tśjị 知
+        "chong": "𗕸", // tśhjow 蟲重長
+        "chou": "𗼔", // tśhjo 丑
+        "chu": "𗤰", // tśhjwɨr 出
+        "chuai": "𗲪", // dźã 船
+        "chuan": "𗲪", // dźã 船
+        "chuang": "𘜇", // tśhio 窗
+        "chui": "𘐤", // tshwej 崔摧
+        "chun": "𘂄", // tshjwĩ 寸
+        "chuo": "𗪅", // tśio 卓
+
+        "sa": "𗉺", // śia灑
+        "sai": "𗐸", // sej 塞腮
+        "san": "𗄽", // śiã 山
+        "sang": "𗦗", // so 桑
+        "sao": "𗧵", // sa̱r 扫
+        "se": "𘑣", // sjij 塞
+        "sen": "𗊿", // śiẽ 參
+        "seng": "𗾥", // sja 泄謝仙先僧
+        "si": "𗢏", // sji 死
+        "song": "𗐾", // swẽ 松送巡巽遜孫
+        "sou": "𗅢", // sew 守
+        "su": "𗍏", // sju 宿蘇
+        "suan": "𗦌", // swã 蒜酸
+        "sui": "𘏽", // sjwi 隋遂隨瑞
+        "sun": "𗐾", // swẽ 松送巡巽遜孫
+        "suo": "𗢀", // swa 鎖
+
+        "sha": "𗦰", // śiar 娑薩殺
+        "shai": "𗐸", // sej 塞腮
+        "shan": "𗜓", // śja 單單陝
+        "shang": "𘟪", // śjow 尚
+        "shao": "𗳓", // śjar 燒
+        "she": "𘛣", // śja 捨奢闍苫叉繕 
+        "shen": "𗨝", // śjĩ 申神深身
+        "sheng": "𗼃", // śjɨj 聖
+        "shi": "𗫍", // śji 石食世植師使失什瑟
+        "shou": "𘉱", // śjiw 守
+        "shu": "𗐨", // śie 率舒書
+        "shua": "𗢀", // swa 鎖
+        "shuai": "𗐨", // śie 率
+        "shuan": "𗦌", // swã 蒜酸
+        "shuang": "𗡫", // śio 爽
+        "shui": "𗖋",  // sjwɨ 誰
+        "shun": "𗢆", // śjwɨ 舜
+        "shuo": "𗮞", // śjwar 说
+
+        "ran": "𘗉", // rã 然
+        "rang": "𘗉", // rã 然
+        "rao": "𘝗", // ˑjiw 姚陶堯
+        "re": "𘎑", // rja 若冉
+        "ren": "𗕌", // źjĩ 任人壬
+        "reng": "𗕌", // źjĩ 任人壬
+        "ri": "𗱳", // rjijr 日
+        "rong": "𗑁", // ˑjow 邕融雍容應雄陽
+        "rou": "𗱡", // źjwu 如肉弱褥
+        "ru": "𘓄", // rjur 茹   
+        "ruan": "𗤩", // ɣjwã 袁元
+        "rui": "𘏽", // sjwi 隋
+        "run": "𗋞", // nejr 乃
+        "ruo": "𘎑", // rja 若冉
+
+        "wa": "𗬂", // war 娃
+        "wai": "𗳟", // wəj 隗外韋偉
+        "wan": "𗩩", // wjã 萬晚曼憲
+        "wang": "𗷮", // wow 王汪旺
+        "wei": "𗣃", // gjwi 危
+        "wen": "𗣴", // wẽ 文汶聞
+        "weng": "𗏛", // wẽ 翁
+        "wo": "𘁾", // ŋwo 我
+        "wu": "𗖱", //  ˑwu 烏鄔塢溫郝
+
+        "ya": "𗉟", // ˑja 牙
+        "yan": "𗿖", // ŋia̱ 眼英
+        "yang": "𗭯", // ˑjow 羊楊
+        "yao": "𘜆", // ˑio̱w 藥
+        "ye": "𗓵", // ˑjijr 夜葉耶頁
+        "yi": "𗫔", // ˑji 伊易裔醫雲
+        "yin": "𘃻", // ˑjĩ 因寅殷
+        "ying": "𗿖", // ŋia̱ 英眼
+        "yo": "𘚉", // ˑjo̱r 由
+        "yong": "𘇧", // ˑjow 雍
+        "you": "𘚉", // ˑjo̱r 由
+        "yu": "𘌈", // ˑju̱  余餘逾庾瑜由
+        "yuan": "𗤩", // ɣjwã 袁元
+        "yue": "𘝞", // ˑjwɨr 月
+        "yun": "𗤭", // ˑjwĩ 尹允員運雲
+    };
+
+
+
+    function convert() {
+
+        let text = document.getElementById("input").value;
+
+        let result = "";
+
+        let usePersian = document.getElementById("persianMode").checked;
+
+
+        let LATIN_RULES;
+
+        if (usePersian) {
+
+            LATIN_RULES = PERSIAN_RULES;
+
+        }
+        else {
+            LATIN_RULES = GOTHIC_RULES;
+            // 哥特多字符预处理
+            text = text
+                .replace(/ß/g, "ss")
+                .replace(/æ/g, "ae")
+                .replace(/œ/g, "oe")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+
+
+        let keys = Object.keys(LATIN_RULES)
+            .sort((a, b) => b.length - a.length);
+
+
+        let i = 0;
+
+
+        while (i < text.length) {
+
+
+            let found = false;
+
+
+            // ===== 多字符哥特映射 =====
+            for (let key of keys) {
+
+                let part = text.substring(i, i + key.length)
+                    .toLowerCase();
+
+
+                if (part === key) {
+
+                    result += LATIN_RULES[key];
+
+                    i += key.length;
+
+                    found = true;
+
+                    break;
+
+                }
+
+            }
+
+
+            if (found) {
+                continue;
+            }
+
+
+
+            let char = text[i];
+
+
+
+            // 1. 固定字符（尤伊）
+            if (Object.hasOwn(REPLACE_RULES, char)) {
+                result += REPLACE_RULES[char];
+            }
+
+            // 2. 汉字 → 拼音 → 西夏
+            else if (/[\u4e00-\u9fa5]/.test(char)) {
+                if (PINYIN_RULES[char]) {
+                    result += PINYIN_RULES[char];
+                }
+
+                else {
+                    let py = pinyinPro.pinyin(char, {
+                        toneType: "none"
+                    }).toLowerCase();
+                    if (PINYIN_RULES[py]) {
+                        result += PINYIN_RULES[py];
+                    }
+                    else {
+                        result += char;
+                    }
+                }
+            }
+
+            // 3. 单字符哥特
+            else if (LATIN_RULES[char.toLowerCase()]) {
+                result += LATIN_RULES[char.toLowerCase()];
+            }
+
+            // 4. 保留
+            else {
+                result += char;
+            }
+            i++;
+        }
+        document.getElementById("result").innerText = result;
+    }
+
+
+    function showRule(ruleName) {
+
+        const pre = document.getElementById("ruleOutput");
+
+        let scriptText = "";
+
+        for (const s of document.scripts) {
+            if (s.textContent.includes("const " + ruleName)) {
+                scriptText = s.textContent;
+                break;
+            }
+        }
+
+        if (!scriptText) {
+            pre.textContent = "未找到 " + ruleName;
+            pre.style.display = "block";
+            return;
+        }
+
+
+        const lines = scriptText.split("\n");
+
+        let start = -1;
+        let end = -1;
+        let depth = 0;
+
+
+        for (let i = 0; i < lines.length; i++) {
+
+            if (start === -1 && lines[i].includes("const " + ruleName)) {
+                start = i;
+            }
+
+            if (start !== -1) {
+
+                depth += (lines[i].match(/{/g) || []).length;
+                depth -= (lines[i].match(/}/g) || []).length;
+
+                if (depth === 0 && i > start) {
+                    end = i;
+                    break;
+                }
+            }
+        }
+
+
+        let text = lines.slice(start, end + 1);
+
+        pre.textContent = text.join("\n");
+        pre.style.display = "block";
+
+    }
+</script>
+
+</html>

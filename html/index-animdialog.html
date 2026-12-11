@@ -1,0 +1,1127 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">对话立绘表动画模式</title>
+<link href="https://seicing.com/css/lavibana.css" rel="stylesheet" type="text/css" media="screen" />
+<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"></script>
+<script type="text/javascript" src="https://seicing.com/js/vue3.js"></script>
+<style>
+    #back-to-top-button {
+        line-height: 0px !important;
+    }
+
+    body {
+        font-family: sans-serif;
+    }
+
+    /* 整体容器：留出顶部空间以便立绘探头 */
+    .dialogue-stage-wrapper {
+        position: relative;
+        display: inline-flex;
+        align-items: flex-end;
+        margin-top: 10px;
+        margin-bottom: 25px;
+        min-height: 190px;
+        width: 100%;
+        max-width: 492px;
+        /* 👈 限制最大宽度 */
+        box-sizing: border-box;
+    }
+
+    /* 仿游戏黑底圆角对话框 */
+    .game-dialogue-box {
+        position: relative;
+        width: 100%;
+        max-width: 492px;
+        min-height: 120px;
+        background-color: var(--labibanadialog);
+        border-radius: 10px;
+        padding: 10px 10px;
+        box-sizing: border-box;
+        display: flex;
+        z-index: 1;
+    }
+
+    .dialogue-content-area {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-right: 15px;
+        z-index: 2;
+    }
+
+    /* 角色名 */
+    .speaker-title {
+        font-size: 21px;
+        font-weight: 900;
+        color: #f7e8aa;
+        line-height: 1.2;
+        font-style: italic;
+    }
+
+    /* 分割线 */
+    .speaker-divider {
+        width: 100%;
+        border-bottom: 2px solid rgb(208, 201, 183);
+        margin: 6px 0 10px 0;
+    }
+
+    /* 对话内容文字 */
+    .dialogue-text {
+        font-size: 18px;
+        font-weight: bold;
+        font-style: italic;
+        color: #ffffff;
+        line-height: 1.45;
+        word-break: break-all;
+        white-space: pre-wrap;
+        min-height: 25px;
+    }
+
+    /* 右侧为立绘占位空间 */
+    .character-placeholder {
+        width: 140px;
+        flex-shrink: 0;
+    }
+
+    /* 立绘图层容器：贴住右边和下边，仅 1px 间距 */
+    .stage {
+        position: absolute;
+        right: 1px;
+        bottom: 1px;
+        width: 150px;
+        height: 225px;
+        pointer-events: none;
+        z-index: 10;
+
+        /* 关键：左侧 0~20px 渐变透明遮罩 (兼容 Webkit 内核) */
+        -webkit-mask-image: linear-gradient(to right, transparent 0px, black 20px, black 100%);
+        mask-image: linear-gradient(to right, transparent 0px, black 20px, black 100%);
+    }
+
+    /* 让立绘所有图层的右下角带有 10px 圆角，贴合对话框 */
+    .stage img {
+        width: 150px;
+        display: block;
+        border-bottom-right-radius: 10px;
+        /* 👈 关键：仅裁切右下角 */
+    }
+
+    .layer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    img {
+        width: 150px;
+        display: block;
+    }
+
+    #customDialogueInput {
+        width: 100%;
+        max-width: 500px;
+        padding: 8px;
+        box-sizing: border-box;
+        border-radius: 6px;
+        border: 1px solid #999;
+        resize: vertical;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    button {
+        margin: 2px;
+        cursor: pointer;
+        padding: 5px 10px;
+    }
+
+    button.active {
+        background: #c0392b;
+        color: #fff;
+        border: 1px solid #a93226;
+    }
+
+    button.disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    #lavivagnar {
+        display: block !important;
+        width: 100%;
+    }
+
+    #lavivagnar img {
+        width: 50px !important;
+        height: auto;
+        display: inline-block;
+    }
+
+    .avatar-wrap {
+        position: relative;
+        display: inline-block;
+        margin: 0 2px;
+        vertical-align: middle;
+    }
+
+    .avatar-badge {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100% !important;
+        height: 100% !important;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    .entry textarea {
+        min-height: 60px;
+        resize: vertical;
+    }
+
+    /* 🟢 仅在电脑模式（宽屏）下向左偏移 10px */
+    @media screen and (min-width: 1280px) {
+        .sidebar-lavivagnar {
+            margin-left: -10px;
+            width: 220px;
+            display: none !important;
+        }
+    }
+
+    /* 🟢 手机模式 / 手机抽屉容器内：保持原位不偏移 */
+    @media screen and (max-width: 767px) {
+        .sidebar-lavivagnar {
+            display: block !important;
+            margin-left: 0;
+            width: 100%;
+        }
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 1279px) {
+        .sidebar-lavivagnar {
+            display: block !important;
+            margin-left: 0;
+            width: 100%;
+        }
+    }
+
+    .mobile-drawer-container .sidebar-lavivagnar {
+        margin-left: 0 !important;
+        display: block !important;
+    }
+
+    .sidebar-lavivagnar img {
+        width: 40px !important;
+        height: auto;
+        display: inline-block;
+    }
+
+    .sidebar-lavivagnar .avatar-wrap {
+        margin: 0 1px;
+        vertical-align: middle;
+    }
+
+    .sidebar-lavivagnar img,
+    .mobile-drawer-container .sidebar-lavivagnar img,
+    .mobile-drawer-container #listlavivagnar img {
+        width: 40px !important;
+        height: auto;
+        display: inline-block;
+    }
+
+    .sidebar-lavivagnar .avatar-wrap,
+    .mobile-drawer-container .avatar-wrap {
+        margin: 0 1px;
+        vertical-align: middle;
+    }
+</style>
+</head>
+
+<body id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <button id="back-to-top-button">▲</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="width:1280px ; margin:auto">
+        <div id="wrapper2">
+            <div id="header" class="container">
+                <div id="logo">
+                    <H1>
+                        <span style="color: #FFFFFF">肥猫的秘密基地</span>
+                    </H1>
+                </div>
+            </div>
+            <div id="page">
+                <div id="content">
+                    <div class="post">
+                        <h2 class="title"><a href="#"><b></b></a></h2>
+                        <div style="clear: both;">&nbsp;</div>
+                        <div class="entry">
+<!-- 游戏风格对话框与立绘展示区 -->
+<div class="dialogue-stage-wrapper">
+    <div class="game-dialogue-box">
+        <div class="dialogue-content-area">
+            <div id="speakerName" class="speaker-title">余</div>
+            <div class="speaker-divider"></div>
+            <div id="dialogueText" class="dialogue-text">点击下方控制面板进行对话模拟控制，点击侧边栏头像列表快速加载头像id</div>
+        </div>
+        <div class="character-placeholder"></div>
+    </div>
+
+    <!-- 立绘层：贴合右侧与底部 1px 间距 -->
+    <div class="stage" id="stageContainer">
+        <div class="layer" style="z-index:2"><img id="base"></div>
+        <div class="layer" style="z-index:4"><img id="eye"></div>
+        <div class="layer" style="z-index:6"><img id="brow"></div>
+        <div class="layer" style="z-index:7"><img id="mouth"></div>
+
+        <div class="layer" style="z-index:40"><img id="attach"></div>
+        <div class="layer" style="z-index:41"><img id="special"></div>
+        <div class="layer" style="z-index:39"><img id="sweat"></div>
+        <div class="layer" style="z-index:38"><img id="red_face"></div>
+    </div>
+</div>
+
+<!-- 状态控制区 -->
+<div style="margin-bottom: 10px;">
+    <input id="charId" value="YoEmpireFlower">
+    <button onclick="loadChar()">加载</button>
+    <span id="loadStatus" style="font-size:12px; color:blue; margin-left:10px;"></span>
+</div>
+
+<div style="margin-bottom: 10px;">
+    <button id="talkBtn" onclick="toggleTalk(this)">说话(talk)</button>
+    <button id="closeEyeBtn" onclick="toggleCloseEyes(this)">闭眼(CE)</button>
+</div>
+<div style="margin-bottom:10px;">
+    <button onclick="startDialogue('嗯嗯嗯……测试一下对话系统，如何，正常吗？')">
+        测试用对话1
+    </button>
+    <button onclick="startDialogue('要说更长的对话吗？那就……拉比巴那~拉比巴那~拉比巴那~拉比巴那~拉比巴那~拉比巴那~拉比巴那~')">
+        测试用对话2
+    </button>
+    <button onclick="startDialogue('今天过得如何？')">
+        测试用对话3
+    </button>
+    <button onclick="startDialogue('凭借本能放出大量静电感知周围的危险，可让特定的来自敌人的攻击物体进入感电状态。余的暴击也会携带着巨量的静电，让被击中的敌人进入感电状态')">
+        测试用对话4
+    </button>
+    <button onclick="playCustomDialogue()">
+        自定义对话
+    </button>
+</div>
+
+<textarea id="customDialogueInput" placeholder="请输入自定义对话内容"></textarea>
+
+<div style="display: none;">
+    <button class="talkModeBtn active" onclick="setTalkMode(1,this)">现有帧序列动画</button>
+    <button class="talkModeBtn" onclick="setTalkMode(2,this)">专用帧序列动画</button>
+</div>
+<div>
+    <button class="accBtn" onclick="toggleAcc('attach', this)">attach(AT)</button>
+    <button class="accBtn" onclick="toggleAcc('special', this)">special(SP)</button>
+    <button class="accBtn" onclick="toggleAcc('sweat', this)">sweat(SW)</button>
+    <button class="accBtn" onclick="toggleAcc('red_face', this)">red_face(RF)</button>
+</div>
+<div id="faces"></div>
+<br>
+<div id="lavivagnar"></div></div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:relative; left:-20px">
+                    <b>
+    <a id="bigfonter" style="color:#857E6E;cursor:pointer;">大字体</a>
+    <a id="darkmoder" style="color:#857E6E;cursor:pointer;">夜间模式</a>
+</b>
+<br><br>
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+<br><br>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
+                    
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<script>
+    /* ========= 1. Cookie 存取工具函数 ========= */
+    function setCookie(name, value, days = 30) {
+        const expires = new Date(Date.now() + days * 864e5).toUTCString();
+        document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/';
+    }
+
+    function getCookie(name) {
+        return document.cookie.split('; ').reduce((r, v) => {
+            const parts = v.split('=');
+            return parts[0] === name ? decodeURIComponent(parts[1]) : r;
+        }, '');
+    }
+
+    /* ========= 2. 角色名字映射表 ========= */
+    const charNameMap = {};
+
+    function updateSpeakerName(id) {
+        id = id || document.getElementById("charId").value.trim();
+        const speakerNameEl = document.getElementById("speakerName");
+        if (!speakerNameEl) return;
+        if (charNameMap[id]) {
+            speakerNameEl.textContent = charNameMap[id];
+        } else {
+            speakerNameEl.textContent = "余"; // 查不到时默认回退
+        }
+    }
+
+    async function loadCharNameMap() {
+        try {
+            const [res1, res2] = await Promise.allSettled([
+                fetch('https://seicing.com/js/dialogid.json').then(r => r.ok ? r.json() : []),
+                fetch('https://seicing.com/js/dialogid2.json').then(r => r.ok ? r.json() : [])
+            ]);
+
+            const list1 = res1.status === 'fulfilled' && Array.isArray(res1.value) ? res1.value : [];
+            const list2 = res2.status === 'fulfilled' && Array.isArray(res2.value) ? res2.value : [];
+
+            [...list1, ...list2].forEach(item => {
+                if (item && item.inner) {
+                    charNameMap[item.inner] = item.outer || item.inner;
+                }
+            });
+
+            updateSpeakerName();
+        } catch (err) {
+            console.error("加载名字对照表失败:", err);
+        }
+    }
+
+    /* ========= 3. 表情与动画配置 ========= */
+    const faces = {
+        smile: ["eye_default1", "eye_default2", "eye_default3", "brow_default", "mouth_smile"],
+        serene: ["eye_default1", "eye_default2", "eye_default3", "brow_default", "mouth_serene"],
+        sad: ["eye_default1", "eye_default2", "eye_default3", "brow_sad", "mouth_sad"],
+        depress: ["eye_depress1", "eye_depress2", "eye_default3", "brow_default", "mouth_depress"],
+        sinister: ["eye_depress1", "eye_depress2", "eye_default3", "brow_default", "mouth_sinister"],
+        surprise: ["eye_surprise1", "eye_default2", "eye_default3", "brow_default", "mouth_surprise"],
+        side: ["eye_side1", "eye_side2", "eye_default3", "brow_default", "mouth_serene"],
+        shy: ["eye_side1", "eye_side2", "eye_default3", "brow_default", "mouth_smile"],
+        happy: ["eye_default1", "eye_default2", "eye_default3", "brow_default", "mouth_happy"],
+        bitter: ["eye_default1", "eye_default2", "eye_default3", "brow_sad", "mouth_happy"],
+        wry: ["eye_default1", "eye_default2", "eye_default3", "brow_sad", "mouth_smile"],
+        cry: ["eye_cry1", "eye_cry2", "eye_cry3", "brow_sad", "mouth_cry"],
+        bawl: ["eye_cry1", "eye_cry2", "eye_cry3", "brow_sad", "mouth_angry"],
+        crysurprise: ["eye_cry1", "eye_cry2", "eye_cry3", "brow_sad", "mouth_surprise"],
+        cryhappy: ["eye_cry1", "eye_cry2", "eye_cry3", "brow_sad", "mouth_happy"],
+        fear: ["eye_default1", "eye_default2", "eye_default3", "brow_sad", "mouth_panic"],
+        endure: ["eye_depress1", "eye_depress2", "eye_default3", "brow_sad", "mouth_endure"],
+        uncomfortable: ["eye_default1", "eye_default2", "eye_default3", "brow_sad", "mouth_cry"],
+        angry: ["eye_surprise1", "eye_default2", "eye_default3", "brow_angry", "mouth_angry"],
+        excited: ["eye_surprise1", "eye_default2", "eye_default3", "brow_angry", "mouth_excited"],
+        extra1: ["eye_extra1", "eye_extra1", "eye_extra1", "eye_extra1", "mouth_extra1"],
+        extra2: ["eye_extra2", "eye_extra2", "eye_extra2", "eye_extra2", "mouth_extra2"],
+        extra3: ["eye_extra3", "eye_extra3", "eye_extra3", "eye_extra3", "mouth_extra3"],
+        extra4: ["eye_extra4", "eye_extra4", "eye_extra4", "eye_extra4", "mouth_extra4"],
+        extra5: ["eye_extra5", "eye_extra5", "eye_extra5", "eye_extra5", "mouth_extra5"]
+    };
+
+    const fullyAnimatedList = [
+        "YoEmpireFlower", "YoEmpireFlowerAtavism", "YoTngriDaruga", "YoTngriDarugaAtavism", "YoEmpress", "YoEmpressAtavism", "YoBorteCino", "YoBorteCinoAtavism", "VenAcolyte", "VenHierophant", "VenCelestial", "VenEpisode", "IrisMrazKralitsata", "IrisPratenitsa", "IrisEpisode", "IuimiAcolyte", "IuimiFlameEmpress", "IuimiAcalanatha", "IuimiEpisode2", "IuimiEpisode3", "IuimiEpisode", "SeigineScholar", "SeicingAcolyte", "SeicingAcolyte2", "SeicingEmpireJade", "SeicingWanderer", "AlterrataCleric", "AlterrataWizard", "CiyauCleric", "CiyauPhalanx", "CiyauSkirmisher", "CiyauSentinel", "KhazatarCommonFemale", "KhazatarRanger", "KhazatarCleric", "Kruv", "KruvAtavism", "Khazard", "Sherazard", "AragonCoastal", "Aziz", "Byinn", "Chunlan", "Chunlen", "Meirei", "Okichi", "Prithvi", "SarchlentAdventurer", "SarchlentConqueror", "Sri", "Yunpyeng", "YoEpisode", "IrisEpisode2", "VenEpisode2", "YoEpisode2", "Utari", "UtariAtavism", "Gizeiger", "Chinkoo", "Gaoh", "LouichWanderer", "LouichRozenSchutze", "SeigineSentinel", "SeigineRanger",
+        "HunsCleric", "HunsPhalanx", "HunsSkirmisher", "SeicingEpisode2",
+    ];
+
+    const BADGE_IMG_SRC = "https://data.seicing.com/seicingdepot/essay/clickUp/mark.png";
+
+    /* ========= 4. 状态变量与 DOM ========= */
+    let charPath = "";
+    let currentFace = faces.serene || faces.smile;
+    let blinkTimer = null;
+    let talkTimer = null;
+    let talking = false;
+    let talkMode = 1;
+    let isClosedEyes = false;
+
+    let blinkMin = 100;
+    let blinkMax = 3000;
+    const blinkFrameTime = 80;
+    const blinkHoldFactor = 2;
+
+    const eye = document.getElementById("eye");
+    const brow = document.getElementById("brow");
+    const mouth = document.getElementById("mouth");
+    const base = document.getElementById("base");
+
+    const acc = {
+        attach: document.getElementById("attach"),
+        special: document.getElementById("special"),
+        sweat: document.getElementById("sweat"),
+        red_face: document.getElementById("red_face")
+    };
+
+    const talkRandomFrames = ["mouth_serene", "mouth_endure", "mouth_surprise", "mouth_endure"];
+    const talkSeqFrames = ["mouth_ani1", "mouth_ani2", "mouth_ani3", "mouth_ani2"];
+
+    function src(name) {
+        return charPath + name + ".png";
+    }
+
+    /* ========= 5. 核心优先 + 失败后台补漏预加载 ========= */
+    function preloadImages(callback) {
+        const statusEl = document.getElementById("loadStatus");
+        const btn = document.getElementById("loadBtn");
+        if (btn) btn.disabled = true;
+
+        const CORE_IMAGES = ["base", "eye_default1", "brow_default"];
+        const failedImages = new Set();
+
+        const otherImages = new Set();
+        Object.values(faces).forEach(arr => arr.forEach(imgName => otherImages.add(imgName)));
+        if (typeof talkRandomFrames !== 'undefined') talkRandomFrames.forEach(n => otherImages.add(n));
+        if (typeof talkSeqFrames !== 'undefined') talkSeqFrames.forEach(n => otherImages.add(n));
+        Object.keys(acc).forEach(k => otherImages.add(k));
+
+        CORE_IMAGES.forEach(name => otherImages.delete(name));
+
+        const totalTasks = CORE_IMAGES.length + otherImages.size;
+        let completedCount = 0;
+
+        function updateProgress(text) {
+            if (statusEl) {
+                statusEl.textContent = text || `资源预加载: ${completedCount}/${totalTasks}`;
+            }
+        }
+
+        // 核心图片带快速重试
+        function loadCoreImage(imgName, retryCount = 0) {
+            return new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => {
+                    completedCount++;
+                    updateProgress();
+                    resolve(true);
+                };
+                img.onerror = () => {
+                    if (retryCount < 2) {
+                        setTimeout(() => {
+                            loadCoreImage(imgName, retryCount + 1).then(resolve);
+                        }, 100);
+                    } else {
+                        failedImages.add(imgName);
+                        completedCount++;
+                        updateProgress();
+                        resolve(false);
+                    }
+                };
+                img.src = src(imgName);
+            });
+        }
+
+        function batchLoad(imageSet, isPass1 = true) {
+            return new Promise(resolve => {
+                if (imageSet.size === 0) {
+                    resolve({ succeeded: new Set(), failed: new Set() });
+                    return;
+                }
+
+                const succeeded = new Set();
+                const failed = new Set();
+                let count = 0;
+                const total = imageSet.size;
+
+                imageSet.forEach(imgName => {
+                    const img = new Image();
+                    img.onload = () => {
+                        succeeded.add(imgName);
+                        count++;
+                        if (isPass1) { completedCount++; updateProgress(); }
+                        if (count >= total) resolve({ succeeded, failed });
+                    };
+                    img.onerror = () => {
+                        failed.add(imgName);
+                        count++;
+                        if (isPass1) { completedCount++; updateProgress(); }
+                        if (count >= total) resolve({ succeeded, failed });
+                    };
+                    img.src = src(imgName);
+                });
+            });
+        }
+
+        // 优先加载 3 张核心图
+        Promise.all(CORE_IMAGES.map(name => loadCoreImage(name)))
+            .then(() => batchLoad(otherImages, true))
+            .then(({ failed: pass1Failed }) => {
+                pass1Failed.forEach(name => failedImages.add(name));
+
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "加载";
+                }
+
+                if (statusEl) {
+                    if (failedImages.size > 0) {
+                        statusEl.textContent = `加载完成，${failedImages.size}个资源缺失`;
+                        statusEl.style.color = "red";
+                    } else {
+                        statusEl.textContent = "加载完成！";
+                        statusEl.style.color = "blue";
+                    }
+                    setTimeout(() => {
+                        if (statusEl && (statusEl.textContent.includes("加载完成") || statusEl.textContent.includes("资源缺失"))) {
+                            statusEl.textContent = "";
+                        }
+                    }, 2500);
+                }
+
+                // 首轮完成立即解锁使用
+                if (callback) callback(failedImages);
+
+                // 🟢 关键：强制执行一次侧边栏注入
+                performAllInjections(true);
+
+                // 后台静默执行第二轮补漏复检
+                if (pass1Failed.size > 0) {
+                    batchLoad(pass1Failed, false).then(({ succeeded: recoveredImages }) => {
+                        if (recoveredImages.size > 0) {
+                            recoveredImages.forEach(name => failedImages.delete(name));
+
+                            if (statusEl) {
+                                statusEl.textContent = `已重新加载(${recoveredImages.size})个缺失图片`;
+                                statusEl.style.color = "green";
+                                setTimeout(() => { if (statusEl) statusEl.textContent = ""; }, 3000);
+                            }
+
+                            unlockRecoveredButtons(failedImages);
+                        }
+                    });
+                }
+            });
+    }
+
+    function unlockRecoveredButtons(currentFailedSet) {
+        for (let faceName in faces) {
+            const requiredImages = faces[faceName];
+            const isStillBroken = requiredImages.some((img, index) => {
+                if (index === 1 || index === 2) return false;
+                return currentFailedSet.has(img);
+            });
+
+            if (!isStillBroken) {
+                const btn = document.getElementById("face_" + faceName);
+                if (btn && btn.classList.contains("disabled")) {
+                    btn.classList.remove("disabled");
+                    btn.title = "";
+                }
+            }
+        }
+
+        Object.keys(acc).forEach(accName => {
+            if (!currentFailedSet.has(accName)) {
+                const btn = document.querySelector(`button[onclick*="'${accName}'"]`);
+                if (btn && btn.classList.contains("disabled")) {
+                    btn.classList.remove("disabled");
+                    btn.title = "";
+                }
+            }
+        });
+
+        if (typeof talkSeqFrames !== 'undefined') {
+            const seqBroken = talkSeqFrames.some(img => currentFailedSet.has(img));
+            if (!seqBroken) {
+                const btn = document.querySelector(`button[onclick*="setTalkMode(2"]`);
+                if (btn && btn.classList.contains("disabled")) {
+                    btn.classList.remove("disabled");
+                }
+            }
+        }
+    }
+
+    function checkBrokenResources(failedSet) {
+        if (failedSet.size === 0) return;
+
+        for (let faceName in faces) {
+            const requiredImages = faces[faceName];
+            const isBroken = requiredImages.some((img, index) => {
+                if (index === 1 || index === 2) return false;
+                return failedSet.has(img);
+            });
+
+            const btn = document.getElementById("face_" + faceName);
+            if (btn && isBroken) {
+                btn.classList.add("disabled");
+                btn.title = "资源缺失，无法显示";
+            }
+        }
+
+        Object.keys(acc).forEach(accName => {
+            if (failedSet.has(accName)) {
+                const btn = document.querySelector(`button[onclick*="'${accName}'"]`);
+                if (btn) {
+                    btn.classList.add("disabled");
+                    btn.title = "配件丢失";
+                }
+            }
+        });
+
+        const randomBroken = talkRandomFrames.some(img => failedSet.has(img));
+        if (randomBroken) {
+            const btn = document.querySelector(`button[onclick*="setTalkMode(1"]`);
+            if (btn) btn.classList.add("disabled");
+        }
+
+        const seqBroken = talkSeqFrames.some(img => failedSet.has(img));
+        if (seqBroken) {
+            const btn = document.querySelector(`button[onclick*="setTalkMode(2"]`);
+            if (btn) btn.classList.add("disabled");
+        }
+    }
+
+    /* ========= 6. 角色加载与表情控制 ========= */
+    function loadChar() {
+        const charInput = document.getElementById("charId");
+        const id = charInput.value.trim();
+        if (!id) return;
+
+        setCookie("saved_char_id", id, 30);
+        charPath = "https://data.seicing.com/seicingdepot/essay/chara/" + id + "/";
+
+        updateSpeakerName(id);
+
+        if (talkTimer) clearInterval(talkTimer);
+        if (dialogueTimer) clearTimeout(dialogueTimer);
+        talking = false;
+        isTyping = false;
+
+        const talkBtn = document.getElementById("talkBtn");
+        if (talkBtn) talkBtn.classList.remove("active");
+
+        base.src = src("base");
+        eye.src = "";
+        brow.src = "";
+        mouth.src = "";
+
+        Object.values(acc).forEach(x => {
+            x.style.display = "none";
+            x.src = "";
+        });
+        document.querySelectorAll(".accBtn").forEach(b => b.classList.remove("active"));
+
+        isClosedEyes = false;
+        const closeEyeBtn = document.getElementById("closeEyeBtn");
+        if (closeEyeBtn) closeEyeBtn.classList.remove("active");
+
+        document.querySelectorAll("button.disabled").forEach(b => {
+            b.classList.remove("disabled");
+            b.title = "";
+        });
+
+        preloadImages((failedSet) => {
+            checkBrokenResources(failedSet);
+
+            const mode1Btn = document.querySelector('button[onclick*="setTalkMode(1"]');
+            const mode2Btn = document.querySelector('button[onclick*="setTalkMode(2"]');
+            const hasMouthAni1 = !failedSet.has("mouth_ani1");
+
+            if (hasMouthAni1) {
+                if (mode2Btn) setTalkMode(2, mode2Btn);
+            } else {
+                if (mode1Btn) setTalkMode(1, mode1Btn);
+            }
+
+            let defaultFace = Object.keys(faces).find(faceName => {
+                const req = faces[faceName];
+                return !failedSet.has(req[0]) && !failedSet.has(req[3]) && !failedSet.has(req[4]);
+            }) || Object.keys(faces)[0];
+
+            setFace(defaultFace, true);
+            startBlink();
+        });
+    }
+
+    function setFace(name, isInit = false) {
+        const btn = document.getElementById("face_" + name);
+        if (!isInit && btn && btn.classList.contains("disabled")) {
+            console.warn(`表情 ${name} 资源缺失，跳过切换`);
+            return;
+        }
+
+        currentFace = faces[name];
+        if (!currentFace) return;
+
+        if (isClosedEyes) {
+            eye.src = src(currentFace[2]);
+        } else {
+            eye.src = src(currentFace[0]);
+        }
+
+        brow.src = src(currentFace[3]);
+        mouth.src = src(currentFace[4]);
+
+        document.querySelectorAll(".faceBtn").forEach(b => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+    }
+
+    function toggleCloseEyes(btn) {
+        isClosedEyes = !isClosedEyes;
+        btn.classList.toggle("active", isClosedEyes);
+
+        if (isClosedEyes) {
+            if (blinkTimer) clearTimeout(blinkTimer);
+            eye.src = src(currentFace[2]);
+        } else {
+            eye.src = src(currentFace[0]);
+            startBlink();
+        }
+    }
+
+    function startBlink() {
+        if (blinkTimer) clearTimeout(blinkTimer);
+        if (isClosedEyes) return;
+
+        function blinkOnce() {
+            if (isClosedEyes) return;
+
+            const seq = [
+                currentFace[0],
+                currentFace[1],
+                currentFace[2],
+                currentFace[1],
+                currentFace[0]
+            ];
+            let i = 0;
+
+            function step() {
+                if (!isClosedEyes) eye.src = src(seq[i]);
+                let delay = blinkFrameTime;
+                if (i === 2) delay *= blinkHoldFactor;
+                i++;
+
+                if (i < seq.length) {
+                    setTimeout(step, delay);
+                } else {
+                    scheduleNext();
+                }
+            }
+            step();
+        }
+
+        function scheduleNext() {
+            if (isClosedEyes) return;
+            blinkTimer = setTimeout(
+                blinkOnce,
+                blinkMin + Math.random() * (blinkMax - blinkMin)
+            );
+        }
+        scheduleNext();
+    }
+
+    function toggleTalk(btn) {
+        talking = !talking;
+        btn.classList.toggle("active", talking);
+
+        if (talking) {
+            let i = 0;
+            talkTimer = setInterval(() => {
+                if (talkMode === 1) {
+                    mouth.src = src(talkRandomFrames[i % talkRandomFrames.length]);
+                    i++;
+                } else {
+                    mouth.src = src(talkSeqFrames[i % talkSeqFrames.length]);
+                    i++;
+                }
+            }, 120);
+        } else {
+            clearInterval(talkTimer);
+            mouth.src = src(currentFace[4]);
+        }
+    }
+
+    function setTalkMode(mode, btn) {
+        if (btn.classList.contains("disabled")) return;
+        talkMode = mode;
+        document.querySelectorAll(".talkModeBtn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+    }
+
+    function toggleAcc(name, btn) {
+        if (btn.classList.contains("disabled")) return;
+        const el = acc[name];
+        if (!el.src || el.src.endsWith(".html") || el.src === "") {
+            el.src = src(name);
+        }
+
+        const isHidden = (el.style.display === "none" || el.style.display === "");
+        if (isHidden) {
+            el.style.display = "block";
+            btn.classList.add("active");
+        } else {
+            el.style.display = "none";
+            btn.classList.remove("active");
+        }
+    }
+
+    // 初始化表情按钮
+    const facesBox = document.getElementById("faces");
+    for (let k in faces) {
+        const b = document.createElement("button");
+        b.textContent = k;
+        b.id = "face_" + k;
+        b.className = "faceBtn";
+        b.onclick = () => setFace(k, false);
+        facesBox.appendChild(b);
+    }
+
+    /* ========= 7. 对话打字机与自定义对话 ========= */
+    let dialogueTimer = null;
+    let isTyping = false;
+    const BASE_DELAY = 75;
+    const PUNCTUATION_MULTIPLIER = 2.5;
+    const END_TALK_DELAY = 400;
+
+    function startDialogue(text) {
+        if (isTyping) {
+            clearTimeout(dialogueTimer);
+            isTyping = false;
+        }
+        isTyping = true;
+
+        const textEl = document.getElementById("dialogueText");
+        textEl.textContent = "";
+        let index = 0;
+
+        if (!talking) toggleTalk(document.getElementById("talkBtn"));
+
+        function typeNext() {
+            const char = text[index];
+            textEl.textContent += char;
+            index++;
+
+            if (!talking) toggleTalk(document.getElementById("talkBtn"));
+
+            if (index >= text.length) {
+                isTyping = false;
+                setTimeout(() => {
+                    if (talking) toggleTalk(document.getElementById("talkBtn"));
+                }, END_TALK_DELAY);
+                return;
+            }
+
+            const isPunctuation = /[，。！？；：,.!?;~……]/.test(char);
+            const delay = isPunctuation ? BASE_DELAY * PUNCTUATION_MULTIPLIER : BASE_DELAY;
+            dialogueTimer = setTimeout(typeNext, delay);
+        }
+
+        typeNext();
+    }
+
+    const COOKIE_KEY = "saved_custom_dialogue";
+    const customInput = document.getElementById("customDialogueInput");
+    const savedDialogue = getCookie(COOKIE_KEY);
+    if (savedDialogue) {
+        customInput.value = savedDialogue;
+    } else {
+        customInput.value = "请输入自定义对话内容";
+    }
+
+    customInput.addEventListener("input", () => {
+        setCookie(COOKIE_KEY, customInput.value, 30);
+    });
+
+    function playCustomDialogue() {
+        const text = customInput.value.trim();
+        if (!text) return;
+        setCookie(COOKIE_KEY, text, 30);
+        startDialogue(text);
+    }
+
+    /* ========= 8. 全局事件委托（手机抽屉点击 100% 生效） ========= */
+    document.addEventListener("click", (e) => {
+        const img = e.target.closest(".avatar-wrap img");
+        if (img && img.dataset.charId) {
+            const charId = document.getElementById("charId");
+            if (charId) {
+                charId.value = img.dataset.charId;
+                loadChar();
+            }
+        }
+    });
+
+    /* ========= 9. 异步调度器与时序保底的 lavivagnar 注入 ========= */
+    let lavivagnarRawHtml = "";
+
+    // 页面进入时立即发起异步抓取 Promise
+    const lavivagnarPromise = fetch('https://seicing.com/js/list/side_dialogue.html')
+        .then(response => {
+            if (!response.ok) throw new Error(`lavivagnar.html 加载失败: ${response.status}`);
+            return response.text();
+        })
+        .then(html => {
+            lavivagnarRawHtml = html;
+            return html;
+        })
+        .catch(error => {
+            console.error("加载 lavivagnar 失败:", error);
+            return "";
+        });
+
+    function buildAvatarListDOM(html, isSidebar = false) {
+        const temp = document.createElement("div");
+        temp.innerHTML = html;
+
+        const list = temp.querySelector("#listlavivagnar");
+        if (!list) return null;
+
+        list.style.float = "left";
+        list.style.width = "100%";
+        if (isSidebar) {
+            list.classList.add("sidebar-lavivagnar");
+        }
+
+        // 解封特殊形态
+        const specialForms = list.querySelectorAll('#specialForms, div[style*="display: none"], div[style*="display:none"]');
+        specialForms.forEach(el => el.style.display = "block");
+
+        // 清除多余标签
+        const bigfonter = list.querySelector("#bigfonter");
+        const darkmoder = list.querySelector("#darkmoder");
+        if (bigfonter) bigfonter.remove();
+        if (darkmoder) darkmoder.remove();
+
+        list.querySelectorAll('a.special-text-link').forEach(a => a.remove());
+        list.querySelectorAll("b").forEach(b => {
+            if (!b.textContent.trim() && !b.querySelector("img")) b.remove();
+        });
+        list.querySelectorAll("br").forEach(br => br.remove());
+
+        const walker = document.createTreeWalker(list, NodeFilter.SHOW_TEXT, null, false);
+        const emptyTextNodes = [];
+        while (walker.nextNode()) {
+            if (!walker.currentNode.textContent.trim()) emptyTextNodes.push(walker.currentNode);
+        }
+        emptyTextNodes.forEach(node => node.remove());
+
+        // 转换 <a> 为 <span>
+        list.querySelectorAll("a").forEach(a => {
+            const replacement = document.createElement("span");
+            replacement.className = "avatar-wrap";
+            for (const attr of a.attributes) {
+                if (attr.name.toLowerCase() !== "href") {
+                    replacement.setAttribute(attr.name, attr.value);
+                }
+            }
+            while (a.firstChild) replacement.appendChild(a.firstChild);
+            a.replaceWith(replacement);
+        });
+
+        // 打上 data-char-id 属性并追加角标
+        list.querySelectorAll("img").forEach(img => {
+            img.style.cursor = "pointer";
+            const imgSrc = img.getAttribute("src") || "";
+            const cleanSrc = imgSrc.split("?")[0].split("#")[0];
+            const fileName = cleanSrc.substring(cleanSrc.lastIndexOf("/") + 1);
+            const name = fileName.replace(/\.[^.]+$/, "");
+
+            if (!name) return;
+            img.dataset.charId = name;
+
+            if (fullyAnimatedList.includes(name)) {
+                const badge = document.createElement("img");
+                badge.src = BADGE_IMG_SRC;
+                badge.className = "avatar-badge";
+                if (img.parentNode) img.parentNode.appendChild(badge);
+            }
+        });
+
+        return list;
+    }
+
+    // 异步执行注入（若数据未回包则等待 Promise，绝不跳过）
+    async function performAllInjections(force = false) {
+        const html = lavivagnarRawHtml || await lavivagnarPromise;
+        if (!html) return;
+
+        // 1. 注入底部主容器
+        const mainContainer = document.getElementById("lavivagnar");
+        if (mainContainer && (!mainContainer.querySelector("#listlavivagnar") || force)) {
+            const mainList = buildAvatarListDOM(html, false);
+            if (mainList) mainContainer.replaceChildren(mainList);
+        }
+
+        // 2. 注入侧边栏与手机抽屉
+        const sidebarTargets = [
+            document.getElementById("sidebarLavivagnar"),
+            document.getElementById("sidebar"),
+            document.querySelector(".sidebar"),
+            document.querySelector(".mobile-drawer-container"),
+            document.getElementById("mobile-drawer-container")
+        ].filter(Boolean);
+
+        sidebarTargets.forEach(container => {
+            if (!container.querySelector(".sidebar-lavivagnar") || force) {
+                const sidebarList = buildAvatarListDOM(html, true);
+                if (sidebarList) {
+                    const oldList = container.querySelector(".sidebar-lavivagnar");
+                    if (oldList) oldList.remove();
+                    container.appendChild(sidebarList);
+                }
+            }
+        });
+    }
+
+    function loadLavivagnar() {
+        lavivagnarPromise.then(() => {
+            performAllInjections(true);
+        });
+
+        // 针对手机端汉堡抽屉打开时的 DOM 监听
+        const observer = new MutationObserver(() => {
+            performAllInjections(false);
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+    }
+
+    /* ========= 10. 初始化启动 ========= */
+    const savedCharId = getCookie("saved_char_id");
+    const charInput = document.getElementById("charId");
+    if (savedCharId && charInput) {
+        charInput.value = savedCharId;
+    }
+
+    loadCharNameMap();
+    loadLavivagnar();
+    loadChar();
+</script>
+
+</html>

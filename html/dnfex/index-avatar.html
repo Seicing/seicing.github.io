@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">礼包装扮集</title>
+<link href="https://seicing.com/css/table.css" rel="stylesheet" type="text/css" media="screen" />
+<style>
+    :root {
+        --dnf-avat: #a0522d;
+        --dnf-avat-bg: #F5DEB3;
+    }
+
+    body.theme-dark {
+        --dnf-avat: #D0C9B7;
+        --dnf-avat-bg: #282420;
+    }
+
+    .avatbg {
+        background-color: var(--dnf-avat-bg);
+    }
+
+    .avat {
+        color: var(--dnf-avat);
+    }
+
+    #customers {
+        table-layout: fixed;
+        width: 100%;
+        max-width: 800px;
+    }
+
+    #customers td {
+        width: 25%;
+        text-align: center;
+    }
+
+    #customers img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+</style>
+<script>
+    // 使用全局捕获（Capture）模式，能拦截页面上所有图片的加载失败事件
+    window.addEventListener('error', function (event) {
+        var target = event.target;
+        // 判断触发错误的标签是否是图片
+        if (target && target.tagName === 'IMG') {
+
+            // 创建替代文本标签
+            var textSpan = document.createElement('span');
+
+            // 注意：因为含有 <br> 换行标签，这里必须使用 innerHTML 才能正常换行
+            textSpan.innerHTML = '此职业<br>无此装扮';
+
+            // 使用 Flex 布局实现完美的水平和垂直居中
+            textSpan.style.display = 'flex';
+            textSpan.style.alignItems = 'center';       // 垂直居中
+            textSpan.style.justifyContent = 'center';     // 水平居中
+            textSpan.style.textAlign = 'center';         // 确保多行文本自身也是居中对齐的
+
+            // 设定高度和字体样式（可根据实际情况微调大小和颜色）
+            textSpan.style.minHeight = '150px';
+
+            // 执行替换
+            if (target.parentNode) {
+                target.parentNode.replaceChild(textSpan, target);
+            }
+        }
+    }, true); // 这里的 true（捕获阶段）是关键，不可省略
+</script>
+<script language="javascript" src="https://seicing.com/js/dnfavatar.js"></script>
+<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        // 使用回调函数：只有当 music.html 加载成功后，才会执行 function 内的代码
+        $('#sidebar').load('https://seicing.com/js/list/list_dnf.html', function (response, status, xhr) {
+            if (status == "error") {
+                console.log("侧边栏加载失败: " + xhr.status + " " + xhr.statusText);
+            } else {
+                console.log("侧边栏加载完成，开始执行布局修复...");
+
+                // 1. 如果布局管理函数存在，手动触发一次
+                if (typeof conditionallyManageLayout === 'function') {
+                    conditionallyManageLayout();
+                }
+
+                // 2. 双重保险：如果是手机端，直接强制执行克隆函数
+                if (window.innerWidth < 1280 && typeof cloneSidebarContent === 'function') {
+                    // 给一个小小的延迟，确保浏览器渲染了 DOM
+                    setTimeout(cloneSidebarContent, 50);
+                }
+            }
+        });
+    })
+</script>
+</head>
+
+<body id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <button id="back-to-top-button">▲</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="width:1280px ; margin:auto">
+        <div id="wrapper2">
+            <div id="header" class="container">
+                <div id="logo">
+                    <H1>
+                        <span style="color: #FFFFFF">肥猫的秘密基地</span>
+                    </H1>
+                </div>
+            </div>
+            <div id="page">
+                <div id="content">
+                    <div class="post">
+                        <h2 class="title"><a href="#"><b></b></a></h2>
+                        <div style="clear: both;">&nbsp;</div>
+                        <div class="entry"><div id="lavipage" page="1"></div>
+<div id="avatar-year-menu"></div>
+<br><br>
+<div id="avatar-content"></div>
+</div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:relative; left:-20px">
+                    <div style="font-family: 微软雅黑; font-size: 9">
+    <b>
+        <a id="bigfonter" style="color:#857E6E;cursor:pointer;">大字体</a>
+        <a id="darkmoder" style="color:#857E6E;cursor:pointer;">夜间模式</a>
+    </b>
+    <br><br>
+
+    <a href="https://seicing.com/html/index.html"><b>返回上一页</b></a><br><br>
+    <a href="https://seicing.com/html/index-fatcatpool.html">肥猫池塘</a><br>
+    <a href="https://seicing.com/html/index-dnfclass.html">职业资料</a><br>
+    <a href="https://seicing.com/html/lavivagnar/dnfequipment.html">装备库</a><br>
+    <br>
+
+    <div style="position:relative;">
+        <img src="https://seicing.com/res/1121314.png" draggable="false">
+        <div style="position:absolute; z-index:2; left:2px; top:4px">
+            <span style="color: #FFFFFF"> <b>图鉴</b> </span>
+        </div>
+    </div>
+    <a id="page_1" href="https://seicing.com/html/dnfex/index-avatar.html" style="color:#6B1E1E;">礼包装扮集</a><br>
+    <a id="page_7" href="https://seicing.com/html/dnfex/rare.html">天空装扮集</a><br>
+    <a id="page_11" href="https://seicing.com/html/dnfex/fatsnowman.html">雪人套</a><br>
+    <a id="page_15" href="https://seicing.com/html/dnfex/classavatar.html">职业装扮</a><br>
+    <a id="page_16" href="https://seicing.com/html/dnfex/dnfcharacter.html">角色</a><br>
+    <br>
+
+    <div style="position:relative;">
+        <img src="https://seicing.com/res/1121314.png" draggable="false">
+        <div style="position:absolute; z-index:2; left:2px; top:4px">
+            <span style="color: #FFFFFF"> <b>工具</b> </span>
+        </div>
+    </div>
+    <a id="page_17" href="https://seicing.com/html/dnfex/rotsprite.html">像素图旋转低失真工具</a><br>
+    <a id="page_18" href="https://seicing.com/html/dnfex/dnfex.html">DNF Extractor</a><br>
+    <a id="page_19" href="https://seicing.com/html/dnfex/koiex.html">恋恋のex黑猫版4.5</a><br>
+</div>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
+                    
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<!--异步标签-->
+
+</html>

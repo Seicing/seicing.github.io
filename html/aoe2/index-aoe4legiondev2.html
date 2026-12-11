@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">名词表</title>
+<link href="https://seicing.com/css/table.css" rel="stylesheet" type="text/css" media="screen" />
+<style>
+    [v-cloak] {
+        display: none;
+    }
+
+    #aoe4names {
+        text-align: left;
+    }
+
+    .nt-status {
+        padding: 12px 2px;
+        color: #777777;
+    }
+
+    .nt-err {
+        color: #c0392b;
+    }
+
+    .nt-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .nt-table th,
+    .nt-table td {
+        border: 1px solid #bbbbbb;
+        padding: 3px 6px;
+        vertical-align: middle;
+    }
+
+    .nt-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: #F5F8FA;
+        font-weight: 600;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .nt-table tbody tr:nth-child(even) {
+        background-color: #F5F8FA;
+    }
+
+    .nt-table tbody tr:hover {
+        background-color: #fffde8;
+    }
+
+    .nt-icon-th,
+    .nt-icon {
+        width: 56px;
+        text-align: center;
+    }
+
+    .nt-icon img {
+        display: block;
+        margin: 0 auto;
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        border: 0;
+    }
+
+    .nt-noimg {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        line-height: 38px;
+        color: #999999;
+        border: 1px dashed #cccccc;
+        box-sizing: border-box;
+    }
+
+    .nt-cell {
+        text-align: left;
+        word-break: break-word;
+    }
+
+    .nt-cell a {
+        color: var(--text-primary);
+        text-decoration: none;
+    }
+
+    .nt-cell a:hover {
+        text-decoration: underline;
+    }
+
+    /* 六语言列的疏密：中日韩窄一点，西文宽一点 */
+    .nt-cell.nt-cjk {
+        width: 12%;
+    }
+
+    .nt-cell.nt-latin {
+        width: 16%;
+    }
+
+    /* 深色模式：只叠半透明底色，文字颜色沿用站点的 --text-link / --text-primary */
+    body.theme-dark .nt-table thead th {
+        background-color: var(--bg-body-color2, #2b2b2b);
+    }
+
+    body.theme-dark .nt-table th,
+    body.theme-dark .nt-table td {
+        border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body.theme-dark .nt-table tbody tr:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.035);
+    }
+
+    body.theme-dark .nt-table tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body.theme-dark .nt-noimg {
+        color: #8c8577;
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+</style>
+<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"> </script>
+<script type="text/javascript" src="https://seicing.com/js/vue3.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#sidebar').load('https://seicing.com/js/list/list_aoe.html');
+    })
+</script>
+</head>
+
+<body id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <button id="back-to-top-button">▲</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="width:1280px ; margin:auto">
+        <div id="wrapper2">
+            <div id="header" class="container">
+                <div id="logo">
+                    <H1>
+                        <span style="color: #FFFFFF">肥猫的秘密基地</span>
+                    </H1>
+                </div>
+            </div>
+            <div id="page">
+                <div id="content">
+                    <div class="post">
+                        <h2 class="title"><a href="#"><b></b></a></h2>
+                        <div style="clear: both;">&nbsp;</div>
+                        <div class="entry"><div id="lavipage" page="4182"></div>
+<div id="aoe4names" v-cloak>
+    <p class="nt-status" v-if="loading">数据载入中…</p>
+    <p class="nt-status nt-err" v-else-if="error">载入失败：{{ error }}</p>
+    <div v-else>
+        <table class="nt-table">
+            <thead>
+                <tr>
+                    <th class="nt-icon-th">图标</th>
+                    <th v-for="c in cols" :key="c.key">{{ c.label }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="item in items" :key="item.id">
+                    <td class="nt-icon">
+                        <a :href="item.link + '.html'" target="_blank" rel="noopener">
+                            <img v-if="!item._err" :src="item.icon" :alt="item.name['zh-hans']" width="40" height="40"
+                                loading="lazy" @error="markErr(item)">
+                            <span v-else class="nt-noimg">?</span>
+                        </a>
+                    </td>
+                    <td v-for="c in cols" :key="c.key" :class="['nt-cell', c.cls]">
+                        <a :href="item.link + '.html'" target="_blank" rel="noopener" :title="item.name[c.key]">{{
+                            item.name[c.key] }}</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:relative; left:-20px">
+                    
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
+                    
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<script type="text/javascript">
+        (function () {
+            if (typeof Vue === 'undefined') {
+                document.getElementById('aoe4names').innerHTML =
+                    '<p class="nt-status nt-err">Vue 未能载入（https://seicing.com/js/vue3.js）</p>';
+                return;
+            }
+
+            Vue.createApp({
+                data() {
+                    return {
+                        items: [],
+                        loading: true,
+                        error: '',
+                        // 六种语言的显示顺序与表头
+                        cols: [
+                            { key: 'zh-hans', label: '简体中文', cls: 'nt-cjk' },
+                            { key: 'zh-hant', label: '繁體中文', cls: 'nt-cjk' },
+                            { key: 'en', label: 'English', cls: 'nt-latin' },
+                            { key: 'de', label: 'Deutsch', cls: 'nt-latin' },
+                            { key: 'ja', label: '日本語', cls: 'nt-cjk' },
+                            { key: 'ko', label: '한국어', cls: 'nt-cjk' }
+                        ]
+                    };
+                },
+                async mounted() {
+                    try {
+                        const res = await fetch('https://seicing.com/js/aoe4_names.json', { cache: 'no-cache' });
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        const data = await res.json();
+                        if (!Array.isArray(data)) throw new Error('JSON 结构不是数组');
+                        this.items = data;
+                    } catch (err) {
+                        this.error = err.message;
+                        console.error('[aoe4_names] 载入失败', err);
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                methods: {
+                    // 图标缺失时退化成占位方框，而不是留一个破图标
+                    markErr(item) {
+                        item._err = true;
+                    }
+                }
+            }).mount('#aoe4names');
+        })();
+</script>
+
+</html>

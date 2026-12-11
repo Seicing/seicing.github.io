@@ -1,0 +1,1609 @@
+/* =====================================================================
+   1. CSS 变量定义区 (仅控制颜色，绝不涉及任何物理像素大小)
+   ===================================================================== */
+:root {
+    --tech-active-shadow2: drop-shadow(0 0 2px rgb(255, 0, 0));
+
+    /* --- 日间模式基础配色变量 --- */
+    --bg-body-color: #ffffff;
+    --text-primary: #4D4D4D;
+    --text-title: #000000;
+    --text-link: #949085;
+    --text-link-hover-bg: #ffffff;
+    --special-link-color: #0010ff;
+    --special-text-link: #949085;
+
+    /* --- 侧边栏/徽标/页脚特有的浅金色调 --- */
+    --gold-muted: #CABC85;
+    --text-sidebar-p: #CABC85;
+    --text-sidebar-h2: #2E2E2E;
+    --border-sidebar-li: 1px dashed #A5A08C;
+
+    /* --- 辅助元素与表格日间配色 --- */
+    --border-table: 1px solid grey;
+    --bg-table-highlight: #F5F8FA;
+    --hr-color: 1px solid #555555;
+
+    /* --- 滚动条日间配色 --- */
+    --scroll-track-bg-1: rgb(241, 235, 217);
+    --scroll-track-bg-2: rgb(255, 255, 255);
+    --scroll-thumb-bg: rgb(172, 166, 151);
+
+    /* --- 页脚与平板特定日间配色 --- */
+    --bg-footer: #3D3630;
+    --text-footer: #CABC85;
+    --tablet-html-bg: #e2ddca;
+    --tablet-wrapper-bg: #ffffff;
+
+    /* --- 科技树专用变量 --- */
+    --tech-active-shadow: drop-shadow(0 0 1px rgba(0, 0, 0, 1));
+    --tech-off-opacity: 0.3;
+    --tech-off-filter: sepia(1) saturate(0) hue-rotate(-30deg);
+
+    /* --- 控制台按钮基础颜色 --- */
+    --btn-active-color: #6B1E1E;
+    --btn-inactive-color: #857E6E;
+
+    /* --- 自定义模板扩展色彩日间默认值 --- */
+    --logo-link-color: #FFFFFF;
+    --logo-p-color: #FFFFFF;
+    --search-bg: #D0C9B7;
+    --search-submit-bg: #1D1D1D;
+    --search-submit-color: #FFF;
+    --menu-link-color: #FFFFFF;
+
+    --aoe4-title: #6e6e85;
+    --aoe4-statsagefont: #4D4D4D;
+    --aoe4-statsage1: #ddffda;
+    --aoe4-statsage2: #faffde;
+    --aoe4-statsage3: #fff1e1;
+    --aoe4-statsage4: #fce1e1;
+
+    --saga2-table: #6da6e2;
+    --saga2-table-st: #d2d2d2;
+    --saga2-table-bg: #2763a5;
+    --saga2-table-1: #ffffff;
+    --saga2-table-2: #f0f0f0;
+
+    --laviva-blue: #e1d9d0;
+    --laviva-white: #faf5ef;
+
+    --lavihaednoneoff: #a0522d;
+    --lavihaednoneon: #ff0000;
+    --lavihaedhaoff: #D0C9B7;
+    --lavihaedhaon: #0010ff;
+
+    --saic-01: #888888;
+    --saic-02: #ffffff;
+    --saic-03: #f0f6fd;
+}
+
+/* =====================================================================
+   2. 布局差异覆写 (保持默认无头自适应)
+   ===================================================================== */
+body.layout-headless {
+    --text-title: #000000;
+    --tablet-html-bg: #ffffff;
+}
+
+body.theme-winter {
+
+    img[src*="1121314.png"] {
+        filter: hue-rotate(185deg) saturate(0.6) brightness(1.05);
+        transition: filter 0.3s ease;
+    }
+
+    /* --- 冬季日间模式基础配色变量 --- */
+    --bg-body-color: #ffffff;
+    /* 冰川浅蓝灰背景 */
+    --text-primary: #384C5E;
+    /* 深蓝灰色正文 */
+    --text-title: #1E2D3D;
+    /* 极夜深蓝标题 */
+    --text-link: #4A7A96;
+    --text-link3: #4A7A96;
+    /* 冰晶蓝链接 */
+    --text-link-hover-bg: #F0F6FC;
+    /* 悬停微白背景 */
+    --special-link-color: #0066CC;
+    /* 亮蓝色特殊链接 */
+    --special-link-color2: #6A8EAE;
+    --special-text-link: #b4bacb;
+
+    /* --- 侧边栏冬季配色 --- */
+    --text-sidebar-p: #546E85;
+    --text-sidebar-h2: #1E2D3D;
+    --text-sidebar-a: #4A7A96;
+    --text-sidebar-a-2: #8AB0C7;
+    --border-sidebar-li: 1px dashed #B0C4DE;
+
+    /* --- 辅助元素与表格冬季配色 --- */
+    --border-table: 1px solid #A8C5DF;
+    --bg-table-highlight: #F0F6FD;
+    --hr-color: 1px solid #8FB3D4;
+
+    /* --- 滚动条冬季配色 --- */
+    --scroll-track-bg-1: #D2E3F3;
+    --scroll-track-bg-2: #EAF2F8;
+    --scroll-thumb-bg: #8FB3D4;
+
+    /* --- 页脚与平板特定冬季配色 --- */
+    --bg-footer: #243447;
+    /* 深冷色页脚 */
+    --text-footer: #9FB8D0;
+    --tablet-html-bg: #D4E4F4;
+    --tablet-wrapper-bg: #FFFFFF;
+
+    /* --- 控制台按钮冬季颜色 --- */
+    --btn-active-color: #1E6B9E;
+    --btn-inactive-color: #b4bacb;
+
+    /* --- 游戏 UI 元素冬季微调 --- */
+    --aoe4-title: #6e6e85;
+    --aoe4-statsagefont: #4D4D4D;
+    --aoe4-statsage1: #ddffda;
+    --aoe4-statsage2: #faffde;
+    --aoe4-statsage3: #fff1e1;
+    --aoe4-statsage4: #fce1e1;
+
+    --radar-grid: #B8CCE2;
+    /* 冬季冰蓝雷达网格线 */
+
+    --back-to-top-button-hover: #4A7A96;
+    --back-to-top-button-main: #2C4A63;
+    --back-to-top-button-font: #FFFFFF;
+    --trader937: #E1F0FF;
+
+    --lavihaednoneoff: #a0522d;
+    --lavihaednoneon: #ff0000;
+    --lavihaedhaoff: #b4bacb;
+    --lavihaedhaon: #004f84;
+
+    --saic-01: #888888;
+    --saic-02: #ffffff;
+    --saic-03: #F5F8FA;
+    --laviva-blue: #cae5ff;
+    --laviva-white: #eff7ff;
+
+}
+
+/* =====================================================================
+   9.1 冬季日间模式背景图覆写
+   (你可以准备对应的雪景/冷色调背景图：img01_winter.png 等，若没有可暂时用原图或留空)
+   ===================================================================== */
+body.theme-winter {
+    background-image: none;
+}
+
+body.theme-winter #wrapper {
+    background-image: none;
+}
+
+body.theme-winter #wrapper2 {
+    background-image: none;
+}
+
+body.layout-large.theme-winter #wrapper {
+    background-image: url(https://seicing.com/res/img03b_winter.png);
+}
+
+body.layout-large.theme-winter #wrapper2 {
+    background-image: url(https://seicing.com/res/img02b_winter.png);
+}
+
+/* =====================================================================
+   春季日间模式配色覆写 (Spring Mode Theme)
+   ===================================================================== */
+body.theme-spring {
+    img[src*="1121314.png"] {
+        /* 将原本的棕褐色通过色相旋转变成高贵清冷的铃兰紫调 */
+        filter: hue-rotate(250deg) saturate(0.7) brightness(1.1);
+        transition: filter 0.3s ease;
+    }
+
+    --bg-body-color: #ffffff;
+    /* 铃兰幽谷淡紫灰背景 F3EFEF */
+    --text-primary: #524B5C;
+    /* 幽暗的紫灰色正文 */
+    --text-title: #322B3D;
+    /* 深邃铃兰紫标题 */
+    --text-link: #8A73A9;
+    /* 铃兰淡紫链接 */
+    --text-link3: #8A73A9;
+    --text-link-hover-bg: #EAE5F2;
+    /* 悬停微紫白背景 */
+    --special-link-color: #3b00ff;
+    /* 浓郁铃兰紫特殊链接 */
+    --special-link-color2: #807393;
+    --special-text-link: #C4B8D4;
+
+    --text-sidebar-p: #6E647D;
+    --text-sidebar-h2: #322B3D;
+    --text-sidebar-a: #8A73A9;
+    --text-sidebar-a-2: #B3A4C7;
+    --border-sidebar-li: 1px dashed #D4C9E2;
+
+    --border-table: 1px solid #D1C5E0;
+    --bg-table-highlight: #f0f6fd;
+    --hr-color: 1px solid #B8A9CC;
+
+    --scroll-track-bg-1: #E4DCF0;
+    --scroll-track-bg-2: #F0EBF7;
+    --scroll-thumb-bg: #B8A9CC;
+
+    --bg-footer: #30283D;
+    /* 幽紫深灰页脚 */
+    --text-footer: #B8A9CC;
+    --tablet-html-bg: #E8E0F2;
+    --tablet-wrapper-bg: #FFFFFF;
+
+    --btn-active-color: #3b00ff;
+    --btn-inactive-color: #B3A4C7;
+
+    --aoe4-title: #6e6e85;
+    --aoe4-statsagefont: #4D4D4D;
+    --aoe4-statsage1: #ddffda;
+    --aoe4-statsage2: #faffde;
+    --aoe4-statsage3: #fff1e1;
+    --aoe4-statsage4: #fce1e1;
+
+    --radar-grid: #D1C5E0;
+    /* 铃兰紫雷达网格线 */
+    --back-to-top-button-hover: #8A7A96;
+    --back-to-top-button-main: #3C324D;
+    --back-to-top-button-font: #FFFFFF;
+    --trader937: #F0EBF7;
+
+    --lavihaednoneoff: #a0522d;
+    --lavihaednoneon: #ff0000;
+    --lavihaedhaoff: #C4B8D4;
+    --lavihaedhaon: #3b00ff;
+
+    --saic-01: #888888;
+    --saic-02: #ffffff;
+    --saic-03: #f0f6fd;
+    --laviva-blue: #e7ddff;
+    --laviva-white: #f5eefc;
+
+}
+
+body.theme-spring {
+    background-image: none;
+}
+
+body.theme-spring #wrapper {
+    background-image: none;
+}
+
+body.theme-spring #wrapper2 {
+    background-color: none;
+}
+
+body.layout-large.theme-spring #wrapper {
+    background-image: url(https://seicing.com/res/img03b_spring.png);
+}
+
+body.layout-large.theme-spring #wrapper2 {
+    background-image: url(https://seicing.com/res/img02b_spring.png);
+}
+
+
+
+/* =====================================================================
+   秋季金秋日间模式配色覆写 (Autumn Golden Theme)
+   ===================================================================== */
+body.theme-autumn {
+    img[src*="1121314.png"] {
+        /* 将原本的棕褐色旋转成深秋的金红/琥珀枫叶色调 */
+        filter: hue-rotate(300deg) saturate(1.2) brightness(1.05);
+        transition: filter 0.3s ease;
+    }
+
+    /* --- 秋季日间模式基础配色变量 --- */
+    --bg-body-color: #ffffff;          /* 暖麦色/浅秋香米色背景 */
+    --text-primary: #594D3F;           /* 浓郁的秋褐灰正文 */
+    --text-title: #382A1B;             /* 栗木深棕标题 */
+    
+    /* 链接统一使用夜间模式的霓虹绿色 */
+    --text-link: #9e0000;
+    --text-link3: #9e0000;
+    
+    --text-link-hover-bg: #EFE8DC;     /* 悬停微暖背景 */
+    --special-link-color: #9e0000;
+    --special-link-color2: #A67C52;    
+    --special-text-link: #C49A6C;
+
+    /* --- 侧边栏秋季配色 --- */
+    --text-sidebar-p: #73614E;
+    --text-sidebar-h2: #382A1B;
+    --text-sidebar-a: #815f3b;
+    --text-sidebar-a-2: #C49A6C;
+    --border-sidebar-li: 1px dashed #D9C3A9;
+
+    /* --- 辅助元素与表格秋季配色 --- */
+    --border-table: 1px solid #D9C3A9;
+    --bg-table-highlight: #FAF5EE;
+    --hr-color: 1px solid #A67C52;
+
+    /* --- 滚动条秋季配色 --- */
+    --scroll-track-bg-1: #EFE6D8;
+    --scroll-track-bg-2: #F7F3EC;
+    --scroll-thumb-bg: #C49A6C;
+
+    /* --- 页脚与平板特定秋季配色 --- */
+    --bg-footer: #2C2117;              /* 深琥珀/栗木色页脚 */
+    --text-footer: #C49A6C;
+    --tablet-html-bg: #EAE2D5;
+    --tablet-wrapper-bg: #FFFFFF;
+
+    /* --- 控制台按钮秋季颜色 --- */
+    --btn-active-color: #9e0000;
+    --btn-inactive-color: #C49A6C;
+
+    /* --- 游戏 UI 元素秋季微调 --- */
+    --aoe4-title: #8C6A47;
+    --aoe4-statsagefont: #4D4D4D;
+    --aoe4-statsage1: #ddffda;
+    --aoe4-statsage2: #faffde;
+    --aoe4-statsage3: #fff1e1;
+    --aoe4-statsage4: #fce1e1;
+
+    --radar-grid: #D9C3A9;             /* 秋季暖色雷达网格线 */
+    --back-to-top-button-hover: #A67C52;
+    --back-to-top-button-main: #382A1B;
+    --back-to-top-button-font: #FFFFFF;
+    --trader937: #FDF5E6;
+
+    --lavihaednoneoff: #350037;
+    --lavihaednoneon: #e600e6;
+    --lavihaedhaoff: #C49A6C;
+    --lavihaedhaon: #9e0000;
+
+    --saic-01: #888888;
+    --saic-02: #ffffff;
+    --saic-03: #FAF5EE;
+    --laviva-blue: #ded2c1;
+    --laviva-white: #FAF5EE;
+}
+
+/* =====================================================================
+   秋季背景图定义
+   ===================================================================== */
+body.theme-autumn {
+    background-image: none;
+}
+
+body.theme-autumn #wrapper {
+    background-image: none;
+}
+
+body.theme-autumn #wrapper2 {
+    background-image: none;
+}
+
+body.layout-large.theme-autumn #wrapper {
+    background-image: url(https://seicing.com/res/img03b_autumn.png);
+}
+
+body.layout-large.theme-autumn #wrapper2 {
+    background-image: url(https://seicing.com/res/img02b_autumn.png);
+}
+
+
+/* =====================================================================
+   3. 夜间模式配色覆写 (全部统一为 #373331 纯色，无任何背景图)
+   ===================================================================== */
+body.theme-dark {
+    --tech-active-shadow2: drop-shadow(0 0 4px rgb(255, 208, 0));
+
+    --bg-body-color: #1C1815;
+    /* 统一底色为 #373331 */
+    --text-primary: #e2ddca;
+    --text-title: #ffffff;
+    --text-link: rgb(0, 255, 172);
+    /* 默认超链接在夜间自动变为霓虹绿 */
+    --text-link-hover-bg: #2d2925;
+    --special-link-color: rgb(0, 255, 172);
+    --special-text-link: #8c8577;
+
+    /* 侧边栏及页脚特有的古朴浅金色调 (夜间过渡) */
+    --gold-muted: #b0a170;
+    --text-sidebar-p: #b0a170;
+    --text-sidebar-h2: #e2ddca;
+    --border-sidebar-li: 1px dashed #4e4840;
+
+    /* 辅助元素与表格夜间 */
+    --border-table: 1px solid #4e4840;
+    --bg-table-highlight: #282420;
+    --hr-color: 1px solid #555555;
+
+    /* 滚动条夜间 */
+    --scroll-track-bg-1: #282420;
+    --scroll-track-bg-2: #1c1815;
+    --scroll-thumb-bg: #5a5349;
+
+    /* 页脚与特定模块夜间 */
+    --bg-footer: #151311;
+    --text-footer: #b0a170;
+    --tablet-html-bg: #1C1815;
+    --tablet-wrapper-bg: #373331;
+    /* 平板模式下的内容区同样设为夜间深色 */
+
+    /* 控制台按钮夜间颜色 */
+    --btn-active-color: rgb(0, 255, 172);
+    --btn-inactive-color: #8c8577;
+
+    /* 控制台辅助属性 */
+    --logo-link-color: #ffffff;
+    --logo-p-color: #e2ddca;
+    --search-bg: #2d2925;
+    --search-submit-bg: #151311;
+    --search-submit-color: #e2ddca;
+    --menu-link-color: #ffffff;
+
+    --aoe4-title: #b9b9e4;
+    --aoe4-statsagefont: #e2ddca;
+    --aoe4-statsage1: rgba(5, 55, 0, 0.5);
+    --aoe4-statsage2: rgba(88, 81, 0, 0.5);
+    --aoe4-statsage3: rgba(72, 38, 0, 0.5);
+    --aoe4-statsage4: rgba(75, 0, 0, 0.5);
+
+    --saga2-table: #282420;
+    --saga2-table-st: #282420;
+    --saga2-table-bg: #2764a500;
+    --saga2-table-1: #28242000;
+    --saga2-table-2: #28242000;
+
+    --laviva-blue: #282420;
+    --laviva-white: #282420;
+
+    --lavihaednoneoff: #a0522d;
+    --lavihaednoneon: #ff0000;
+    --lavihaedhaoff: #8c8577;
+    --lavihaedhaon: rgb(0, 255, 172);
+
+    --saic-01: #888888;
+    --saic-02: #1C1815;
+    --saic-03: #282420;
+}
+
+body.layout-headless.theme-dark {
+    --text-title: #ffffff;
+    --tablet-html-bg: #1c1815;
+}
+
+
+/* =====================================================================
+   4. 背景图加载与夜间模式强制纯色重置 (100% 精准控制)
+   ===================================================================== */
+
+/* 日间默认背景加载规则 */
+body {
+    background-color: var(--bg-body-color);
+    background-image: none;
+    background-repeat: repeat-x;
+    background-position: left top;
+}
+
+#wrapper {
+    background-image: url(https://seicing.com/res/img03lb2.png);
+    background-repeat: repeat-y;
+    background-position: center top;
+}
+
+#wrapper2 {
+    background-image: url(https://seicing.com/res/img02lb2.png);
+    background-repeat: no-repeat;
+    background-position: center top;
+}
+
+#wrapper3 {
+    background-image: url(https://seicing.com/res/img04lb2.png);
+    background-repeat: no-repeat;
+    background-position: center bottom;
+}
+
+/* 核心夜间覆写：强制移除所有背景图片，底色完全由 #373331 纯色填充 */
+body.theme-dark {
+    background-image: none !important;
+    background-color: #1C1815 !important;
+}
+
+body.theme-dark #wrapper,
+body.theme-dark #wrapper2,
+body.theme-dark #wrapper3 {
+    background-image: none !important;
+    background-color: transparent !important;
+}
+
+
+/* =====================================================================
+   5. 核心样式主体 (应用尺寸与颜色变量，不改动一分一毫的像素/位置属性)
+   ===================================================================== */
+img[src$="/n.png"] {
+    filter: brightness(0) invert(1);
+}
+
+body.theme-dark img[src$="/n.png"] {
+    filter: none !important;
+}
+
+.special-text-link {
+    color: var(--special-text-link);
+    text-decoration-line: none;
+}
+
+.aoe4title {
+    color: var(--aoe4-title);
+}
+
+.aoe4statsage1 {
+    background-color: var(--aoe4-statsage1);
+    color: var(--aoe4-statsagefont);
+}
+
+.aoe4statsage2 {
+    background-color: var(--aoe4-statsage2);
+    color: var(--aoe4-statsagefont);
+}
+
+.aoe4statsage3 {
+    background-color: var(--aoe4-statsage3);
+    color: var(--aoe4-statsagefont);
+}
+
+.aoe4statsage4 {
+    background-color: var(--aoe4-statsage4);
+    color: var(--aoe4-statsagefont);
+}
+
+.saga2tablebg {
+    background-color: var(--saga2-table-bg);
+}
+
+.saga2table {
+    background-color: var(--saga2-table);
+}
+
+.saga2tablest {
+    background-color: var(--saga2-table-st);
+}
+
+.saga2table1 {
+    background-color: var(--saga2-table-1);
+}
+
+.saga2table2 {
+    background-color: var(--saga2-table-2);
+}
+
+.lavivablue {
+    background-color: var(--laviva-blue);
+}
+
+.lavivawhite {
+    background-color: var(--laviva-white);
+}
+
+.lavihaednoneoff {
+    color: var(--lavihaednoneoff);
+    text-decoration-line: none;
+}
+
+.lavihaednoneon {
+    color: var(--lavihaednoneon);
+    text-decoration-line: none;
+}
+
+.lavihaedhaoff {
+    color: var(--lavihaedhaoff);
+    text-decoration-line: none;
+}
+
+.lavihaedhaon {
+    color: var(--lavihaedhaon);
+    text-decoration-line: none;
+}
+
+.special-link {
+    color: var(--special-link-color);
+    text-decoration-line: none;
+}
+
+#scroll-2::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+#scroll-2::-webkit-scrollbar-button {
+    background-color: var(--scroll-thumb-bg);
+    display: none;
+}
+
+#scroll-2::-webkit-scrollbar-track {
+    background: var(--scroll-track-bg-2);
+}
+
+#scroll-2::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb-bg);
+    border-radius: 4px;
+}
+
+#scroll-2::-webkit-scrollbar-corner {
+    background: var(--scroll-thumb-bg);
+}
+
+#scroll-2::-webkit-scrollbar-resizer {
+    background: var(--scroll-thumb-bg);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-button {
+    background-color: var(--scroll-thumb-bg);
+    display: none;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scroll-track-bg-2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb-bg);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--scroll-thumb-bg);
+}
+
+::-webkit-scrollbar-resizer {
+    background: var(--scroll-thumb-bg);
+}
+
+body {
+    font-size: 9pt;
+    color: var(--text-primary);
+}
+
+.civ-active938 {
+    filter: var(--tech-active-shadow2);
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.theme-dark .civ-active938 {
+    filter: var(--tech-active-shadow2);
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    padding: 0;
+    font-weight: normal;
+    color: var(--text-title);
+    transition: color 0.3s ease;
+}
+
+h1 {
+    font-size: 2em;
+}
+
+body.font-big h1 {
+    font-size: 1.7em;
+}
+
+h2 {
+    font-size: var(--h2-font-size);
+}
+
+h3 {
+    font-size: 1.6em;
+}
+
+p,
+ul,
+ol {
+    margin-top: 0;
+    line-height: 240%;
+}
+
+#wrapper {
+    z-index: -20;
+}
+
+@media screen and (orientation:portrait) {
+    #wrapper {
+        width: 1280px
+    }
+}
+
+.container {
+    width: 1800px;
+    margin: 0px auto;
+}
+
+
+/* Header */
+
+#header {
+    width: 1800px;
+    height: 10px;
+    margin: 0px auto;
+    padding: 0px;
+}
+
+#lowder {
+    width: 1800px;
+    height: 10px;
+    margin: 0px auto;
+    padding: 0px;
+}
+
+
+/* Logo */
+
+#logo {
+    float: left;
+    width: 288px;
+    height: 100px;
+    margin: 0;
+    padding: 0;
+    color: #FFFFFF;
+}
+
+#logo h1 {
+    padding: 30px 0px 0px 0px;
+    letter-spacing: -3px;
+    text-align: center;
+    text-transform: lowercase;
+    font-size: 40px;
+}
+
+#logo h1 span {
+    color: var(--gold-muted);
+}
+
+#logo h1 a {
+    color: var(--logo-link-color);
+}
+
+#logo p {
+    margin: 0;
+    padding: 0px 0 0 0px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--logo-p-color);
+}
+
+#logo p a {
+    color: var(--logo-link-color);
+}
+
+#logo a {
+    border: none;
+    background: none;
+    text-decoration: none;
+    color: var(--text-title);
+}
+
+
+/* Search */
+
+#search {
+    float: right;
+    width: 280px;
+    height: 60px;
+    padding: 20px 0px 0px 0px;
+}
+
+#search form {
+    height: 41px;
+    margin: 0;
+    padding: 10px 0 0 20px;
+}
+
+#search fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+#search-text {
+    width: 170px;
+    padding: 6px 5px 3px 5px;
+    border: none;
+    background: var(--search-bg);
+    text-transform: lowercase;
+    font: normal 11px Arial, Helvetica, sans-serif;
+}
+
+#search-submit {
+    width: 50px;
+    height: 22px;
+    border: none;
+    background: var(--search-submit-bg);
+    color: var(--search-submit-color);
+}
+
+
+/* Menu */
+
+#menu {
+    float: right;
+    width: 1800px;
+    height: 100px;
+    margin: 0px auto;
+    padding: 0px;
+}
+
+#menu ul {
+    float: right;
+    margin: 0;
+    padding: 50px 20px 0px 0px;
+    list-style: none;
+    line-height: normal;
+}
+
+#menu li {
+    float: left;
+    padding: 0px 15px 0px 15px;
+}
+
+#menu a {
+    display: block;
+    height: 20px;
+    margin-right: 1px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: normal;
+    color: var(--menu-link-color);
+    border: none;
+}
+
+#menu a:hover,
+#menu .current_page_item a {
+    text-decoration: none;
+}
+
+
+/* Page */
+
+#page {
+    width: 1850px;
+    margin: 0px auto;
+}
+
+
+/* Content */
+
+#content {
+    float: right;
+    width: 1800px;
+    padding: 0px 30px;
+}
+
+.post {
+    overflow: hidden;
+    margin-bottom: 20px;
+
+}
+
+.post .title {
+    margin: 0px;
+    padding: 7px 0px 0px 0px;
+    letter-spacing: -1px;
+}
+
+.post .title a {
+    border: none;
+    letter-spacing: 1px;
+    letter-spacing: -1px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 26px;
+    font-weight: normal;
+    color: var(--text-link);
+}
+
+.post .meta {
+    margin-bottom: 30px;
+    padding: 0px;
+    letter-spacing: 1px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.post .meta .date {
+    float: left;
+}
+
+.post .meta .posted {
+    float: right;
+}
+
+.post .entry {
+    padding: 0px 0px 30px 0px;
+    padding-bottom: 20px;
+}
+
+.entry {
+    min-height: 500px
+}
+
+.links {
+    float: right;
+    margin: 20px 0px 30px 0px;
+    text-align: right;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.more {
+    display: block;
+    float: left;
+    padding: 0px 0px 0px 0px;
+    margin-right: 30px;
+}
+
+.comments {
+    display: block;
+    float: left;
+    padding: 0px 0px 0px 0px;
+}
+
+
+/* Sidebar */
+
+#sidebar {
+    float: left;
+    width: 0px;
+    margin: 0px;
+    color: var(--sidebar-text);
+}
+
+#sidebar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#sidebar li {
+    margin: 0;
+    padding: 0;
+}
+
+#sidebar li ul {
+    margin: 0px 0px;
+    padding-bottom: 50px;
+}
+
+#sidebar li li {
+    line-height: 35px;
+    border-bottom: var(--border-sidebar-li);
+    margin: 0px 30px;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+
+#sidebar li li a {
+    padding: 0px 0px 0px 0px;
+}
+
+#sidebar h2 {
+    margin: 0px;
+    padding: 0px 0px 10px 0px;
+    padding-left: 30px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: normal;
+    color: var(--text-sidebar-h2);
+}
+
+#sidebar p {
+    margin: 0 0px;
+    padding: 0px 30px 20px 30px;
+    font-size: 14px;
+}
+
+#sidebar a {
+    border: none;
+    color: var(--text-link);
+}
+
+#sidebar a:hover {
+    text-decoration: underline;
+}
+
+
+/* Calendar */
+
+#calendar_wrap {
+    padding: 20px;
+}
+
+#calendar table {
+    width: 100%;
+}
+
+#calendar tbody td {
+    text-align: center;
+}
+
+#calendar #next {
+    text-align: right;
+}
+
+
+/* Footer */
+
+#footer {
+    width: 940px;
+    margin: 0px auto;
+    padding: 20px 0px;
+    background: var(--bg-footer);
+    color: var(--text-footer);
+}
+
+#footer p {
+    margin: 0;
+    line-height: normal;
+    letter-spacing: 2px;
+    text-align: center;
+    text-decoration: none;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: normal;
+    font-size: 10px;
+}
+
+#footer a {
+    color: var(--text-link);
+}
+
+#banner {
+    width: 940px;
+    margin: 0px auto;
+    height: 150px;
+}
+
+
+/* ================================
+   移动抽屉：仅在手机 / 平板显示
+   ================================ */
+
+/* 默认：显示（给 <1280px 用） */
+#mobile-drawer-container {
+    display: block;
+}
+
+/* 电脑模式：强制隐藏 */
+@media (min-width: 1280px) {
+    #mobile-drawer-container {
+        display: none !important;
+    }
+}
+
+
+/* ======================================================== */
+/* === 1. 全局/桌面端样式 === */
+/* ======================================================== */
+/* 默认隐藏移动端专属元素 */
+#sidebar-toggle-button,
+#sidebar-overlay,
+#mobile-drawer-container {
+    display: none !important;
+}
+
+/* --- 1. 基础样式 (所有分辨率通用) --- */
+#back-to-top-button {
+    display: block !important;
+    position: fixed;
+    z-index: 1000;
+    width: 40px;
+    height: 40px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 40px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease-in-out;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out, left 0.3s ease-in-out;
+}
+
+#back-to-top-button:hover {
+    background-color: #555;
+}
+
+/* --- 2. 电脑模式 (>= 1280px) 的默认位置 --- */
+#back-to-top-button {
+    bottom: auto;
+    top: 20px;
+    left: auto;
+    right: 20px;
+}
+
+
+
+/* --- 规则 B：手机 --- 767px */
+@media only screen and (max-width: 767px) {
+    .rightline {
+        float: right;
+        margin-left: 5px;
+        margin-bottom: 5px
+    }
+
+    .container {
+        width: 100%
+    }
+
+    #header {
+        width: 100%
+    }
+
+    #back-to-top-button {
+        top: 70px;
+        right: 15px;
+        bottom: auto;
+    }
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+        position: relative;
+    }
+
+    #wrapper,
+    #wrapper2,
+    #page,
+    #content,
+    .post {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .entry {
+        padding: 10px 15px;
+    }
+
+    .entry,
+    .entry p,
+    .entry li {
+        overflow-wrap: break-word;
+        word-break: break-all;
+    }
+
+    .entry img,
+    .entry video,
+    .entry iframe {
+        max-width: 100% !important;
+        height: auto !important;
+        box-sizing: border-box;
+    }
+
+    .entry input[type="text"],
+    .entry input[type="password"],
+    .entry textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .entry textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    #sidebar {
+        display: none !important;
+    }
+
+    #sidebar-toggle-button {
+        display: block !important;
+        position: fixed;
+        top: 5px;
+        left: auto;
+        right: 15px;
+        z-index: 1001;
+        width: 40px;
+        height: 40px;
+        background-color: #333;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    #sidebar-overlay {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #mobile-drawer-container {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 280px;
+        max-width: 80%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.85) !important;
+        z-index: 999;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-shadow: -3px 0 15px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    body.sidebar-open #mobile-drawer-container {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open #sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.sidebar-open {
+        overflow: hidden !important;
+    }
+
+    #empire,
+    div:has(> .saic) {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #empire {
+        width: auto !important;
+    }
+
+    #techtree {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        padding: 10px !important;
+        box-sizing: border-box !important;
+        border: 1px solid #ccc;
+    }
+
+    body #layer1,
+    body #layer2,
+    body #layer1 *,
+    body #layer2 * {
+        position: revert !important;
+        width: revert !important;
+        max-width: revert !important;
+        min-width: revert !important;
+        white-space: revert !important;
+        word-break: revert !important;
+        overflow-wrap: revert !important;
+        flex: revert !important;
+        box-sizing: revert !important;
+        display: revert !important;
+        opacity: revert !important;
+        visibility: revert !important;
+        background: revert !important;
+        color: revert !important;
+        padding: revert !important;
+        border-radius: revert !important;
+        z-index: revert !important;
+        pointer-events: revert !important;
+    }
+
+    #comment_all,
+    #comment_all table,
+    div[style*="width"]>textarea#comment_text,
+    #comments,
+    #comment_pages {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    div:has(> #comment_text) {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    textarea#comment_text {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    #comment_pages a {
+        white-space: normal !important;
+        display: inline-block;
+        margin: 2px;
+    }
+
+    @media (max-width: 480px) {
+        #comment_all table td {
+            display: block;
+            width: 100% !important;
+            text-align: left !important;
+            padding-bottom: 10px;
+        }
+
+        #comment_all table td:last-child {
+            text-align: left !important;
+            padding-top: 5px;
+        }
+    }
+
+    #techtree {
+        background: none !important;
+    }
+
+    #icons {
+        width: 100% !important;
+    }
+
+    #aoe4de {
+        width: 100% !important;
+    }
+
+    #customers {
+        width: 100% !important;
+    }
+
+    #ciyaus {
+        width: 100% !important;
+    }
+
+    #customers2 {
+        display: revert !important;
+        width: 100% !important;
+    }
+
+
+
+    #wenttodie {
+        display: grid !important;
+        overflow-x: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #wenttodie>* {
+        min-width: 800px !important;
+        box-sizing: border-box !important;
+    }
+
+    #tablebana {
+        width: 100% !important;
+        max-width: 100% !important;
+        float: none !important;
+        position: static !important;
+        left: unset !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+
+    #tablebana2 {
+        width: 80vw !important;
+        float: none !important;
+        position: relative;
+        transform: translateX(-10vw);
+        margin: 0 auto !important;
+    }
+
+    #control-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: var(--bg-body-color);
+        outline: 1px solid black;
+    }
+
+    .control-inner {
+        padding: 6px 64px 6px 6px;
+        overflow: hidden;
+    }
+
+
+    /* 给下面内容让出空间 */
+    #reski {
+        margin-top: 48px;
+    }
+
+    /* ★ 允许 Leaflet 接管触控 */
+    #map,
+    .leaflet-container {
+        touch-action: none;
+    }
+
+}
+
+/* ===================================================================== */
+/* === 新增：2. 平板/小尺寸桌面专属样式 (768px - 1279px) === */
+/* === (这是一个包含所有必要样式的独立模块) === */
+/* ===================================================================== */
+@media only screen and (min-width: 768px) and (max-width: 1279px) {
+    .container {
+        width: 100%
+    }
+
+    #header {
+        width: 100%
+    }
+
+    #back-to-top-button {
+        top: 70px;
+        right: 15px;
+        bottom: auto;
+    }
+
+    html,
+    body {
+        width: 100%;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+        position: relative;
+    }
+
+    #wrapper,
+    #wrapper2,
+    #page,
+    #content,
+    .post {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .entry img,
+    .entry video,
+    .entry iframe {
+        max-width: 100% !important;
+        height: auto !important;
+        box-sizing: border-box;
+    }
+
+    .entry input[type="text"],
+    .entry input[type="password"],
+    .entry textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #wrapper {
+        background: var(--tablet-wrapper-bg) !important;
+    }
+
+    html {
+        background: var(--tablet-html-bg) !important;
+    }
+
+    /* --- 第一部分：平板布局调整 --- */
+    /* 1. 隐藏固定的桌面侧边栏 */
+    #sidebar {
+        display: none !important;
+    }
+
+    /* 2. 让主容器适应屏幕宽度，而不是固定的1280px */
+    #wrapper {
+        width: 100% !important;
+    }
+
+    /* 3. 让内容区域(#content)本身居中并保持850px宽度 */
+    #content {
+        float: none !important;
+        margin: 0 auto !important;
+    }
+
+    /* --- 第二部分：抽屉侧边栏功能 (从手机端样式复制而来) --- */
+    /* 因为这个区间也要使用抽屉，所以必须包含完整的抽屉样式 */
+    #sidebar-toggle-button {
+        display: none !important;
+        position: fixed;
+        top: 15px;
+        left: auto;
+        right: 15px;
+        z-index: 1001;
+        width: 40px;
+        height: 40px;
+        background-color: #333;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    #sidebar-overlay {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #mobile-drawer-container {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 280px;
+        max-width: 80%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.85) !important;
+        z-index: 999;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-shadow: -3px 0 15px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    body.sidebar-open #mobile-drawer-container {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open #sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.sidebar-open {
+        overflow: hidden !important;
+    }
+}

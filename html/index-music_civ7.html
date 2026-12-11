@@ -1,0 +1,1261 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">音乐 文明7</title>
+<link href="https://seicing.com/css/table_dnfclass.css" rel="stylesheet" type="text/css" media="screen" />
+<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        // 使用回调函数：只有当 music.html 加载成功后，才会执行 function 内的代码
+        $('#sidebar').load('https://seicing.com/js/list/list_civ7.html', function (response, status, xhr) {
+            if (status == "error") {
+                console.log("侧边栏加载失败: " + xhr.status + " " + xhr.statusText);
+            } else {
+                console.log("侧边栏加载完成，开始执行布局修复...");
+
+                // 1. 如果布局管理函数存在，手动触发一次
+                if (typeof conditionallyManageLayout === 'function') {
+                    conditionallyManageLayout();
+                }
+
+                // 2. 双重保险：如果是手机端，直接强制执行克隆函数
+                if (window.innerWidth < 1280 && typeof cloneSidebarContent === 'function') {
+                    // 给一个小小的延迟，确保浏览器渲染了 DOM
+                    setTimeout(cloneSidebarContent, 50);
+                }
+            }
+        });
+    })
+</script>
+<style>
+    .special-link {
+        cursor: pointer;
+    }
+
+    /* 表格必须合并边框，让外轮廓变成一条线 */
+    #civ7de table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    /* 默认完整展开（无需边框） */
+    #civ7de.full-table {
+        max-height: none;
+        overflow: visible;
+        border: none;
+    }
+
+    /* 滚动状态 - 外边框 */
+    #civ7de.scroll-table {
+        max-height: 400px;
+        overflow-y: auto;
+        border: 1px solid #888;
+
+        /* 让表格的外边框与 div 边框贴合，不出现双描边 */
+        padding: 0;
+    }
+
+    /* 表格内边框（单线） */
+    #civ7de table td,
+    #civ7de table th {
+        border: 1px solid #888;
+    }
+
+    /* 重点：消除双描边 */
+    #civ7de.scroll-table table {
+        margin: -1px;
+    }
+</style>
+</head>
+
+<body id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <button id="back-to-top-button">▲</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="width:1280px ; margin:auto">
+        <div id="wrapper2">
+            <div id="header" class="container">
+                <div id="logo">
+                    <H1>
+                        <span style="color: #FFFFFF">肥猫的秘密基地</span>
+                    </H1>
+                </div>
+            </div>
+            <div id="page">
+                <div id="content">
+                    <div class="post">
+                        <h2 class="title"><a href="#"><b></b></a></h2>
+                        <div style="clear: both;">&nbsp;</div>
+                        <div class="entry"><div id="lavipage" page="8"></div>
+文明7原曲<br>
+<div id="skPlayer"></div>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+点击文明名称跳转到文明页面的详细曲目说明<br>
+点击时间轴跳转到对应时间段的开头<br>
+点击右方原曲超链接跳转到对应原曲视频页面<br>
+<div id="civ7de" class="full-table">
+    <table id="ciyaus" style="width: 784px;">
+        <tr>
+            <td style="width: 40px;">文明</td>
+            <td style="width: 100px;">时间轴</td>
+            <td>原曲</td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Aksum.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/阿克苏姆.html#ost" class="special-link">阿克苏姆</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('阿克苏姆', '0:00');" class="special-link">0:00 - 4:17</a><br>
+            </td>
+            <td>原创</td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Egypt.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/埃及.html#ost" class="special-link">埃及</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('埃及', '0:00');" class="special-link">0:00 - 4:37</a><br>
+            </td>
+            <td>原创</td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Greece.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/希腊.html#ost" class="special-link">希腊</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('希腊', '0:00');" class="special-link">0:00 - 2:04</a><br>
+                <a onclick="player.switchMusicByName('希腊', '2:05');" class="special-link">2:05 - 3:22</a><br>
+                <a onclick="player.switchMusicByName('希腊', '3:22');" class="special-link">3:22 - 3:37</a><br>
+                <a onclick="player.switchMusicByName('希腊', '3:37');" class="special-link">3:37 - 4:58</a><br>
+            </td>
+            <td>
+                原创 <br>
+                <a class="special-link" target="_blank" href="https://en.wikipedia.org/wiki/Delphic_Hymns">第一德尔斐赞歌(First
+                    Delphic Hymn)第1节</a><br>
+                原创<br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=3cZyv7UgOOY">
+                    我如此哀叹(Katolophyromai)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Han.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/汉朝.html#ost" class="special-link">汉朝</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('汉朝', '0:00');" class="special-link">0:00 - 5:06</a><br>
+            </td>
+            <td>原创</td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Khmer.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/高棉.html#ost" class="special-link">高棉</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('高棉', '0:00');" class="special-link">0:00 - 1:03</a><br>
+                <a onclick="player.switchMusicByName('高棉', '1:03');" class="special-link">1:03 - 2:48</a><br>
+                <a onclick="player.switchMusicByName('高棉', '2:48');" class="special-link">2:48 - 4:45</a><br>
+                <a onclick="player.switchMusicByName('高棉', '4:45');" class="special-link">4:45 - 6:38</a><br>
+                <a onclick="player.switchMusicByName('高棉', '6:38');" class="special-link">6:38 - 8:03</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=3E-RwENH7cQ">柔美女子(SiNuon;ស៊ីនួន)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=3E-RwENH7cQ&t=56s">
+                    起始曲(Deum-Chheng;ដើមឈឹង)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=3E-RwENH7cQ&t=198s">平调(Smeou;ស្មើរ)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=3E-RwENH7cQ&t=302s">船首之人(Chen-chhr-moukh-touk;ចិនឈរមុខទូក)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=3E-RwENH7cQ&t=657s">散场调(Cheut Reuy;ជើតរាយ)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Maurya.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/孔雀.html#ost" class="special-link">孔雀</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('孔雀', '0:00');" class="special-link">0:00 - 3:00</a><br>
+                <a onclick="player.switchMusicByName('孔雀', '3:00');" class="special-link">3:00 - 4:30</a><br>
+                <a onclick="player.switchMusicByName('孔雀', '4:30');" class="special-link">4:30 - 5:38</a><br>
+                <a onclick="player.switchMusicByName('孔雀', '5:38');" class="special-link">5:38 - 7:45</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=Hl7ViCoA-qU">礼敬真言(Namokar
+                    Mantra;णमोकार मंत्र)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=TQCVMTKEBKc">三皈依(Tisarana;त्रिरत्न)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=TVPip5IU_vQ">伽那主祈祷文(Ganapati Prarthana;गणपति
+                    प्रार्थना)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=Hl7ViCoA-qU">礼敬真言(Namokar
+                    Mantra;णमोकार मंत्र)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Maya.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/玛雅.html#ost" class="special-link">玛雅</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('玛雅', '0:00');" class="special-link">0:00 - 5:09</a><br>
+            </td>
+            <td>原创</td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Mississippian.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/密西西比.html#ost" class="special-link">密西西比</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('密西西比', '0:00');" class="special-link">0:00 - 1:52</a><br>
+                <a onclick="player.switchMusicByName('密西西比', '1:52');" class="special-link">1:52 - 3:02</a><br>
+                <a onclick="player.switchMusicByName('密西西比', '3:02');" class="special-link">3:02 - 5:28</a><br>
+            </td>
+            <td>
+                名称未知的乔克托族民歌<br>
+                名称未知的乔克托族民歌<br>
+                名称未知的乔克托族民歌<br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Persia.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/阿契美尼德波斯.html#ost" class="special-link">阿契美尼德波斯</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('阿契美尼德波斯', '0:00');" class="special-link">0:00 - 2:00</a><br>
+                <a onclick="player.switchMusicByName('阿契美尼德波斯', '2:00');" class="special-link">2:00 - 3:32</a><br>
+                <a onclick="player.switchMusicByName('阿契美尼德波斯', '3:32');" class="special-link">3:32 - 4:46</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=8cN50pmNRds">四行诗马胡尔(Chahar-pareh Mahur;چهارپاره ماهور)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=zyYFTzIgzEo">歌声啊，歌声(Navaie
+                    Navaie;نوائی نوائی)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=8cN50pmNRds">四行诗马胡尔(Chahar-pareh Mahur;چهارپاره ماهور)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Rome.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/罗马.html#ost" class="special-link">罗马</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('罗马', '0:00');" class="special-link">0:00 - 3:07</a><br>
+                <a onclick="player.switchMusicByName('罗马', '3:07');" class="special-link">3:07 - 4:53</a><br>
+            </td>
+            <td>
+                原创<br>
+                埃涅阿斯纪(Aeneid)6.847-853<br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Carthage.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/迦太基.html#ost" class="special-link">迦太基</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('迦太基', '0:00');" class="special-link">0:00 - 4:53</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=QpxN2VXPMLc">胡里安6号颂歌(Hurrian Hymn no.6)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Assyria.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/亚述.html#ost" class="special-link">亚述</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('亚述', '0:00');" class="special-link">0:00 - 4:21</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=tJ9AQquUPKc">迭步开舞(Debke)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Silla.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/新罗.html#ost" class="special-link">新罗</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('新罗', '0:00');" class="special-link">0:00 - 4:13</a><br>
+            </td>
+            <td>原创</td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Tonga.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/汤加.html#ost" class="special-link">汤加</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('汤加', '0:00');" class="special-link">0:00 - 1:03</a><br>
+                <a onclick="player.switchMusicByName('汤加', '1:03');" class="special-link">1:03 - 3:07</a><br>
+                <a onclick="player.switchMusicByName('汤加', '3:07');" class="special-link">3:07 - 7:28</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=8y5TU-YZ-Q4">贵族维哈拉鼻笛演奏(The
+                    Nobelman Ve'ehala Nose Flute)</a><br>
+                名称未知的拿法鼓(Nafa Drum)演奏<br>
+                名称未知的汤加传统风格圣歌<br>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Heian.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/平安日本.html#ost" class="special-link">平安日本</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('平安日本', '0:00');" class="special-link">0:00 - 4:41</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=L42OlDqBRtI">越天乐</a><br>
+            </td>
+        </tr>
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Babylon.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/巴比伦.html#ost" class="special-link">巴比伦</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('巴比伦', '0:00');" class="special-link">0:00 - 4:42</a><br>
+            </td>
+            <td>
+                原创，直接沿用5代巴比伦主题曲<a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=zHMK7OgDJjM">胡里安颂歌</a><br>
+            </td>
+        </tr>
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Gaul.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/高卢.html#ost" class="special-link">高卢</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('高卢', '0:00');" class="special-link">0:00 - 5:09</a><br>
+            </td>
+            <td>
+                原创<br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Abbasid.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/阿拔斯.html#ost" class="special-link">阿拔斯</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('阿拔斯', '0:00');" class="special-link">0:00 - 5:00</a><br>
+            </td>
+            <td>原创</td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Chola.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/朱罗.html#ost" class="special-link">朱罗</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('朱罗', '0:00');" class="special-link">0:00 - 4:46</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=p9juebYYdao">疯子，戴新月者(Pitha
+                    Piraisudi;பித்தா பிறைசூடீ)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Hawaii.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/夏威夷.html#ost" class="special-link">夏威夷</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('朱罗', '0:00');" class="special-link">0:00 - 1:40</a><br>
+                <a onclick="player.switchMusicByName('朱罗', '1:40');" class="special-link">1:40 - 5:07</a><br>
+            </td>
+            <td>
+                原创<br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=3SGm2yvpsZo">浪花中的哈埃纳多美丽(Ua
+                    Nani Hā`ena I Ka `Ehu Kai)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Inca.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/印加.html#ost" class="special-link">印加</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('印加', '0:00');" class="special-link">0:00 - 4:24</a><br>
+            </td>
+            <td>
+                原创，直接沿用6代环境音乐<a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=pg-6dNx7dh0">坦博班巴狂欢节(Carnaval de Tambobamba)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Majapahit.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/满者伯夷.html#ost" class="special-link">满者伯夷</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('满者伯夷', '0:00');" class="special-link">0:00 - 4:16</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=g1f5PG2D-U0">巽他繁荣(Sunda
+                    Mekar)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Ming.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/明朝.html#ost" class="special-link">明朝</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('明朝', '0:00');" class="special-link">0:00 - 6:00</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=DK_27SRDcDs">皂罗袍</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Mongolia.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/蒙古.html#ost" class="special-link">蒙古</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('蒙古', '0:00');" class="special-link">0:00 - 2:37</a><br>
+                <a onclick="player.switchMusicByName('蒙古', '2:37');" class="special-link">2:37 - 7:17</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=w3z-h_LmW7U">古之美(Ertnii
+                    Saikhan;Эртний сайхан)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=LltJjeA1tAc">瑟瑟寒风(Ser Ser
+                    Salkhi;Сэр сэр салхи)</a><br>
+            </td>
+        </tr>
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Norman.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/诺曼.html#ost" class="special-link">诺曼</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('诺曼', '0:00');" class="special-link">0:00 - 1:10</a><br>
+                <a onclick="player.switchMusicByName('诺曼', '1:10');" class="special-link">1:10 - 1:43</a><br>
+                <a onclick="player.switchMusicByName('诺曼', '1:43');" class="special-link">1:43 - 2:22</a><br>
+                <a onclick="player.switchMusicByName('诺曼', '2:22');" class="special-link">2:22 - 3:14</a><br>
+                <a onclick="player.switchMusicByName('诺曼', '3:14');" class="special-link">3:14 - 4:08</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=YLVCbbbbf0M">文艺复兴组曲(Suite
+                    Renascentista)帕凡舞曲</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=BwSR28wjBZA">一号寻求曲(Ricercare No.1)前半部分</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=YLVCbbbbf0M">文艺复兴组曲(Suite
+                    Renascentista)帕凡舞曲</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=BwSR28wjBZA">一号寻求曲(Ricercare No.1)后半部分</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=YLVCbbbbf0M">文艺复兴组曲(Suite
+                    Renascentista)帕凡舞曲</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Songhai.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/桑海.html#ost" class="special-link">桑海</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('桑海', '0:00');" class="special-link">0:00 - 4:30</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=0X92en7TiQg">名称未知的塔坎巴(Takamba)音乐</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Spain.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/西班牙.html#ost" class="special-link">西班牙</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('西班牙', '0:00');" class="special-link">0:00 - 4:28</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=DuIdnuI6_QI">致这飘泊中的太阳(A
+                    Este Sol Peregrino)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Shawnee.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/肖尼族.html#ost" class="special-link">肖尼族</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('肖尼族', '0:00');" class="special-link">0:00 - 1:48</a><br>
+                <a onclick="player.switchMusicByName('肖尼族', '1:48');" class="special-link">1:48 - 3:22</a><br>
+                <a onclick="player.switchMusicByName('肖尼族', '3:22');" class="special-link">3:22 - 4:54</a><br>
+            </td>
+            <td>
+                名称未知的肖尼族民歌<br>
+                名称未知的肖尼族民歌<br>
+                名称未知的肖尼族民歌<br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Bulgaria.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/保加利亚.html#ost" class="special-link">保加利亚</a>
+            </td>
+
+            <td>
+                <a onclick="player.switchMusicByName('保加利亚', '0:00');" class="special-link">0:00 - 3:00</a><br>
+                <a onclick="player.switchMusicByName('保加利亚', '3:00');" class="special-link">3:00 - 6:17</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=62wpu1e73B4">婚礼花束色彩缤纷(Кожильо писан
+                    и шерян)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=UySAna8AHxM">天还早，但太阳已经升起(Рано ми е, море, слънце
+                    огреяло)</a><br>
+            </td>
+        </tr>
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Dai_Viet.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/大越.html#ost" class="special-link">大越</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('大越', '0:00');" class="special-link">0:00 - 1:40</a><br>
+                <a onclick="player.switchMusicByName('大越', '1:40');" class="special-link">1:40 - 2:35</a><br>
+                <a onclick="player.switchMusicByName('大越', '2:35');" class="special-link">2:35 - 3:26</a><br>
+                <a onclick="player.switchMusicByName('大越', '3:26');" class="special-link">3:26 - 4:09</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=VvYtEcZB4f8">流水(Lưu
+                    thủy)</a><br>
+                <a class="special-link" target="_blank" href="https://youtu.be/VvYtEcZB4f8?t=90">金钱(Kim tiền)</a><br>
+                <a class="special-link" target="_blank" href="https://youtu.be/VvYtEcZB4f8?t=90">春风(Xuân phong)</a><br>
+                <a class="special-link" target="_blank" href="https://youtu.be/VvYtEcZB4f8?t=154">龙虎(Long hổ)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Pirate_Republic.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/海盗共和国.html#ost" class="special-link">海盗共和国</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('海盗共和国', '0:00');" class="special-link">0:00 - 1:33</a><br>
+                <a onclick="player.switchMusicByName('海盗共和国', '1:33');" class="special-link">1:33 - 3:10</a><br>
+                <a onclick="player.switchMusicByName('海盗共和国', '3:10');" class="special-link">3:10 - 4:34</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=vEbyF4BrTpU">涅普頓之怒(Neptune's Raging Fury)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=XwLMxwI96Xw">在死人堆中(Down
+                    Among The Dead Men)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=T_3fXQocv2Q">阿姆斯特丹少女(Maid
+                    of Amsterdam)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Iceland.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/冰岛.html#ost" class="special-link">冰岛</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('冰岛', '0:00');" class="special-link">0:00 - 5:32</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://en.wikipedia.org/wiki/Krummi_svaf_%C3%AD_klettagj%C3%A1">渡鸦在石缝中沉睡(Krummi svaf í
+                    klettagjá)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Sengoku.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/战国日本.html#ost" class="special-link">战国日本</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('战国日本', '0:00');" class="special-link">0:00 - 4:43</a><br>
+            </td>
+            <td>
+                原创
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Goryeo.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/高丽.html#ost" class="special-link">高丽</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('高丽', '0:00');" class="special-link">0:00 - 4:32</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=Pf1KyiMFwhA">步虚子(보허자)</a><br>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/England.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/英格兰.html#ost" class="special-link">英格兰</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('英格兰', '0:00');" class="special-link">0:00 - 2:50</a><br>
+                <a onclick="player.switchMusicByName('英格兰', '2:51');" class="special-link">2:51 - 5:34</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=7UvesKl8_W8">幸好仍在夏季(Mirie
+                    it is while sumer ilast)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=aFUkIAnE6dA">到牛津市场去(Arrival to the Oxford market)</a><br>
+            </td>
+        </tr>
+
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/America.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/美国.html#ost" class="special-link">美国</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('美国', '0:00');" class="special-link">0:00 - 2:40</a><br>
+                <a onclick="player.switchMusicByName('美国', '2:40');" class="special-link">2:40 - 3:54</a><br>
+                <a onclick="player.switchMusicByName('美国', '3:54');" class="special-link">3:54 - 4:59</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=OSVirDq1ZxY">切斯特(Chester)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=0TU-T_ScwKQ">前往波士顿之路(The
+                    Road to Boston)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=OSVirDq1ZxY">切斯特(Chester)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Mexico.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/墨西哥.html#ost" class="special-link">墨西哥</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('墨西哥', '0:00');" class="special-link">0:00 - 4:05</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=Yu5uGB7wb-Q">黑色妇女之歌(El son
+                    de la negra)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Russia.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/俄罗斯.html#ost" class="special-link">俄罗斯</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('俄罗斯', '0:00');" class="special-link">0:00 - 2:48</a><br>
+                <a onclick="player.switchMusicByName('俄罗斯', '2:48');" class="special-link">2:48 - 3:38</a><br>
+                <a onclick="player.switchMusicByName('俄罗斯', '3:38');" class="special-link">3:38 - 5:16</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=5IyngX5mojc">红色十月号赞歌(Hymn
+                    To Red October)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=wZab8Q0Er7E">在中亚(V Sredney
+                    Azii/В Средней Азии)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=N-cjl-S4dRo">乌云(Chornymy
+                    khmaramy/Чорними хмарами)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Qing.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/清朝.html#ost" class="special-link">清朝</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('清朝', '0:00');" class="special-link">0:00 - 4:28</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=C5TNhPQnDSo">惜黄花</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Siam.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/暹罗.html#ost" class="special-link">暹罗</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('暹罗', '0:00');" class="special-link">0:00 - 3:59</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=yu4eRjbx26k">蝙蝠吃香蕉(Kang
+                    kao Kin Kluay;ค้างคาวกินกล้วย)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Mughal.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/莫卧儿.html#ost" class="special-link">莫卧儿</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('莫卧儿', '0:00');" class="special-link">0:00 - 3:59</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=5lGgc6bdb3U">啊，我的爱人离我而去(Ai
+                    ri Aali Piya Bin;ए री आली पिया बिन)</a><br>
+            </td>
+        </tr>
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Meiji.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/明治日本.html#ost" class="special-link">明治日本</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('明治日本', '0:00');" class="special-link">0:00 - 2:00</a><br>
+                <a onclick="player.switchMusicByName('明治日本', '2:00');" class="special-link">2:00 - 4:44</a><br>
+            </td>
+            <td>
+                原创<br>
+                原创<br>
+            </td>
+        </tr>
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Buganda.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/布干达.html#ost" class="special-link">布干达</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('布干达', '0:00');" class="special-link">0:00 - 4:10</a><br>
+            </td>
+            <td>
+                原创<br>
+            </td>
+        </tr>
+
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Prussia.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/普鲁士.html#ost" class="special-link">普鲁士</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('普鲁士', '0:00');" class="special-link">0:00 - 2:48</a><br>
+                <a onclick="player.switchMusicByName('普鲁士', '2:48');" class="special-link">2:48 - 4:55</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=pAL9VFYhca8">泽米娜母亲，鲜花的唤醒者(Zeminnika Kweitākedi)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=clDXGlIFc6k">欧歌鸫啊小欧歌鸫(Strazde Strazdeli)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/French_Empire.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/法兰西帝国.html#ost" class="special-link">法兰西帝国</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('法兰西帝国', '0:00');" class="special-link">0:00 - 0:15</a><br>
+                <a onclick="player.switchMusicByName('法兰西帝国', '0:15');" class="special-link">0:15 - 2:09</a><br>
+                <a onclick="player.switchMusicByName('法兰西帝国', '2:09');" class="special-link">2:09 - 3:32</a><br>
+                <a onclick="player.switchMusicByName('法兰西帝国', '3:32');" class="special-link">3:32 - 4:55</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=kLKEZBI3_gU">马赛曲(La
+                    Marseillaise)</a><br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=KeeCXE2G3j8">牧牛人(Lo
+                    boièr)</a><br>
+                未知曲目<br>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=KeeCXE2G3j8">未知曲目 + 牧牛人(Lo
+                    boièr)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Great_Britain.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/大不列颠.html#ost" class="special-link">大不列颠</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('大不列颠', '0:00');" class="special-link">0:00 - 5:13</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=wD9-djEuEjM">耶路撒冷(Jerusalem)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Nepal.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/尼泊尔.html#ost" class="special-link">尼泊尔</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('尼泊尔', '0:00');" class="special-link">0:00 - 4:05</a><br>
+            </td>
+            <td>
+                原创<br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Qajar.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/卡扎尔.html#ost" class="special-link">卡扎尔</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('卡扎尔', '0:00');" class="special-link">0:00 - 3:03</a><br>
+                <a onclick="player.switchMusicByName('卡扎尔', '3:03');" class="special-link">3:03 - 5:17</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=VWFUIiio9T0">让发丝与我相依(Ta Be
+                    Zolf–e Khish;تا به زلف خویش)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=leJGbXDe1fM">我的祖国(Vatanam;وطنم)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Ottomans.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/奥斯曼.html#ost" class="special-link">奥斯曼</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('奥斯曼', '0:00');" class="special-link">0:00 - 5:12</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank" href="https://www.youtube.com/watch?v=tuNVRKyksN0">晨风吹拂而来(Âmed
+                    Nesim-i Subh-Dem;آمد نسیم صبحدم)</a><br>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Joseon.webp" width="40px"><br>
+                <a href="https://seicing.com/html/civ7/civ/朝鲜.html#ost" class="special-link">朝鲜</a>
+            </td>
+            <td>
+                <a onclick="player.switchMusicByName('朝鲜', '0:00');" class="special-link">0:00 - 3:21</a><br>
+                <a onclick="player.switchMusicByName('朝鲜', '3:21');" class="special-link">3:21 - 6:27</a><br>
+            </td>
+            <td>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=LaPoik5Ay-A">迎神熙文(영신희문)</a><br>
+                <a class="special-link" target="_blank"
+                    href="https://www.youtube.com/watch?v=YYGyC1qnr78">界面加乐还入(계면가락도드리)</a><br>
+            </td>
+        </tr>
+    </table>
+</div>
+
+
+
+</div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:relative; left:-20px">
+                    <b>
+    <a id="bigfonter" style="color:#857E6E;cursor:pointer;">大字体</a>
+    <a id="darkmoder" style="color:#857E6E;cursor:pointer;">夜间模式</a>
+</b>
+<br><br>
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a><br><br>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
+                    
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<script language="javascript" src="https://seicing.com/js/skPlayer.min2.js"></script>
+<script>
+
+    // 在引入 skPlayer.min2.js 之后执行这段代码
+    skPlayer.prototype.switchMusicByName = function (name) {
+        var index = -1;
+        for (var i = 0; i < this.music.length; i++) {
+            if (this.music[i].name === name) {
+                index = i;
+                break;
+            }
+        }
+        if (index !== -1) {
+            this.switchMusic(index + 1);
+        } else {
+            console.error("未找到名为【" + name + "】的歌曲！");
+        }
+    };
+
+    // 时间格式转换助手：支持将 "3:22" 转换为 202 秒
+    function parseTimeToSeconds(time) {
+        if (typeof time === 'number') return time;
+        if (typeof time === 'string') {
+            var parts = time.split(':');
+            if (parts.length === 2) {
+                // "分:秒" 格式，例如 "3:22" -> 3 * 60 + 22 = 202
+                return parseInt(parts[0], 10) * 60 + parseFloat(parts[1]);
+            } else if (parts.length === 3) {
+                // "时:分:秒" 格式，例如 "1:02:15"
+                return parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60 + parseFloat(parts[2]);
+            }
+            return parseFloat(time) || 0;
+        }
+        return 0;
+    }
+
+    // 1. 切歌 + 可选时间跳转（支持 "3:22" 格式）
+    skPlayer.prototype.switchMusicByName = function (name, timeInput) {
+        if (!this.music) return;
+        var index = -1;
+        for (var i = 0; i < this.music.length; i++) {
+            if (this.music[i].name === name) {
+                index = i;
+                break;
+            }
+        }
+        if (index !== -1) {
+            this.switchMusic(index + 1);
+
+            if (timeInput !== undefined && timeInput !== null) {
+                var startTime = parseTimeToSeconds(timeInput);
+                var self = this;
+                var setTime = function () {
+                    self.audio.currentTime = startTime;
+                    self.audio.removeEventListener('canplay', setTime);
+                };
+                if (this.audio.readyState >= 2) {
+                    this.audio.currentTime = startTime;
+                } else {
+                    this.audio.addEventListener('canplay', setTime);
+                }
+            }
+        } else {
+            console.error("未找到名为【" + name + "】的歌曲！");
+        }
+    };
+
+    // 2. 不切歌，只跳转时间（支持 "3:22" 格式）
+    skPlayer.prototype.seekTime = function (timeInput) {
+        if (this.audio) {
+            var seconds = parseTimeToSeconds(timeInput);
+            this.audio.currentTime = seconds;
+            if (this.audio.paused) {
+                this.play();
+            }
+        }
+    };
+
+    var player = new skPlayer({
+        autoplay: false,
+        music: {
+            type: 'file',
+            source: [
+                {
+                    name: '阿克苏姆',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/阿克苏姆.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Aksum.webp'
+                },
+                {
+                    name: '埃及',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/埃及.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Egypt.webp'
+                },
+                {
+                    name: '希腊',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/希腊.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Greece.webp'
+                },
+                {
+                    name: '汉朝',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/汉朝.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Han.webp'
+                },
+                {
+                    name: '高棉',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/高棉.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Khmer.webp'
+                },
+                {
+                    name: '孔雀',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/孔雀.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Maurya.webp'
+                },
+                {
+                    name: '玛雅',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/玛雅.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Maya.webp'
+                },
+                {
+                    name: '密西西比',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/密西西比.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Mississippian.webp'
+                },
+                {
+                    name: '阿契美尼德波斯',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/阿契美尼德波斯.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Persian.webp'
+                },
+                {
+                    name: '罗马',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/罗马.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Rome.webp'
+                },
+                {
+                    name: '迦太基',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/迦太基.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Carthage.webp'
+                },
+                {
+                    name: '亚述',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/亚述.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Assyria.webp'
+                },
+                {
+                    name: '新罗',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/新罗.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Silla.webp'
+                },
+                {
+                    name: '汤加',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/汤加.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Tonga.webp'
+                },
+
+                {
+                    name: '平安日本',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/平安日本.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Heian.webp'
+                },
+                {
+                    name: '巴比伦',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/巴比伦.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Babylon.webp'
+                },
+                {
+                    name: '高卢',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/高卢.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Gaul.webp'
+                },
+
+                {
+                    name: '阿拔斯',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/阿拔斯.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Abbasid.webp'
+                },
+                {
+                    name: '朱罗',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/朱罗.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Chola.webp'
+                },
+                {
+                    name: '夏威夷',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/夏威夷.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Hawaii.webp'
+                },
+                {
+                    name: '印加',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/印加.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Inca.webp'
+                },
+                {
+                    name: '满者伯夷',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/满者伯夷.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Majapahit.webp'
+                },
+                {
+                    name: '明朝',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/明朝.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Ming.webp'
+                },
+                {
+                    name: '蒙古',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/蒙古.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Mongolia.webp'
+                },
+                {
+                    name: '诺曼',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/诺曼.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Norman.webp'
+                },
+                {
+                    name: '桑海',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/桑海.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Songhai.webp'
+                },
+                {
+                    name: '西班牙',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/西班牙.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Spain.webp'
+                },
+                {
+                    name: '肖尼族',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/肖尼族.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Shawnee.webp'
+                },
+                {
+                    name: '保加利亚',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/保加利亚.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Bulgaria.webp'
+                },
+                {
+                    name: '大越',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/大越.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Dai_Viet.webp'
+                },
+                {
+                    name: '海盗共和国',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/海盗共和国.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Pirate_Republic.webp'
+                },
+
+                {
+                    name: '冰岛',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/冰岛.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Iceland.webp'
+                },
+
+                {
+                    name: '战国日本',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/战国日本.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Sengoku.webp'
+                },
+                {
+                    name: '高丽',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/高丽.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Goryeo.webp'
+                },
+
+                {
+                    name: '英格兰',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/英格兰.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/England.webp'
+                },
+
+                {
+                    name: '美国',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/美国.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/America.webp'
+                },
+                {
+                    name: '墨西哥',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/墨西哥.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Mexico.webp'
+                },
+                {
+                    name: '俄罗斯',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/俄罗斯.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Russia.webp'
+                },
+                {
+                    name: '清朝',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/清朝.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Qing.webp'
+                },
+                {
+                    name: '暹罗',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/暹罗.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Siam.webp'
+                },
+                {
+                    name: '莫卧儿',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/莫卧儿.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Mughal.webp'
+                },
+                {
+                    name: '明治日本',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/明治日本.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Meiji.webp'
+                },
+                {
+                    name: '布干达',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/布干达.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Buganda.webp'
+                },
+                {
+                    name: '普鲁士',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/普鲁士.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Prussia.webp'
+                },
+                {
+                    name: '法兰西帝国',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/法兰西帝国.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/French_Empire.webp'
+                },
+
+
+
+                {
+                    name: '大不列颠',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/大不列颠.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Great_Britain.webp'
+                }, {
+                    name: '尼泊尔',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/尼泊尔.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Nepal.webp'
+                },
+
+                {
+                    name: '卡扎尔',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/卡扎尔.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Qajar.webp'
+                },
+                {
+                    name: '奥斯曼',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/奥斯曼.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Ottomans.webp'
+                },
+                {
+                    name: '朝鲜',
+                    author: '席德梅尔的文明VII',
+                    src: 'https://data.seicing.com/seicingdepot/seicingmusic/music/civ7/朝鲜.mp3',
+                    cover: 'https://data.seicing.com/seicingdepot/3fatcatpool/civ7/Joseon.webp'
+                },
+
+            ]
+        }
+    });
+
+</script>
+<!--异步标签-->
+
+</html>

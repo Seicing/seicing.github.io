@@ -1,0 +1,578 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">帝国时代IV 战役</title>
+<style>
+    /* 统一间距变量 */
+    :root {
+        --grid-gap: 8px;
+    }
+
+    #filters.campaign-filter-panel {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+        padding: 12px;
+        border-radius: 4px;
+    }
+
+    .filterbtn {
+        border-radius: 4px;
+        background-color: transparent;
+        color: var(--btn-inactive-color);
+        border: var(--border-table);
+        padding: 4px 6px;
+        cursor: pointer;
+        font-size: 1.0em;
+        font-weight: bold;
+        font-family: inherit;
+        transition: all 0.2s ease;
+    }
+
+    .filterbtn:hover {
+        color: var(--text-title);
+        background-color: var(--bg-body-color);
+    }
+
+    .filterbtn.active {
+        background-color: var(--btn-active-color) !important;
+        color: #ffffff !important;
+        border-color: var(--btn-active-color) !important;
+    }
+
+    .campaign-section {
+        display: none;
+    }
+
+    .campaign-section.active {
+        display: block;
+    }
+
+    .campaign-section-title {
+        color: var(--text-title);
+        margin-bottom: 15px;
+        padding-bottom: 5px;
+        border-bottom: var(--hr-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+
+    /* 网格通用基准 */
+    .level-grid {
+        display: grid;
+        gap: var(--grid-gap);
+        margin-bottom: 12px;
+    }
+
+    /* 无章节：4个地图均分 100% */
+    .level-grid.no-chapter {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* 有章节：章节占80px，3张地图保持标准25%宽度，右侧自然留空 */
+    .level-grid.has-chapter {
+        grid-template-columns: 80px repeat(3, calc((100% - 3 * var(--grid-gap)) / 4));
+    }
+
+    .level-card {
+        background-color: var(--bg-table-highlight);
+        border: var(--border-table);
+        border-radius: 2px;
+        overflow: hidden;
+        text-align: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+    }
+
+    .level-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 地图卡片图片：强制 1:1 正方形 */
+    .level-card .img-container {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        background-color: var(--bg-body-color);
+        overflow: hidden;
+        border-bottom: var(--border-table);
+    }
+
+    .level-card .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* 标题与超链接 */
+    .level-card .card-caption {
+        color: var(--text-primary);
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4px 2px;
+    }
+
+    .level-card .card-caption a.title-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+
+    .level-card .card-caption a.title-link:hover .title-cn {
+        color: var(--btn-active-color);
+        text-decoration: underline;
+    }
+
+    .title-cn {
+        font-size: 1.0em;
+        font-weight: bold;
+        color: var(--text-title);
+        display: block;
+        word-break: break-all;
+    }
+
+    .title-en {
+        font-size: 0.8em;
+        color: var(--text-sidebar-a);
+        display: block;
+        word-break: break-all;
+    }
+
+    .year-tag {
+        margin-right: 3px;
+        color: var(--btn-active-color);
+    }
+
+    /* 章节卡片 (固定80px宽) */
+    .level-card.chapter-card {
+        width: 100%;
+        background-color: var(--bg-body-color);
+        border: var(--border-table);
+        justify-content: center;
+        align-items: center;
+        padding: 6px 2px;
+        box-sizing: border-box;
+    }
+
+    .chapter-card .chapter-icon-wrap {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 6px;
+    }
+
+    .chapter-card .chapter-icon-wrap img {
+        width: 50px;
+        height: auto;
+        max-height: 50px;
+        object-fit: contain;
+    }
+
+    .chapter-card .chapter-name {
+        font-weight: bold;
+        color: var(--text-title);
+        line-height: 1.2;
+    }
+
+    /* 手机模式：消除右侧空隙，3张地图平分剩余宽度填满屏幕 */
+    @media only screen and (max-width: 767px) {
+        :root {
+            --grid-gap: 4px;
+        }
+
+        .level-grid {
+            margin-bottom: 8px;
+        }
+
+        /* 手机端：章节55px，其余3张地图平分剩余100%空间，空隙消失 */
+        .level-grid.has-chapter {
+            grid-template-columns: 55px repeat(3, 1fr);
+        }
+
+        .level-grid.no-chapter {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .chapter-card .chapter-icon-wrap {
+            width: 30px;
+            height: 30px;
+            margin-bottom: 2px;
+        }
+
+        .chapter-card .chapter-icon-wrap img {
+            width: 30px;
+            max-height: 30px;
+        }
+
+        .chapter-card .chapter-name {
+            font-size: 1.0em;
+        }
+
+        .title-cn {
+            line-height: 1.1;
+        }
+
+        .title-en {
+            font-size: 1.0em;
+            line-height: 1.1;
+            transform: scale(0.88);
+        }
+
+        .level-card .card-caption {
+            padding: 2px 1px;
+        }
+    }
+</style>
+<link href="https://seicing.com/css/table.css" rel="stylesheet" type="text/css" media="screen" />
+<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"> </script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#sidebar').load('https://seicing.com/js/list/list_aoe.html');
+    })
+</script>
+</head>
+
+<body id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <button id="back-to-top-button">▲</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="width:1280px ; margin:auto">
+        <div id="wrapper2">
+            <div id="header" class="container">
+                <div id="logo">
+                    <H1>
+                        <span style="color: #FFFFFF">肥猫的秘密基地</span>
+                    </H1>
+                </div>
+            </div>
+            <div id="page">
+                <div id="content">
+                    <div class="post">
+                        <h2 class="title"><a href="#"><b></b></a></h2>
+                        <div style="clear: both;">&nbsp;</div>
+                        <div class="entry"><div id="lavipage" page="44"></div>
+<div id="filters" class="campaign-filter-panel"></div>
+<div id="campaignContainer"></div></div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:relative; left:-20px">
+                    
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
+                    
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<script language="javascript" src="https://seicing.com/js/tech.js" onload="aoetechPoeRush()"></script>
+<script>
+    // 支持直接在 title 里写 "1066 黑斯廷斯战役"，或分开写 "year": "1066", "title": "黑斯廷斯战役"
+    // 支持 chapter: "征服" 字段
+    const campaignsData = [
+        {
+            "id": "1",
+            "name": "诺曼人",
+            "levels": [
+                { "year": "1066", "title": "黑斯廷斯战役", "title_eng": "Battle of Hastings", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/黑斯廷斯战役.png", "chapter": "征服" },
+                { "year": "1069", "title": "北上约克", "title_eng": "North to York", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/北上约克.png", "chapter": "征服" },
+                { "year": "1105", "title": "巴约陷落", "title_eng": "Fall of Bayeux", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/巴约陷落.png", "chapter": "占领" },
+                { "year": "1106", "title": "坦什布赖战役", "title_eng": "Battle of Tinchebray", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/坦什布赖战役.png", "chapter": "占领" },
+                { "year": "1119", "title": "布雷穆勒战役", "title_eng": "Battle of Brémule", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/布雷穆勒战役.png", "chapter": "占领" },
+                { "year": "1141", "title": "第一次林肯战役", "title_eng": "First Battle of Lincoln", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/第一次林肯战役.png", "chapter": "无政府状态" },
+                { "year": "1153", "title": "瓦灵福德围城战", "title_eng": "Siege of Wallingford", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/瓦灵福德围城战.png", "chapter": "无政府状态" },
+                { "year": "1216", "title": "多佛围城战", "title_eng": "Siege of Dover", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/多佛围城战.png", "chapter": "叛乱" },
+                { "year": "1215", "title": "罗彻斯特围城战", "title_eng": "Siege of Rochester", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/罗彻斯特围城战.png", "chapter": "叛乱" },
+                { "year": "1217", "title": "第二次林肯战役", "title_eng": "Second Battle of Lincoln", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/eng/第二次林肯战役.png", "chapter": "叛乱" },
+            ]
+        },
+        {
+            "id": "2",
+            "name": "莫斯科的崛起",
+            "levels": [
+                { "year": "1238", "title": "重建莫斯科", "title_eng": "Rebuilding Moscow", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/rus/重建莫斯科.png", "chapter": "要塞到城市" },
+                { "year": "1375", "title": "进贡", "title_eng": "Tribute", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/rus/进贡.png", "chapter": "城市到国家" },
+                { "year": "1380", "title": "库里科沃战役", "title_eng": "The Battle of Kulikovo", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/rus/库里科沃战役.png", "chapter": "城市到国家" },
+                { "year": "1382", "title": "抵抗金帐汗国", "title_eng": "Hold Against the Horde", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/rus/抵抗金帐汗国.png", "chapter": "国家到帝国" },
+                { "year": "1478", "title": "诺夫哥罗德共和国之殇", "title_eng": "Fall of the Novgorod Republic", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/rus/诺夫哥罗德共和国之殇.png", "chapter": "国家到帝国" },
+                { "year": "1480", "title": "乌格拉河对峙战", "title_eng": "Great Stand on the Ugra River", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/rus/乌格拉河对峙战.png", "chapter": "国家到帝国" },
+                { "year": "1515", "title": "莫斯科对立陶宛", "title_eng": "Moscow versus Lithuania", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/rus/莫斯科对立陶宛.png", "chapter": "帝国到超级大国" },
+                { "year": "1552", "title": "喀山围城战", "title_eng": "The Siege of Kazan", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/rus/喀山围城战.png", "chapter": "帝国到超级大国" },
+            ]
+        },
+        {
+            "id": "3",
+            "name": "百年战争",
+            "levels": [
+                { "year": "1351", "title": "三十人之战", "title_eng": "The Combat of the Thirty", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/fre/三十人之战.png", "chapter": "骑士精神" },
+                { "year": "1360", "title": "巴黎围城战", "title_eng": "The Siege of Paris", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/fre/巴黎围城战.png", "chapter": "骑士精神" },
+                { "year": "1364", "title": "动荡法兰西", "title_eng": "France in Chaos", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/fre/动荡法兰西.png", "chapter": "纷扰" },
+                { "year": "1370", "title": "彭瓦扬战役", "title_eng": "The Battle of Pontvallain", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/fre/彭瓦扬战役.png", "chapter": "纷扰" },
+                { "year": "1429", "title": "奥尔良围城战", "title_eng": "The Siege of Orléans", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/fre/奥尔良围城战.png", "chapter": "背水一战" },
+                { "year": "1429", "title": "帕泰战役", "title_eng": "The Battle of Patay", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/fre/帕泰战役.png", "chapter": "背水一战" },
+                { "year": "1448", "title": "夺回诺曼底", "title_eng": "Retake Normandy", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/fre/夺回诺曼底.png", "chapter": "位居上风" },
+                { "year": "1450", "title": "福尔米尼战役", "title_eng": "The Battle of Formigny", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/fre/福尔米尼战役.png", "chapter": "位居上风" },
+            ]
+        },
+        {
+            "id": "4",
+            "name": "蒙古帝国",
+            "levels": [
+                { "year": "1223", "title": "迦勒迦河战役", "title_eng": "The Battle of the Kalka River", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/迦勒迦河战役.png", "chapter": "震惊与敬畏" },
+                { "year": "1213", "title": "长城", "title_eng": "The Great Wall", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/长城.png", "chapter": "震惊与敬畏" },
+                { "year": "1215", "title": "中都战役", "title_eng": "The Battle of Zhongdu", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/中都战役.png", "chapter": "震惊与敬畏" },
+                { "year": "1240", "title": "基辅围城战", "title_eng": "The Siege of Kiev", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/基辅围城战.png", "chapter": "征服2" },
+                { "year": "1241", "title": "里格尼茨战役", "title_eng": "The Battle of Liegnitz", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/里格尼茨战役.png", "chapter": "征服2" },
+                { "year": "1241", "title": "蒂萨河战役", "title_eng": "The Battle of Mohi", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/蒂萨河战役.png", "chapter": "征服2" },
+                { "year": "1267", "title": "大宋咽喉", "title_eng": "The Song Fortress", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/大宋咽喉.png", "chapter": "统治" },
+                { "year": "1268", "title": "鹿门山之障", "title_eng": "Blockade at Lumen Shan", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/鹿门山之障.png", "chapter": "统治" },
+                { "year": "1273", "title": "襄阳城破", "title_eng": "The Fall of Xiangyang", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/mon/襄阳城破.png", "chapter": "统治" },
+            ]
+        },
+        {
+            "id": "5",
+            "name": "苏丹的崛起",
+            "levels": [
+                { "year": "1111", "title": "泰尔保卫战", "title_eng": "The Defense of Tyre", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/abb/泰尔保卫战.png", "chapter": "入侵" },
+                { "year": "1163", "title": "进入埃及", "title_eng": "Into Egypt", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/abb/进入埃及.png", "chapter": "萨拉丁" },
+                { "year": "1183", "title": "红海掠夺者", "title_eng": "Raiders of the Red Sea", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/abb/红海掠夺者.png", "chapter": "萨拉丁" },
+                { "year": "1187", "title": "海丁之角", "title_eng": "The Horns of Hattin", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/abb/海丁之角.png", "chapter": "萨拉丁" },
+                { "year": "1250", "title": "曼苏拉之战", "title_eng": "The Battle of Mansurah", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/abb/曼苏拉之战.png", "chapter": "从奴隶到苏丹" },
+                { "year": "1260", "title": "艾因贾鲁特战役", "title_eng": "The Battle of Ayn Jalut", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/abb/艾因贾鲁特战役.png", "chapter": "从奴隶到苏丹" },
+                { "year": "1291", "title": "阿克里攻城战", "title_eng": "The Siege of Acre", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/abb/阿克里攻城战.png", "chapter": "从奴隶到苏丹" },
+                { "year": "1426", "title": "入侵塞浦路斯", "title_eng": "The Invasion of Cyprus", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/abb/入侵塞浦路斯.png", "chapter": "地中海海盗" },
+            ]
+        },
+        {
+            "id": "6",
+            "name": "岳飞的忠义传承",
+            "levels": [
+                { "year": "1127", "title": "逃往应天府", "title_eng": "Escape to Yingtianfu", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chi/逃往应天府.png", "chapter": "星火希冀" },
+                { "year": "1129", "title": "建康保卫战", "title_eng": "Defense of Jiankang", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chi/建康保卫战.png", "chapter": "星火希冀" },
+                { "year": "1130", "title": "黄天荡之战", "title_eng": "Battle of Huangtiandang", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chi/黄天荡之战.png", "chapter": "星火希冀" },
+                { "year": "1131", "title": "南方叛军", "title_eng": "Southern Rebels", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chi/南方叛军.png", "chapter": "力挽狂澜" },
+                { "year": "1132", "title": "德安围城战", "title_eng": " Siege of De'an", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chi/德安围城战.png", "chapter": "力挽狂澜" },
+                { "year": "1134", "title": "北伐", "title_eng": "Northern Expedition", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chi/北伐.png", "chapter": "力挽狂澜" },
+                { "year": "1135", "title": "中原", "title_eng": "Central Plains", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chi/中原.png", "chapter": "碧血忠魂" },
+                { "year": "1140", "title": "郾城之战", "title_eng": "Battle of Yancheng", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chi/郾城之战.png", "chapter": "碧血忠魂" },
+            ]
+        },
+        {
+            "id": "0",
+            "name": "历史战役",
+            "levels": [
+                { "year": "1461", "title": "陶顿", "title_eng": "Towton", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/his/陶顿.png" },
+                { "year": "1415", "title": "阿金库尔", "title_eng": "Agincourt", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/his/阿金库尔.png" },
+                { "year": "1177", "title": "蒙吉萨", "title_eng": "Montgisard", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/his/蒙吉萨.png" },
+                { "year": "1266", "title": "萨法德", "title_eng": "Safed", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/his/萨法德.png" },
+            ]
+        },
+        {
+            "id": "9",
+            "name": "炼狱",
+            "levels": [
+                { "title": "争夺海岸", "title_eng": "Contested Coastline", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/cru/争夺海岸.png", "noLink": true },
+                { "title": "大名风云", "title_eng": "Daimyo Dynamics", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/cru/大名风云.png", "noLink": true },
+                { "title": "森林之王", "title_eng": "Forest Lords", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/cru/森林之王.png", "noLink": true },
+                { "title": "寸草必争", "title_eng": "Watch Your Steppe", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/cru/寸草必争.png", "noLink": true },
+                { "title": "海上劫掠者", "title_eng": "Sea Raiders", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/cru/海上劫掠者.png", "noLink": true },
+                { "title": "地峡入侵", "title_eng": "Scottish Isthmus", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/cru/地峡入侵.png", "noLink": true },
+                { "title": "雷鸣与号角", "title_eng": "Thunder & Trumpets", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/cru/雷鸣与号角.png", "noLink": true },
+                { "title": "失落沙漠", "title_eng": "Lost Desert", "path": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/cru/失落沙漠.png", "noLink": true },
+            ]
+        },
+
+    ];
+
+    // =====================================================================
+    // 单张地图卡片 DOM 生成函数
+    // =====================================================================
+    function createMapCard(level) {
+        let year = level.year || "";
+        let cleanTitle = level.title || "";
+
+        // 如果没有单独写 year，尝试从 title 自动提取开头的数字年份（如 "1066 黑斯廷斯战役"）
+        if (!year) {
+            const match = cleanTitle.match(/^(\d{3,4})\s*(.*)/);
+            if (match) {
+                year = match[1];
+                cleanTitle = match[2];
+            }
+        }
+
+        // 超链接去除年份数字，指向纯标题 HTML
+        const linkUrl = level.noLink ? "" : `https://seicing.com/html/aoe2/cam4/${cleanTitle}.html`;
+        const displayTitle = year ? `<span class="year-tag">${year}</span>${cleanTitle}` : cleanTitle;
+        const displayEng = level.title_eng || "";
+
+        const card = document.createElement('div');
+        card.className = 'level-card map-card';
+        const imageHtml = level.noLink
+            ? `<img src="${level.path}" alt="${cleanTitle}" onerror="this.style.opacity='0.2'">`
+            : `<a href="${linkUrl}">
+           <img src="${level.path}" alt="${cleanTitle}" onerror="this.style.opacity='0.2'">
+       </a>`;
+
+        const titleHtml = level.noLink
+            ? `<span class="title-cn">${displayTitle}</span>
+       <span class="title-en">${displayEng}</span>`
+            : `<a href="${linkUrl}" class="title-link">
+           <span class="title-cn">${displayTitle}</span>
+           <span class="title-en">${displayEng}</span>
+       </a>`;
+
+        card.innerHTML = `
+    <div class="img-container">
+        ${imageHtml}
+    </div>
+    <div class="card-caption">
+        ${titleHtml}
+    </div>
+`;
+        return card;
+    }
+
+    // =====================================================================
+    // 页面构建逻辑 (支持按章节分行：80px章节+3正方形地图 或 4正方形地图)
+    // =====================================================================
+    function initCampaignPage() {
+        const filtersContainer = document.getElementById('filters');
+        const campaignContainer = document.getElementById('campaignContainer');
+
+        filtersContainer.innerHTML = '';
+        campaignContainer.innerHTML = '';
+
+        campaignsData.forEach((camp, index) => {
+            // A. 生成控制台按钮
+            const btn = document.createElement('button');
+            btn.className = `filterbtn ${index === 0 ? 'active' : ''}`;
+            btn.dataset.filter = camp.id;
+            btn.innerText = camp.name;
+            btn.onclick = () => switchCampaign(camp.id);
+            filtersContainer.appendChild(btn);
+
+            // B. 生成战役区块 (Section)
+            const section = document.createElement('div');
+            section.className = `campaign-section ${index === 0 ? 'active' : ''}`;
+            section.id = `camp-${camp.id}`;
+
+            // C. 动态按行构建关卡网格
+            const levels = camp.levels;
+            let i = 0;
+
+            while (i < levels.length) {
+                const currentLevel = levels[i];
+                const hasChapter = !!currentLevel.chapter;
+
+                const rowGrid = document.createElement('div');
+
+                if (hasChapter) {
+                    rowGrid.className = 'level-grid has-chapter'; // 应用 80px 1fr 1fr 1fr
+                    const chapterRaw = currentLevel.chapter;
+                    const chapterDisplayName = chapterRaw.replace(/\d+$/g, ''); // 剔除末尾数字
+
+                    // 1. 生成左侧章节卡片 (80px宽)
+                    const chapterCard = document.createElement('div');
+                    chapterCard.className = 'level-card chapter-card';
+                    chapterCard.innerHTML = `
+                        <div class="chapter-icon-wrap">
+                            <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/cam/chapter/${chapterRaw}.png" alt="${chapterDisplayName}" onerror="this.style.display='none'">
+                        </div>
+                        <div class="chapter-name">${chapterDisplayName}</div>
+                    `;
+                    rowGrid.appendChild(chapterCard);
+
+                    // 2. 填入最多 3 张正方形地图
+                    let count = 0;
+                    while (i < levels.length && count < 3) {
+                        if (count > 0 && levels[i].chapter && levels[i].chapter !== chapterRaw) {
+                            break;
+                        }
+                        rowGrid.appendChild(createMapCard(levels[i]));
+                        i++;
+                        count++;
+                    }
+                } else {
+                    rowGrid.className = 'level-grid no-chapter'; // 应用 1fr 1fr 1fr 1fr
+                    // 没有章节：填入最多 4 张正方形地图
+                    let count = 0;
+                    while (i < levels.length && count < 4 && !levels[i].chapter) {
+                        rowGrid.appendChild(createMapCard(levels[i]));
+                        i++;
+                        count++;
+                    }
+                }
+
+                section.appendChild(rowGrid);
+            }
+
+            campaignContainer.appendChild(section);
+        });
+
+        const urlCamp = new URLSearchParams(window.location.search).get("camp");
+        if (urlCamp) {
+            switchCampaign(urlCamp);
+        }
+    }
+
+    // =====================================================================
+    // 战役切换控制逻辑
+    // =====================================================================
+    function switchCampaign(campId) {
+        document.querySelectorAll('#filters .filterbtn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.filter === campId);
+        });
+
+        document.querySelectorAll('.campaign-section').forEach(sec => {
+            sec.classList.toggle('active', sec.id === `camp-${campId}`);
+        });
+
+        const url = new URL(window.location);
+        url.searchParams.set("camp", campId);
+        window.history.replaceState({}, "", url);
+    }
+
+    document.addEventListener('DOMContentLoaded', initCampaignPage);
+</script>
+
+</html>

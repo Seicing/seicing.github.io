@@ -1,0 +1,5540 @@
+[
+    {
+        "id": 11215251,
+        "key": "纺织品",
+        "name": {
+            "zh-hans": "纺织品",
+            "zh-hant": "紡織品",
+            "en": "Textiles",
+            "de": "Textilien",
+            "ja": "織物",
+            "ko": "직물"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/纺织品.png"
+    },
+    {
+        "id": 11190366,
+        "key": "生存技术",
+        "name": {
+            "zh-hans": "生存技术",
+            "zh-hant": "生存技術",
+            "en": "Survival Techniques",
+            "de": "Überlebenstechniken",
+            "ja": "生存術",
+            "ko": "생존 기술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/生存技术.png"
+    },
+    {
+        "id": 11143207,
+        "key": "独轮推车",
+        "name": {
+            "zh-hans": "独轮推车",
+            "zh-hant": "獨輪推車",
+            "en": "Wheelbarrow",
+            "de": "Schubkarre",
+            "ja": "手押し車",
+            "ko": "외바퀴 수레"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/独轮推车.png"
+    },
+    {
+        "id": 11190377,
+        "key": "专业侦察兵",
+        "name": {
+            "zh-hans": "专业侦察兵",
+            "zh-hant": "專業斥候",
+            "en": "Professional Scouts",
+            "de": "Professionelle Späher",
+            "ja": "プロの斥候",
+            "ko": "전문 정찰병"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/专业侦察兵.png"
+    },
+    {
+        "id": 11143270,
+        "key": "园艺学",
+        "name": {
+            "zh-hans": "园艺学",
+            "zh-hant": "園藝學",
+            "en": "Horticulture",
+            "de": "Hortikultur",
+            "ja": "園芸",
+            "ko": "원예학"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/园艺学.png"
+    },
+    {
+        "id": 11154355,
+        "key": "施肥",
+        "name": {
+            "zh-hans": "施肥",
+            "zh-hant": "施肥",
+            "en": "Fertilization",
+            "de": "Düngung",
+            "ja": "肥沃化",
+            "ko": "비료"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/施肥.png"
+    },
+    {
+        "id": 11154357,
+        "key": "精准杂交育种",
+        "name": {
+            "zh-hans": "精准杂交育种",
+            "zh-hant": "精準雜交育種",
+            "en": "Precision Cross-Breeding",
+            "de": "Präzise Kreuzungszucht",
+            "ja": "精密交配",
+            "ko": "정밀 교잡육종"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/精准杂交育种.png"
+    },
+    {
+        "id": 11154486,
+        "key": "林业",
+        "name": {
+            "zh-hans": "林业",
+            "zh-hant": "林業",
+            "en": "Forestry",
+            "de": "Forstwirtschaft",
+            "ja": "林業",
+            "ko": "삼림 관리"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/林业.png"
+    },
+    {
+        "id": 11143303,
+        "key": "双阔斧",
+        "name": {
+            "zh-hans": "双阔斧",
+            "zh-hant": "雙闊斧",
+            "en": "Double Broadax",
+            "de": "Doppelseitige Breitaxt",
+            "ja": "ダブルブロードアックス",
+            "ko": "쌍날 도끼"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/双阔斧.png"
+    },
+    {
+        "id": 11154444,
+        "key": "木材保存",
+        "name": {
+            "zh-hans": "木材保存",
+            "zh-hant": "木材儲存",
+            "en": "Lumber Preservation",
+            "de": "Holzpräservierung",
+            "ja": "木材保存",
+            "ko": "목재 보존법"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/木材保存.png"
+    },
+    {
+        "id": 11154447,
+        "key": "横切锯",
+        "name": {
+            "zh-hans": "横切锯",
+            "zh-hant": "橫切鋸",
+            "en": "Crosscut Saw",
+            "de": "Schrotsäge",
+            "ja": "横引きのこぎり",
+            "ko": "횡단 톱"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/横切锯.png"
+    },
+    {
+        "id": 11154431,
+        "key": "特制矿锄",
+        "name": {
+            "zh-hans": "特制矿锄",
+            "zh-hant": "特製礦鋤",
+            "en": "Specialized Pick",
+            "de": "Spezialisierte Spitzhacke",
+            "ja": "採掘用つるはし",
+            "ko": "특수 곡괭이"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/特制矿锄.png"
+    },
+    {
+        "id": 11265985,
+        "key": "竖井开采",
+        "name": {
+            "zh-hans": "竖井开采",
+            "zh-hant": "豎井開採",
+            "en": "Shaft Mining",
+            "de": "Schachtbergbau",
+            "ja": "立坑掘削",
+            "ko": "수직갱 채광"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/竖井开采.png"
+    },
+    {
+        "id": 11154437,
+        "key": "灰吹法",
+        "name": {
+            "zh-hans": "灰吹法",
+            "zh-hant": "灰吹法",
+            "en": "Cupellation",
+            "de": "Kupellation",
+            "ja": "灰吹法",
+            "ko": "회취법"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/灰吹法.png"
+    },
+    {
+        "id": 11232549,
+        "key": "海军射箭槽",
+        "name": {
+            "zh-hans": "海军射箭槽",
+            "zh-hant": "海軍箭狹槽",
+            "en": "Naval Arrowslits",
+            "de": "Marine-Schießscharten",
+            "ja": "軍艦の狭間",
+            "ko": "해군 활 발사구"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/海军射箭槽.png"
+    },
+    {
+        "id": 11271433,
+        "key": "海军扭力弩炮炮台",
+        "name": {
+            "zh-hans": "海军扭力弩炮炮台",
+            "zh-hant": "海軍扭力弩砲據點",
+            "en": "Naval Springald Emplacement",
+            "de": "Stellung für Rutte der Marine",
+            "ja": "弩砲配備",
+            "ko": "해군 스프링갈드 배치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/海军扭力弩炮炮台.png"
+    },
+    {
+        "id": 11203746,
+        "key": "延绳钓",
+        "name": {
+            "zh-hans": "延绳钓",
+            "zh-hant": "延繩釣",
+            "en": "Extended Lines",
+            "de": "Verlängerte Leinen",
+            "ja": "はえ縄漁",
+            "ko": "낚싯줄 연장"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/延绳钓.png"
+    },
+    {
+        "id": 11203751,
+        "key": "流刺网",
+        "name": {
+            "zh-hans": "流刺网",
+            "zh-hant": "流刺網",
+            "en": "Drift Nets",
+            "de": "Treibnetze",
+            "ja": "流し網漁",
+            "ko": "유망"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/流刺网.png"
+    },
+    {
+        "id": 11172056,
+        "key": "装甲船身",
+        "name": {
+            "zh-hans": "装甲船身",
+            "zh-hant": "裝甲船身",
+            "en": "Armored Hull",
+            "de": "Gepanzerter Rumpf",
+            "ja": "装甲船殻",
+            "ko": "선체 장갑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/装甲船身.png"
+    },
+    {
+        "id": 11227177,
+        "key": "造船工",
+        "name": {
+            "zh-hans": "造船工",
+            "zh-hant": "造船工匠",
+            "en": "Shipwrights",
+            "de": "Schiffsbauer",
+            "ja": "船大工",
+            "ko": "조선공"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/造船工.png"
+    },
+    {
+        "id": 11204827,
+        "key": "额外吊床",
+        "name": {
+            "zh-hans": "额外吊床",
+            "zh-hant": "額外吊床",
+            "en": "Extra Hammocks",
+            "de": "Extrahängematten",
+            "ja": "追加ハンモック",
+            "ko": "추가 해먹"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/额外吊床.png"
+    },
+    {
+        "id": 11232533,
+        "key": "扭力弩炮队",
+        "name": {
+            "zh-hans": "扭力弩炮队",
+            "zh-hant": "扭力弩砲組員",
+            "en": "Springald Crews",
+            "de": "Rutte-Besatzungen",
+            "ja": "スプリンガルド船員",
+            "ko": "스프링갈드 보조수"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/扭力弩炮队.png"
+    },
+    {
+        "id": 11232163,
+        "key": "燃烧弹",
+        "name": {
+            "zh-hans": "燃烧弹",
+            "zh-hant": "燃燒彈",
+            "en": "Incendiaries",
+            "de": "Brandbomben",
+            "ja": "発火物",
+            "ko": "인화물"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/燃烧弹.png"
+    },
+    {
+        "id": 11232161,
+        "key": "加热射击",
+        "name": {
+            "zh-hans": "加热射击",
+            "zh-hant": "燒夷彈",
+            "en": "Heated Shot",
+            "de": "Erhitzter Schuss",
+            "ja": "ヒート射撃",
+            "ko": "가열 사격"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/加热射击.png"
+    },
+    {
+        "id": 11232168,
+        "key": "旋转加农炮",
+        "name": {
+            "zh-hans": "旋转加农炮",
+            "zh-hant": "迴旋加農砲",
+            "en": "Swivel Cannon",
+            "de": "Schwenkbare Kanone",
+            "ja": "回転式大砲",
+            "ko": "회전 대포"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/旋转加农炮.png"
+    },
+    {
+        "id": 11172050,
+        "key": "炸药",
+        "name": {
+            "zh-hans": "炸药",
+            "zh-hant": "炸藥",
+            "en": "Explosives",
+            "de": "Sprengstoff",
+            "ja": "爆薬",
+            "ko": "폭발물"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/炸药.png"
+    },
+    {
+        "id": 11172060,
+        "key": "舰载炮",
+        "name": {
+            "zh-hans": "舰载炮",
+            "zh-hant": "同軸砲",
+            "en": "Mounted Guns",
+            "de": "Montierte Feuerwaffen",
+            "ja": "艦載砲",
+            "ko": "포 설치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/舰载炮.png"
+    },
+    {
+        "id": 11155941,
+        "key": "沸油",
+        "name": {
+            "zh-hans": "沸油",
+            "zh-hant": "沸油",
+            "en": "Boiling Oil",
+            "de": "Siedendes Öl",
+            "ja": "煮え立つ油",
+            "ko": "끓는 기름"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/沸油.png"
+    },
+    {
+        "id": 11143360,
+        "key": "射箭槽",
+        "name": {
+            "zh-hans": "射箭槽",
+            "zh-hant": "箭狹槽",
+            "en": "Arrowslits",
+            "de": "Schießscharten",
+            "ja": "狭間",
+            "ko": "활 발사구"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/射箭槽.png"
+    },
+    {
+        "id": 11155650,
+        "key": "手铳射箭槽",
+        "name": {
+            "zh-hans": "手铳射击槽",
+            "zh-hant": "手銃狹槽",
+            "en": "Handcannon Slits",
+            "de": "Handrohrscharten",
+            "ja": "銃眼",
+            "ko": "총통 발사구"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/手铳射箭槽.png"
+    },
+    {
+        "id": 11143375,
+        "key": "强化哨站",
+        "name": {
+            "zh-hans": "强化哨站",
+            "zh-hant": "強化哨站",
+            "en": "Fortify Outpost",
+            "de": "Außenposten befestigen",
+            "ja": "前哨地の要塞化",
+            "ko": "감시 초소 강화"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/强化哨站.png"
+    },
+    {
+        "id": 11143370,
+        "key": "扭力弩炮炮台",
+        "name": {
+            "zh-hans": "扭力弩炮炮台",
+            "zh-hant": "扭力弩砲砲臺",
+            "en": "Springald Emplacement",
+            "de": "Ruttenstellung",
+            "ja": "弩砲配備",
+            "ko": "스프링갈드 배치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/扭力弩炮炮台.png"
+    },
+    {
+        "id": 11246575,
+        "key": "轻型投石车炮台",
+        "name": {
+            "zh-hans": "轻型投石车炮台",
+            "zh-hant": "輕型投石車砲臺",
+            "en": "Mangonel Emplacement",
+            "de": "Mangenstellung",
+            "ja": "投石機陣地",
+            "ko": "망고넬 투석기 배치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/轻型投石车炮台.png"
+    },
+    {
+        "id": 11146085,
+        "key": "加农炮炮台",
+        "name": {
+            "zh-hans": "加农炮炮台",
+            "zh-hant": "加農砲砲臺",
+            "en": "Cannon Emplacement",
+            "de": "Kanonenstellung",
+            "ja": "大砲配備",
+            "ko": "대포 배치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/加农炮炮台.png"
+    },
+    {
+        "id": 11251952,
+        "key": "大型手推炮炮台",
+        "name": {
+            "zh-hans": "大型手推炮炮台",
+            "zh-hant": "重型火砲砲臺",
+            "en": "Great Bombard Emplacement",
+            "de": "Große-Bombarde-Stellung",
+            "ja": "大型射石砲陣地",
+            "ko": "대형 사석포 배치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大型手推炮炮台.png"
+    },
+    {
+        "id": 11168900,
+        "key": "润滑轮轴",
+        "name": {
+            "zh-hans": "润滑轮轴",
+            "zh-hant": "潤滑輪軸",
+            "en": "Greased Axles",
+            "de": "Geschmierte Achsen",
+            "ja": "車軸の潤滑",
+            "ko": "기름칠한 축"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/润滑轮轴.png"
+    },
+    {
+        "id": 11143393,
+        "key": "卷帘式触发器",
+        "name": {
+            "zh-hans": "卷帘式触发器",
+            "zh-hant": "捲簾式觸發器",
+            "en": "Roller Shutter Triggers",
+            "de": "Auslösevorrichtungen",
+            "ja": "ローラー シャッター トリガー",
+            "ko": "롤러 셔터 방아쇠"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/卷帘式触发器.png"
+    },
+    {
+        "id": 11144582,
+        "key": "可调式横杆",
+        "name": {
+            "zh-hans": "可调式横杆",
+            "zh-hant": "可調式橫桿",
+            "en": "Adjustable Crossbars",
+            "de": "Justierbare Querriegel",
+            "ja": "可動横木",
+            "ko": "조정 가능한 가로대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/可调式横杆.png"
+    },
+    {
+        "id": 11155931,
+        "key": "几何学",
+        "name": {
+            "zh-hans": "几何学",
+            "zh-hant": "幾何學",
+            "en": "Geometry",
+            "de": "Geometrie",
+            "ja": "幾何学",
+            "ko": "기하학"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/几何学.png"
+    },
+    {
+        "id": 11246350,
+        "key": "轻质横梁",
+        "name": {
+            "zh-hans": "轻质横梁",
+            "zh-hant": "輕型橫樑",
+            "en": "Lightweight Beams",
+            "de": "Leichte Träger",
+            "ja": "軽量ビーム",
+            "ko": "경량 대들보"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/轻质横梁.png"
+    },
+    {
+        "id": 11155930,
+        "key": "攻城武器",
+        "name": {
+            "zh-hans": "攻城武器",
+            "zh-hant": "攻城器",
+            "en": "Siege Works",
+            "de": "Belagerungswerke",
+            "ja": "攻城兵器技術",
+            "ko": "공성전술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/攻城武器.png"
+    },
+    {
+        "id": 11155932,
+        "key": "生物学",
+        "name": {
+            "zh-hans": "生物学",
+            "zh-hant": "生物學",
+            "en": "Biology",
+            "de": "Biologie",
+            "ja": "生物学",
+            "ko": "생물학"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/生物学.png"
+    },
+    {
+        "id": 11143381,
+        "key": "燃烧箭",
+        "name": {
+            "zh-hans": "燃烧箭",
+            "zh-hant": "燃燒箭",
+            "en": "Incendiary Arrows",
+            "de": "Brandpfeile",
+            "ja": "火矢",
+            "ko": "소이 화살"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/燃烧箭.png"
+    },
+    {
+        "id": 11143309,
+        "key": "宫廷建筑师",
+        "name": {
+            "zh-hans": "宫廷建筑师",
+            "zh-hant": "宮廷建築師",
+            "en": "Court Architects",
+            "de": "Hof-Architekten",
+            "ja": "宮廷建築家",
+            "ko": "궁정 건축가"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/宫廷建筑师.png"
+    },
+    {
+        "id": 11168132,
+        "key": "精锐军队战术",
+        "name": {
+            "zh-hans": "精锐军队战术",
+            "zh-hant": "精銳軍隊戰術",
+            "en": "Elite Army Tactics",
+            "de": "Elite-Armeetaktiken",
+            "ja": "精鋭軍の戦術",
+            "ko": "정예 군대 전술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/精锐军队战术.png"
+    },
+    {
+        "id": 11143390,
+        "key": "化学",
+        "name": {
+            "zh-hans": "化学",
+            "zh-hant": "化學",
+            "en": "Chemistry",
+            "de": "Chemie",
+            "ja": "化学",
+            "ko": "화학"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/化学.png"
+    },
+    {
+        "id": 11143253,
+        "key": "草药",
+        "name": {
+            "zh-hans": "草药",
+            "zh-hant": "草藥治療",
+            "en": "Herbal Medicine",
+            "de": "Kräutermedizin",
+            "ja": "薬草学",
+            "ko": "약초"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/草药.png"
+    },
+    {
+        "id": 11143257,
+        "key": "什一税仓库",
+        "name": {
+            "zh-hans": "什一税仓库",
+            "zh-hant": "什一稅倉房",
+            "en": "Tithe Barns",
+            "de": "Zehntscheunen",
+            "ja": "納所",
+            "ko": "십일조"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/什一税仓库.png"
+    },
+    {
+        "id": 11143254,
+        "key": "虔诚",
+        "name": {
+            "zh-hans": "虔诚",
+            "zh-hant": "虔誠",
+            "en": "Piety",
+            "de": "Frömmigkeit",
+            "ja": "敬虔",
+            "ko": "신앙심"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/虔诚.png"
+    },
+    {
+        "id": 11166274,
+        "key": "熟铁块吹炼法",
+        "name": {
+            "zh-hans": "熟铁块吹炼法",
+            "zh-hant": "熟鐵吹煉法",
+            "en": "Bloomery",
+            "de": "Rennofen",
+            "ja": "塊鉄炉",
+            "ko": "괴철로"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/熟铁块吹炼法.png"
+    },
+    {
+        "id": 11166394,
+        "key": "脱碳",
+        "name": {
+            "zh-hans": "脱碳",
+            "zh-hant": "去碳",
+            "en": "Decarbonization",
+            "de": "Entkarbonisierung",
+            "ja": "脱炭",
+            "ko": "탄소 제거"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/脱碳.png"
+    },
+    {
+        "id": 11166403,
+        "key": "大马士革钢",
+        "name": {
+            "zh-hans": "大马士革钢",
+            "zh-hant": "大馬士革鋼",
+            "en": "Damascus Steel",
+            "de": "Damaszener Stahl",
+            "ja": "ダマスカス鋼",
+            "ko": "다마스쿠스 강"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大马士革钢.png"
+    },
+    {
+        "id": 11166531,
+        "key": "钢制箭头",
+        "name": {
+            "zh-hans": "钢制箭头",
+            "zh-hant": "鋼製箭矢",
+            "en": "Steeled Arrow",
+            "de": "Pfeil mit Stahlspitze",
+            "ja": "鋼の矢じり",
+            "ko": "강철 화살"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/钢制箭头.png"
+    },
+    {
+        "id": 11166541,
+        "key": "平衡炮弹",
+        "name": {
+            "zh-hans": "平衡炮弹",
+            "zh-hant": "平衡砲彈",
+            "en": "Balanced Projectiles",
+            "de": "Ausgewogene Projektile",
+            "ja": "矢の釣り合い",
+            "ko": "균형 잡힌 발사체"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/平衡炮弹.png"
+    },
+    {
+        "id": 11166542,
+        "key": "箭头穿孔板甲",
+        "name": {
+            "zh-hans": "箭头穿孔板甲",
+            "zh-hant": "箭頭穿孔板甲",
+            "en": "Platecutter Point",
+            "de": "Rüstungsdurchdringende Spitze",
+            "ja": "徹甲",
+            "ko": "판금 절단 화살촉"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/箭头穿孔板甲.png"
+    },
+    {
+        "id": 11166445,
+        "key": "合身皮具",
+        "name": {
+            "zh-hans": "合身皮具",
+            "zh-hant": "合身皮具",
+            "en": "Fitted Leatherwork",
+            "de": "Passgenaue Lederrüstung",
+            "ja": "革細工",
+            "ko": "맞춤형 가죽옷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/合身皮具.png"
+    },
+    {
+        "id": 11166448,
+        "key": "绝缘头盔",
+        "name": {
+            "zh-hans": "绝缘头盔",
+            "zh-hant": "絕緣頭盔",
+            "en": "Insulated Helm",
+            "de": "Gefütterter Helm",
+            "ja": "防護兜",
+            "ko": "단열 투구"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/绝缘头盔.png"
+    },
+    {
+        "id": 11166453,
+        "key": "铁匠大师",
+        "name": {
+            "zh-hans": "铁匠大师",
+            "zh-hant": "鐵匠大師",
+            "en": "Master Smiths",
+            "de": "Meisterschmiede",
+            "ja": "熟練工",
+            "ko": "장인 대장장이"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/铁匠大师.png"
+    },
+    {
+        "id": 11166506,
+        "key": "铁制底网",
+        "name": {
+            "zh-hans": "铁制底网",
+            "zh-hant": "鐵製底網",
+            "en": "Iron Undermesh",
+            "de": "Eisen-Kettenhemd",
+            "ja": "鉄の鎖帷子",
+            "ko": "철제 언더메시"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/铁制底网.png"
+    },
+    {
+        "id": 11166513,
+        "key": "楔形铆钉",
+        "name": {
+            "zh-hans": "楔形铆钉",
+            "zh-hant": "楔形鉚釘",
+            "en": "Wedge Rivets",
+            "de": "Ringpanzer",
+            "ja": "楔形鋲",
+            "ko": "쐐기형 못"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/楔形铆钉.png"
+    },
+    {
+        "id": 11166514,
+        "key": "斜面",
+        "name": {
+            "zh-hans": "斜面",
+            "zh-hant": "斜面",
+            "en": "Angled Surfaces",
+            "de": "Abgewinkelte Oberflächen",
+            "ja": "表面傾斜",
+            "ko": "경사면"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/斜面.png"
+    },
+    {
+        "id": 11143314,
+        "key": "军事学院",
+        "name": {
+            "zh-hans": "军事学院",
+            "zh-hant": "軍事學院",
+            "en": "Military Academy",
+            "de": "Militärakademie",
+            "ja": "士官学校",
+            "ko": "사관학교"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/军事学院.png"
+    },
+    {
+        "id": 1000893,
+        "key": "攻城工程学",
+        "name": {
+            "zh-hans": "攻城工程学",
+            "zh-hant": "攻城工程",
+            "en": "Siege Engineering",
+            "de": "Belagerungstechnik",
+            "ja": "攻囲工学",
+            "ko": "공성 기술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/攻城工程学.png"
+    },
+    {
+        "id": 11252945,
+        "key": "小型望远镜",
+        "name": {
+            "zh-hans": "小型望远镜",
+            "zh-hant": "望遠鏡",
+            "en": "Spyglass",
+            "de": "Fernglas",
+            "ja": "小型望遠鏡",
+            "ko": "작은 망원경"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/小型望远镜.png"
+    },
+    {
+        "id": 11154075,
+        "key": "行军演习",
+        "name": {
+            "zh-hans": "行军演习",
+            "zh-hant": "行軍訓練",
+            "en": "Marching Drills",
+            "de": "Marschübungen",
+            "ja": "行軍訓練",
+            "ko": "행군 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/行军演习.png"
+    },
+    {
+        "id": 11159446,
+        "key": "祝祷",
+        "name": {
+            "zh-hans": "祝祷",
+            "zh-hant": "祝禱",
+            "en": "Benediction",
+            "de": "Segensspruch",
+            "ja": "祝福",
+            "ko": "축복 기도"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/祝祷.png"
+    },
+    {
+        "id": 11143377,
+        "key": "蚕丝弓弦",
+        "name": {
+            "zh-hans": "蚕丝弓弦",
+            "zh-hant": "蠶絲弓弦",
+            "en": "Silk Bowstrings",
+            "de": "Bogensehnen aus Seide",
+            "ja": "絹の弓弦",
+            "ko": "비단 시위"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/蚕丝弓弦.png"
+    },
+    {
+        "id": 11265925,
+        "key": "蛇纹石粉末",
+        "name": {
+            "zh-hans": "蛇纹石粉末",
+            "zh-hant": "黑火藥",
+            "en": "Serpentine Powder",
+            "de": "Schlangenpulver",
+            "ja": "蛇紋石の粉",
+            "ko": "세르펜타인 화약"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/蛇纹石粉末.png"
+    },
+    {
+        "id": 11159331,
+        "key": "快速行军",
+        "name": {
+            "zh-hans": "快速行军",
+            "zh-hant": "快速行軍",
+            "en": "Double Time",
+            "de": "Dauerlauf",
+            "ja": "駆け足",
+            "ko": "두 배 속도"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/快速行军.png"
+    },
+    {
+        "id": 11218020,
+        "key": "快速训练",
+        "name": {
+            "zh-hans": "快速训练",
+            "zh-hant": "快速訓練",
+            "en": "Fast Training",
+            "de": "Schnelle Ausbildung",
+            "ja": "高速訓練",
+            "ko": "빠른 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/快速训练.png"
+    },
+    {
+        "id": 11260971,
+        "key": "五项山地事工",
+        "name": {
+            "zh-hans": "五项山地事工",
+            "zh-hant": "五山部",
+            "en": "Five Mountain Ministries",
+            "de": "Ämter der fünf Berge",
+            "ja": "5 つの山岳省庁",
+            "ko": "5대 산악 지부"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/五项山地事工.png"
+    },
+    {
+        "id": 11265674,
+        "key": "巨型投石机炮台",
+        "name": {
+            "zh-hans": "巨型投石机炮台",
+            "zh-hant": "巨型投石機據點",
+            "en": "Trebuchet Emplacement",
+            "de": "Tribok-Stellung",
+            "ja": "遠投投石機陣地",
+            "ko": "트레뷰셋 투석기 배치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/巨型投石机炮台.png"
+    },
+    {
+        "id": 11271545,
+        "key": "堡垒防御射箭槽",
+        "name": {
+            "zh-hans": "堡垒防御射箭槽",
+            "zh-hant": "堡壘防禦箭狹槽",
+            "en": "Stronghold Defensive Arrowslits",
+            "de": "Festungsschießscharten zur Defensive",
+            "ja": "牙城の守備の狭間",
+            "ko": "거점 방어 활 발사구"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/堡垒防御射箭槽.png"
+    },
+    {
+        "id": 11266355,
+        "key": "乌奇总督",
+        "name": {
+            "zh-hans": "乌奇总督",
+            "zh-hant": "烏奇總督",
+            "en": "Governor of Uch",
+            "de": "Gouverneur von Uch",
+            "ja": "ウチュ知事",
+            "ko": "우치의 총독"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/乌奇总督.png"
+    },
+    {
+        "id": 11271298,
+        "key": "弓床弩炮台",
+        "name": {
+            "zh-hans": "弓床弩位置",
+            "zh-hant": "床弩陣位",
+            "en": "Bed Crossbow Emplacement",
+            "de": "Großballistenstellung",
+            "ja": "床弩陣地",
+            "ko": "상노 포좌"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/弓床弩炮台.png"
+    },
+    {
+        "id": 11255265,
+        "key": "火雨",
+        "name": {
+            "zh-hans": "火雨",
+            "zh-hant": "火焰之雨",
+            "en": "Rain of Fire",
+            "de": "Feuerregen",
+            "ja": "火の雨",
+            "ko": "맹사격"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火雨.png"
+    },
+    {
+        "id": 11162046,
+        "key": "身经百战",
+        "name": {
+            "zh-hans": "身经百战",
+            "zh-hant": "身經百戰",
+            "en": "Battle Hardened",
+            "de": "Kampferprobt",
+            "ja": "百戦錬磨",
+            "ko": "전투로 단련됨"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/身经百战.png"
+    },
+    {
+        "id": 11232560,
+        "key": "霹雳弹",
+        "name": {
+            "zh-hans": "霹雳弹",
+            "zh-hant": "霹靂彈",
+            "en": "Thunderclap Bombs",
+            "de": "Donnerschlag-Bomben",
+            "ja": "雷鳴爆弾",
+            "ko": "천둥 폭탄"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/霹雳弹.png"
+    },
+    {
+        "id": 11161717,
+        "key": "科举制",
+        "name": {
+            "zh-hans": "科举制",
+            "zh-hant": "科舉制",
+            "en": "Imperial Examinations",
+            "de": "Offizielle Prüfung",
+            "ja": "科挙",
+            "ko": "과거제"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/科举制.png"
+    },
+    {
+        "id": 11192823,
+        "key": "额外材料",
+        "name": {
+            "zh-hans": "额外材料",
+            "zh-hant": "額外材質",
+            "en": "Extra Materials",
+            "de": "Zusatzmaterialien",
+            "ja": "資材の備蓄",
+            "ko": "추가 재질"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/额外材料.png"
+    },
+    {
+        "id": 11155730,
+        "key": "装填训练",
+        "name": {
+            "zh-hans": "装填训练",
+            "zh-hant": "裝填訓練",
+            "en": "Reload Drills",
+            "de": "Nachladeübungen",
+            "ja": "再装填訓練",
+            "ko": "재장전 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/装填训练.png"
+    },
+    {
+        "id": 11253043,
+        "key": "加装炮管",
+        "name": {
+            "zh-hans": "加装炮管",
+            "zh-hant": "額外的桶",
+            "en": "Additional Barrels",
+            "de": "Zusätzliche Fässer",
+            "ja": "追加の砲身",
+            "ko": "추가 포신"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/加装炮管.png"
+    },
+    {
+        "id": 11192898,
+        "key": "火工技术",
+        "name": {
+            "zh-hans": "火工技术",
+            "zh-hant": "煙火技術",
+            "en": "Pyrotechnics",
+            "de": "Pyrotechnik",
+            "ja": "火薬製造技術",
+            "ko": "폭약제조술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火工技术.png"
+    },
+    {
+        "id": 11192949,
+        "key": "古代技术",
+        "name": {
+            "zh-hans": "古代技术",
+            "zh-hant": "古代技術",
+            "en": "Ancient Techniques",
+            "de": "Uralte Techniken",
+            "ja": "古代の技法",
+            "ko": "고대 기술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/古代技术.png"
+    },
+    {
+        "id": 11247439,
+        "key": "地方巡查",
+        "name": {
+            "zh-hans": "地方巡查",
+            "zh-hant": "地區視察",
+            "en": "Regional Inspection",
+            "de": "Regionale Inspektion",
+            "ja": "地域の視察",
+            "ko": "지역 조사"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/地方巡查.png"
+    },
+    {
+        "id": 11247435,
+        "key": "一条鞭法",
+        "name": {
+            "zh-hans": "一条鞭法",
+            "zh-hant": "單鞭改革",
+            "en": "Single Whip Reform",
+            "de": "Reform des einzelnen Peitschenhiebs",
+            "ja": "一条鞭法",
+            "ko": "일조편법"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/一条鞭法.png"
+    },
+    {
+        "id": 11247449,
+        "key": "枢密院",
+        "name": {
+            "zh-hans": "枢密院",
+            "zh-hant": "軍事局",
+            "en": "Military Affairs Bureau",
+            "de": "Büro für militärische Angelegenheiten",
+            "ja": "軍務局",
+            "ko": "군무부"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/枢密院.png"
+    },
+    {
+        "id": 11247443,
+        "key": "帝王红玺",
+        "name": {
+            "zh-hans": "帝王红玺",
+            "zh-hant": "帝國紅章",
+            "en": "Imperial Red Seals",
+            "de": "Imperiale rote Siegel",
+            "ja": "皇帝の朱印",
+            "ko": "제국 붉은 인장"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/帝王红玺.png"
+    },
+    {
+        "id": 11247563,
+        "key": "高级管理",
+        "name": {
+            "zh-hans": "高级管理",
+            "zh-hant": "進階管理",
+            "en": "Advanced Administration",
+            "de": "Erweiterte Verwaltung",
+            "ja": "高度な管理",
+            "ko": "고급 행정"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/高级管理.png"
+    },
+    {
+        "id": 11255739,
+        "key": "恐怖之云",
+        "name": {
+            "zh-hans": "恐怖之云",
+            "zh-hant": "恐懼之雲",
+            "en": "Cloud of Terror",
+            "de": "Wolke des Schreckens",
+            "ja": "恐怖の雲",
+            "ko": "공포의 구름"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/恐怖之云.png"
+    },
+    {
+        "id": 11251794,
+        "key": "龙之咆哮",
+        "name": {
+            "zh-hans": "龙之咆哮",
+            "zh-hant": "龍之咆哮",
+            "en": "Roar of the Dragon",
+            "de": "Das Brüllen des Drachen",
+            "ja": "ドラゴンの咆哮",
+            "ko": "용의 포효"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/龙之咆哮.png"
+    },
+    {
+        "id": 11251933,
+        "key": "万弩箭",
+        "name": {
+            "zh-hans": "万弩箭",
+            "zh-hant": "一萬支弩矢",
+            "en": "10000 Bolts",
+            "de": "10.000 Bolzen",
+            "ja": "10000 ボルト",
+            "ko": "10000 석궁 화살"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/万弩箭.png"
+    },
+    {
+        "id": 11255738,
+        "key": "王朝守护者",
+        "name": {
+            "zh-hans": "王朝守护者",
+            "zh-hant": "王朝守護者",
+            "en": "Dynastic Protectors",
+            "de": "Dynastische Beschützer",
+            "ja": "王朝の守護者",
+            "ko": "왕조 수비대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/王朝守护者.png"
+    },
+    {
+        "id": 11265913,
+        "key": "大理马",
+        "name": {
+            "zh-hans": "大理马",
+            "zh-hant": "達利馬",
+            "en": "Dali Horses",
+            "de": "Dali-Pferde",
+            "ja": "ダリの馬",
+            "ko": "달리 말"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大理马.png"
+    },
+    {
+        "id": 11265915,
+        "key": "硬壳炸弹",
+        "name": {
+            "zh-hans": "硬壳炸弹",
+            "zh-hant": "硬殼炸彈",
+            "en": "Hard Cased Bombs",
+            "de": "Hartschalenbomben",
+            "ja": "硬殻爆弾",
+            "ko": "하드 케이스 폭탄"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/硬壳炸弹.png"
+    },
+    {
+        "id": 11266210,
+        "key": "弩箭匣",
+        "name": {
+            "zh-hans": "弩箭匣",
+            "zh-hant": "箭矢彈匣",
+            "en": "Bolt Magazines",
+            "de": "Bolzen-Magazine",
+            "ja": "ボルト弾倉",
+            "ko": "볼트 탄창"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/弩箭匣.png"
+    },
+    {
+        "id": 11184333,
+        "key": "保存知识",
+        "name": {
+            "zh-hans": "保存知识",
+            "zh-hant": "知識保存",
+            "en": "Preservation of Knowledge",
+            "de": "Bewahrung des Wissens",
+            "ja": "知識の保存",
+            "ko": "지식 보존"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/保存知识.png"
+    },
+    {
+        "id": 11274105,
+        "key": "代数",
+        "name": {
+            "zh-hans": "代数",
+            "zh-hant": "代數",
+            "en": "Algebra",
+            "de": "Algebra",
+            "ja": "代数学",
+            "ko": "대수학"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/代数.png"
+    },
+    {
+        "id": 11265637,
+        "key": "公共图书馆",
+        "name": {
+            "zh-hans": "公共图书馆",
+            "zh-hant": "公共圖書館",
+            "en": "Public Libraries",
+            "de": "Öffentliche Bibliotheken",
+            "ja": "公共図書館",
+            "ko": "공공 도서관"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/公共图书馆.png"
+    },
+    {
+        "id": 11246362,
+        "key": "新月沃土",
+        "name": {
+            "zh-hans": "新月沃土",
+            "zh-hant": "新月沃土",
+            "en": "Fertile Crescent",
+            "de": "Fruchtbarer Halbmond",
+            "ja": "肥沃な三日月地帯",
+            "ko": "비옥한 초승달 지역"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/新月沃土.png"
+    },
+    {
+        "id": 11183481,
+        "key": "农业",
+        "name": {
+            "zh-hans": "农业",
+            "zh-hant": "農業",
+            "en": "Agriculture",
+            "de": "Landwirtschaft",
+            "ja": "農耕",
+            "ko": "농업"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/农业.png"
+    },
+    {
+        "id": 11184286,
+        "key": "强化加工",
+        "name": {
+            "zh-hans": "强化加工",
+            "zh-hant": "強化加工",
+            "en": "Improved Processing",
+            "de": "Verbesserte Verarbeitung",
+            "ja": "加工技術改良",
+            "ko": "가공 향상"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/强化加工.png"
+    },
+    {
+        "id": 11183488,
+        "key": "新兵训练营",
+        "name": {
+            "zh-hans": "新兵训练营",
+            "zh-hant": "新兵訓練營",
+            "en": "Boot Camp",
+            "de": "Ausbildungslager",
+            "ja": "ブート キャンプ",
+            "ko": "신병 훈련소"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/新兵训练营.png"
+    },
+    {
+        "id": 11167680,
+        "key": "复合弓",
+        "name": {
+            "zh-hans": "复合弓",
+            "zh-hant": "複合弓",
+            "en": "Composite Bows",
+            "de": "Kompositbögen",
+            "ja": "戦闘弓",
+            "ko": "합성궁"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/复合弓.png"
+    },
+    {
+        "id": 11183479,
+        "key": "骆驼支援",
+        "name": {
+            "zh-hans": "骆驼支援",
+            "zh-hant": "駱駝支援",
+            "en": "Camel Support",
+            "de": "Kamelunterstützung",
+            "ja": "らくだの支援",
+            "ko": "낙타 지원"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骆驼支援.png"
+    },
+    {
+        "id": 11274099,
+        "key": "城市规划",
+        "name": {
+            "zh-hans": "城市规划",
+            "zh-hant": "城市規劃",
+            "en": "City Planning",
+            "de": "Stadtplanung",
+            "ja": "都市計画",
+            "ko": "도시 계획"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/城市规划.png"
+    },
+    {
+        "id": 11274098,
+        "key": "攻城指令",
+        "name": {
+            "zh-hans": "攻城指令",
+            "zh-hant": "攻城指令",
+            "en": "Siege Directive",
+            "de": "Belagerungsbefehl",
+            "ja": "攻囲指令",
+            "ko": "공성 지시"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/攻城指令.png"
+    },
+    {
+        "id": 11184236,
+        "key": "大集市",
+        "name": {
+            "zh-hans": "大集市",
+            "zh-hant": "大集市",
+            "en": "Grand Bazaar",
+            "de": "Großer Basar",
+            "ja": "大バザール",
+            "ko": "대시장"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大集市.png"
+    },
+    {
+        "id": 11204496,
+        "key": "柚木桅杆",
+        "name": {
+            "zh-hans": "柚木桅杆",
+            "zh-hant": "柚木桅杆",
+            "en": "Teak Masts",
+            "de": "Teakholzmasten",
+            "ja": "チーク マスト",
+            "ko": "티크나무 돛대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/柚木桅杆.png"
+    },
+    {
+        "id": 11183509,
+        "key": "新鲜食品",
+        "name": {
+            "zh-hans": "新鲜食品",
+            "zh-hant": "新鮮食品",
+            "en": "Fresh Foodstuffs",
+            "de": "Frische Lebensmittel",
+            "ja": "生鮮食品",
+            "ko": "신선 식품"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/新鲜食品.png"
+    },
+    {
+        "id": 11183520,
+        "key": "骆驼骑兵护盾",
+        "name": {
+            "zh-hans": "骆驼骑兵护盾",
+            "zh-hant": "駱駝騎兵護盾",
+            "en": "Camel Rider Shields",
+            "de": "Kamelreiterschilde",
+            "ja": "らくだ騎兵の盾",
+            "ko": "낙타 기병 방패"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骆驼骑兵护盾.png"
+    },
+    {
+        "id": 11183483,
+        "key": "方阵",
+        "name": {
+            "zh-hans": "方阵",
+            "zh-hant": "方陣",
+            "en": "Phalanx",
+            "de": "Phalanx",
+            "ja": "ファランクス",
+            "ko": "밀집 대형"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/方阵.png"
+    },
+    {
+        "id": 11225223,
+        "key": "骆驼骑兵皮甲",
+        "name": {
+            "zh-hans": "骆驼骑兵皮甲",
+            "zh-hant": "駱駝騎兵皮甲",
+            "en": "Camel Rider Barding",
+            "de": "Kamelreiterharnische",
+            "ja": "らくだ騎兵用鎧",
+            "ko": "낙타 기병 장갑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骆驼骑兵皮甲.png"
+    },
+    {
+        "id": 11183496,
+        "key": "骆驼操纵",
+        "name": {
+            "zh-hans": "骆驼操纵",
+            "zh-hant": "駱駝操縱",
+            "en": "Camel Handling",
+            "de": "Kamelabrichtung",
+            "ja": "らくだ操術",
+            "ko": "낙타 조련술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骆驼操纵.png"
+    },
+    {
+        "id": 11246401,
+        "key": "传教",
+        "name": {
+            "zh-hans": "传教",
+            "zh-hant": "傳教",
+            "en": "Proselytization",
+            "de": "Missionierung",
+            "ja": "改宗",
+            "ko": "개종"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/传教.png"
+    },
+    {
+        "id": 11184239,
+        "key": "装甲商队",
+        "name": {
+            "zh-hans": "装甲商队",
+            "zh-hant": "裝甲商隊",
+            "en": "Armored Caravans",
+            "de": "Gepanzerte Karawanen",
+            "ja": "装甲キャラバン",
+            "ko": "장갑 마차"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/装甲商队.png"
+    },
+    {
+        "id": 11184330,
+        "key": "医疗中心",
+        "name": {
+            "zh-hans": "医疗中心",
+            "zh-hant": "醫療中心",
+            "en": "Medical Centers",
+            "de": "Medizinische Zentren",
+            "ja": "医療施設",
+            "ko": "의료시설"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/医疗中心.png"
+    },
+    {
+        "id": 11257890,
+        "key": "文化偏殿发展",
+        "name": {
+            "zh-hans": "文化偏殿：发展",
+            "zh-hant": "文化偏殿：發展",
+            "en": "Culture Wing: Advancement",
+            "de": "Kulturflügel: Fortschritt",
+            "ja": "文化棟: 進出",
+            "ko": "문화동: 발전"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/文化偏殿发展.png"
+    },
+    {
+        "id": 11254893,
+        "key": "文化偏殿后勤学",
+        "name": {
+            "zh-hans": "文化偏殿：后勤学",
+            "zh-hant": "文化偏殿：後勤學",
+            "en": "Culture Wing: Logistics",
+            "de": "Kulturflügel: Logistik",
+            "ja": "文化棟: 兵站学",
+            "ko": "문화동: 물류"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/文化偏殿后勤学.png"
+    },
+    {
+        "id": 11254896,
+        "key": "经济偏殿发展",
+        "name": {
+            "zh-hans": "经济偏殿：发展",
+            "zh-hant": "經濟偏殿：發展",
+            "en": "Economic Wing: Growth",
+            "de": "Wirtschaftsflügel: Wachstum",
+            "ja": "経済棟: 成長",
+            "ko": "경제동: 성장"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/经济偏殿发展.png"
+    },
+    {
+        "id": 11254898,
+        "key": "经济偏殿工业",
+        "name": {
+            "zh-hans": "经济偏殿：工业",
+            "zh-hant": "經濟偏殿：工業",
+            "en": "Economic Wing: Industry",
+            "de": "Wirtschaftsflügel: Industrie",
+            "ja": "経済棟: 産業",
+            "ko": "경제동: 산업"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/经济偏殿工业.png"
+    },
+    {
+        "id": 11254519,
+        "key": "军事偏殿铁匠大师",
+        "name": {
+            "zh-hans": "军事偏殿：铁匠大师",
+            "zh-hant": "軍事偏殿：鐵匠大師",
+            "en": "Military Wing: Master Smiths",
+            "de": "Militärflügel: Meisterschmiede",
+            "ja": "軍事棟: 熟練工",
+            "ko": "군사동: 대장장이"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/军事偏殿铁匠大师.png"
+    },
+    {
+        "id": 11257891,
+        "key": "军事偏殿援军",
+        "name": {
+            "zh-hans": "军事偏殿：援军",
+            "zh-hant": "軍事偏殿：援軍",
+            "en": "Military Wing: Reinforcement",
+            "de": "Militärflügel: Verstärkung",
+            "ja": "軍事棟: 増援",
+            "ko": "군사동: 증원"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/军事偏殿援军.png"
+    },
+    {
+        "id": 11254552,
+        "key": "商业偏殿顾问",
+        "name": {
+            "zh-hans": "贸易偏殿：顾问",
+            "zh-hant": "貿易偏殿：顧問",
+            "en": "Trade Wing: Advisors",
+            "de": "Handelsflügel: Berater",
+            "ja": "交易棟: 相談役",
+            "ko": "교역동: 고문"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/商业偏殿顾问.png"
+    },
+    {
+        "id": 11257892,
+        "key": "商业偏殿集市",
+        "name": {
+            "zh-hans": "贸易偏殿：集市",
+            "zh-hant": "貿易偏殿：集市",
+            "en": "Trade Wing: Bazaar",
+            "de": "Handelsflügel: Basar",
+            "ja": "交易棟: バザール",
+            "ko": "교역동: 시장"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/商业偏殿集市.png"
+    },
+    {
+        "id": 11254904,
+        "key": "木制攻城器械",
+        "name": {
+            "zh-hans": "木制攻城器械",
+            "zh-hant": "攻城木工",
+            "en": "Siege Carpentry",
+            "de": "Belagerungskartentaktik",
+            "ja": "攻囲兵器生産",
+            "ko": "공성 카펜트"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/木制攻城器械.png"
+    },
+    {
+        "id": 11256686,
+        "key": "苏丹的马穆鲁克",
+        "name": {
+            "zh-hans": "苏丹的马穆鲁克",
+            "zh-hant": "蘇丹的馬木路克",
+            "en": "Sultan's Mamluks",
+            "de": "Mamluken des Sultans",
+            "ja": "スルタンのマムルーク",
+            "ko": "술탄의 맘루크"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/苏丹的马穆鲁克.png"
+    },
+    {
+        "id": 11249664,
+        "key": "步兵支援",
+        "name": {
+            "zh-hans": "步兵支援",
+            "zh-hant": "步兵支援",
+            "en": "Infantry Support",
+            "de": "Infanterie-Unterstützung",
+            "ja": "歩兵支援",
+            "ko": "보병 지원"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/步兵支援.png"
+    },
+    {
+        "id": 11203760,
+        "key": "长管大炮",
+        "name": {
+            "zh-hans": "长管大炮",
+            "zh-hant": "長管大砲",
+            "en": "Long Guns",
+            "de": "Ferngeschütze",
+            "ja": "長砲身",
+            "ko": "길다란 포신"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/长管大炮.png"
+    },
+    {
+        "id": 11252422,
+        "key": "商人公会",
+        "name": {
+            "zh-hans": "商人公会",
+            "zh-hant": "商人公會",
+            "en": "Merchant Guilds",
+            "de": "Händlergilden",
+            "ja": "商人ギルド",
+            "ko": "상인 길드"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/商人公会.png"
+    },
+    {
+        "id": 11154579,
+        "key": "软甲",
+        "name": {
+            "zh-hans": "软甲",
+            "zh-hant": "軟甲",
+            "en": "Gambesons",
+            "de": "Gambesons",
+            "ja": "ギャンベゾン",
+            "ko": "갬비슨"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/软甲.png"
+    },
+    {
+        "id": 11154574,
+        "key": "弩手脚镫",
+        "name": {
+            "zh-hans": "弩手脚镫",
+            "zh-hant": "弩兵馬鐙",
+            "en": "Crossbow Stirrups",
+            "de": "Armbrust-Steigbügel",
+            "ja": "弩用あぶみ",
+            "ko": "석궁 등자"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/弩手脚镫.png"
+    },
+    {
+        "id": 11148011,
+        "key": "骑士精神",
+        "name": {
+            "zh-hans": "骑士精神",
+            "zh-hant": "騎士精神",
+            "en": "Chivalry",
+            "de": "Rittertum",
+            "ja": "騎士道",
+            "ko": "기사도"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士精神.png"
+    },
+    {
+        "id": 11153830,
+        "key": "高鞍尾马鞍",
+        "name": {
+            "zh-hans": "高鞍尾马鞍",
+            "zh-hant": "高鞍尾馬鞍",
+            "en": "Cantled Saddles",
+            "de": "Sattelzwiesel",
+            "ja": "弓型鞍",
+            "ko": "꼬리 달린 안장"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/高鞍尾马鞍.png"
+    },
+    {
+        "id": 11259216,
+        "key": "募兵奖励",
+        "name": {
+            "zh-hans": "募兵奖励",
+            "zh-hant": "募兵獎勵",
+            "en": "Enlistment Incentives",
+            "de": "Verpflichtungsprämien",
+            "ja": "入隊奨励",
+            "ko": "복무 혜택"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/募兵奖励.png"
+    },
+    {
+        "id": 11146004,
+        "key": "皇室血统",
+        "name": {
+            "zh-hans": "皇室血统",
+            "zh-hant": "皇室血統",
+            "en": "Royal Bloodlines",
+            "de": "Königliche Blutlinien",
+            "ja": "王家の血統",
+            "ko": "왕실 혈통"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/皇室血统.png"
+    },
+    {
+        "id": 11157698,
+        "key": "圣令连队",
+        "name": {
+            "zh-hans": "圣令连队",
+            "zh-hant": "軍械連隊",
+            "en": "Ordinance Company",
+            "de": "Versorgungskompanie",
+            "ja": "オーディナンス部隊",
+            "ko": "상비군"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/圣令连队.png"
+    },
+    {
+        "id": 11255912,
+        "key": "同伴装备",
+        "name": {
+            "zh-hans": "同伴装备",
+            "zh-hant": "夥伴裝備",
+            "en": "Companion Equipment",
+            "de": "Gefährten-Ausrüstung",
+            "ja": "仲間の装備",
+            "ko": "동료 장비"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/同伴装备.png"
+    },
+    {
+        "id": 11251994,
+        "key": "射手之路",
+        "name": {
+            "zh-hans": "步弓手之路",
+            "zh-hant": "弓兵之路",
+            "en": "Path of the Archer",
+            "de": "Pfad des Bogenschützen",
+            "ja": "射手の道",
+            "ko": "궁사의 길"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/射手之路.png"
+    },
+    {
+        "id": 11251998,
+        "key": "战士之路",
+        "name": {
+            "zh-hans": "战士之路",
+            "zh-hant": "戰士之路",
+            "en": "Path of the Warrior",
+            "de": "Pfad des Kriegers",
+            "ja": "ウォリアーの道",
+            "ko": "전사의 길"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/战士之路.png"
+    },
+    {
+        "id": 11252277,
+        "key": "冠军剑士同伴",
+        "name": {
+            "zh-hans": "冠军剑士同伴",
+            "zh-hant": "劍兵勇士同伴",
+            "en": "Champion Companions",
+            "de": "Elitekämpfer-Gefährten",
+            "ja": "近衛剣士のコンパニオン",
+            "ko": "챔피언 동료"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/冠军剑士同伴.png"
+    },
+    {
+        "id": 11247694,
+        "key": "骑兵同伴",
+        "name": {
+            "zh-hans": "骑兵同伴",
+            "zh-hant": "騎兵同伴",
+            "en": "Rider Companions",
+            "de": "Reiter-Gefährten",
+            "ja": "騎兵のコンパニオン",
+            "ko": "기수 동료"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑兵同伴.png"
+    },
+    {
+        "id": 11252370,
+        "key": "战地指挥官",
+        "name": {
+            "zh-hans": "战地指挥官",
+            "zh-hant": "戰場指揮官",
+            "en": "Field Commander",
+            "de": "Feldkommandant",
+            "ja": "野戦指揮官",
+            "ko": "야전 사령관"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/战地指挥官.png"
+    },
+    {
+        "id": 11247698,
+        "key": "火药君主",
+        "name": {
+            "zh-hans": "火药君主",
+            "zh-hant": "火藥君主",
+            "en": "Gunpowder Monarch",
+            "de": "Schießpulver-Monarch",
+            "ja": "火薬の王女",
+            "ko": "화약 군주"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火药君主.png"
+    },
+    {
+        "id": 11157699,
+        "key": "重锤",
+        "name": {
+            "zh-hans": "重锤",
+            "zh-hant": "重錘",
+            "en": "Heavy Maces",
+            "de": "Schwere Streitkolben",
+            "ja": "重メイス",
+            "ko": "무거운 철퇴"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/重锤.png"
+    },
+    {
+        "id": 11157696,
+        "key": "双手武器",
+        "name": {
+            "zh-hans": "双手武器",
+            "zh-hant": "雙手武器",
+            "en": "Two-Handed Weapons",
+            "de": "Zweihandwaffen",
+            "ja": "両手武器",
+            "ko": "양손 무기"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/双手武器.png"
+    },
+    {
+        "id": 11265970,
+        "key": "锥头枪",
+        "name": {
+            "zh-hans": "锥头枪",
+            "zh-hant": "錐子長矛",
+            "en": "Awl Pikes",
+            "de": "Ahlspieße",
+            "ja": "突き錐槍",
+            "ko": "송곳 파이크"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/锥头枪.png"
+    },
+    {
+        "id": 11143344,
+        "key": "钢制马甲",
+        "name": {
+            "zh-hans": "钢制马甲",
+            "zh-hant": "鋼製馬甲",
+            "en": "Steel Barding",
+            "de": "Stahl-Rossharnische",
+            "ja": "馬用鋼鎧",
+            "ko": "강철 마갑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/钢制马甲.png"
+    },
+    {
+        "id": 11203766,
+        "key": "消防站",
+        "name": {
+            "zh-hans": "消防站",
+            "zh-hant": "消防站",
+            "en": "Fire Stations",
+            "de": "Feuerwachen",
+            "ja": "消防団",
+            "ko": "소방서"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/消防站.png"
+    },
+    {
+        "id": 11274080,
+        "key": "凹透镜",
+        "name": {
+            "zh-hans": "凹透镜",
+            "zh-hant": "凹面鏡",
+            "en": "Concave Lens",
+            "de": "Konkave Linse",
+            "ja": "凹レンズ",
+            "ko": "오목 렌즈"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/凹透镜.png"
+    },
+    {
+        "id": 11268871,
+        "key": "敢死队",
+        "name": {
+            "zh-hans": "敢死队",
+            "zh-hant": "敢死隊",
+            "en": "Forlorn hope",
+            "de": "Verlorene Hoffnung",
+            "ja": "決死隊",
+            "ko": "쓸데없는 희망"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/敢死队.png"
+    },
+    {
+        "id": 11182585,
+        "key": "石板和石造建筑",
+        "name": {
+            "zh-hans": "石板和石造建筑",
+            "zh-hant": "石板和石造建築",
+            "en": "Slate and Stone Construction",
+            "de": "Schiefer- und Steinkonstruktion",
+            "ja": "スレート張り石造建築",
+            "ko": "슬레이트 및 석재 건설"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/石板和石造建筑.png"
+    },
+    {
+        "id": 11157752,
+        "key": "加强防御",
+        "name": {
+            "zh-hans": "加强防御",
+            "zh-hant": "加強防禦",
+            "en": "Reinforced Defenses",
+            "de": "Verstärkte Befestigungen",
+            "ja": "防御力強化",
+            "ko": "방어 강화"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/加强防御.png"
+    },
+    {
+        "id": 11182596,
+        "key": "虔诚2",
+        "name": {
+            "zh-hans": "虔诚",
+            "zh-hant": "虔誠",
+            "en": "Devoutness",
+            "de": "Ergebenheit",
+            "ja": "献身",
+            "ko": "신심 강화"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/虔诚2.png"
+    },
+    {
+        "id": 11182577,
+        "key": "战意激昂",
+        "name": {
+            "zh-hans": "战意激昂",
+            "zh-hant": "受鼓舞的戰士",
+            "en": "Inspired Warriors",
+            "de": "Inspirierte Krieger",
+            "ja": "戦士の鼓舞",
+            "ko": "전사 감화"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/战意激昂.png"
+    },
+    {
+        "id": 11266960,
+        "key": "西多会修道院",
+        "name": {
+            "zh-hans": "西多会修道院",
+            "zh-hant": "熙篤會修道院",
+            "en": "Cistercian Abbeys",
+            "de": "Abteien mit Zysternen",
+            "ja": "シトー会修道院",
+            "ko": "시토 수도회 수도원"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/西多会修道院.png"
+    },
+    {
+        "id": 11254004,
+        "key": "战马",
+        "name": {
+            "zh-hans": "战马",
+            "zh-hant": "戰馬",
+            "en": "War Horses",
+            "de": "Kriegspferde",
+            "ja": "軍馬",
+            "ko": "군마"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/战马.png"
+    },
+    {
+        "id": 11253961,
+        "key": "重型火炬",
+        "name": {
+            "zh-hans": "重型火炬",
+            "zh-hant": "重型火炬",
+            "en": "Heavy Torches",
+            "de": "Schwere Fackeln",
+            "ja": "大型松明",
+            "ko": "무거운 횃불"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/重型火炬.png"
+    },
+    {
+        "id": 11254040,
+        "key": "黄金胸甲",
+        "name": {
+            "zh-hans": "黄金胸甲",
+            "zh-hant": "金色胸甲",
+            "en": "Golden Cuirass",
+            "de": "Goldener Kürass",
+            "ja": "黄金の胸当て",
+            "ko": "황금 흉갑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/黄金胸甲.png"
+    },
+    {
+        "id": 11253997,
+        "key": "鳞甲",
+        "name": {
+            "zh-hans": "鳞甲",
+            "zh-hant": "鱗甲",
+            "en": "Scale Armor",
+            "de": "Schuppenrüstung",
+            "ja": "魚鱗鎧",
+            "ko": "비늘 방어구"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/鳞甲.png"
+    },
+    {
+        "id": 11254025,
+        "key": "怒击",
+        "name": {
+            "zh-hans": "怒击",
+            "zh-hant": "怒擊",
+            "en": "Zornhau",
+            "de": "Zornhau",
+            "ja": "怒りの攻撃",
+            "ko": "존하우"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/怒击.png"
+    },
+    {
+        "id": 11254054,
+        "key": "锥状弩箭",
+        "name": {
+            "zh-hans": "锥状弩箭",
+            "zh-hant": "錐狀弩箭",
+            "en": "Bodkin Bolts",
+            "de": "Bodkinbolzen",
+            "ja": "錐状ボルト",
+            "ko": "보드킨 촉"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/锥状弩箭.png"
+    },
+    {
+        "id": 11184534,
+        "key": "高效生产",
+        "name": {
+            "zh-hans": "高效生产",
+            "zh-hant": "高效生產",
+            "en": "Efficient Production",
+            "de": "Effiziente Produktion",
+            "ja": "効率的生産",
+            "ko": "생산 효율"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/高效生产.png"
+    },
+    {
+        "id": 11143256,
+        "key": "圣洁",
+        "name": {
+            "zh-hans": "圣洁",
+            "zh-hant": "神聖思想",
+            "en": "Sanctity",
+            "de": "Heiligkeit",
+            "ja": "神聖",
+            "ko": "신성"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/圣洁.png"
+    },
+    {
+        "id": 11184527,
+        "key": "全视之眼",
+        "name": {
+            "zh-hans": "全视之眼",
+            "zh-hant": "全視之眼",
+            "en": "All-Seeing Eye",
+            "de": "Allsehendes Auge",
+            "ja": "全知の目",
+            "ko": "전시안"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/全视之眼.png"
+    },
+    {
+        "id": 11182871,
+        "key": "迅捷",
+        "name": {
+            "zh-hans": "迅捷",
+            "zh-hant": "迅捷",
+            "en": "Swiftness",
+            "de": "Schnelligkeit",
+            "ja": "敏捷",
+            "ko": "신속"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/迅捷.png"
+    },
+    {
+        "id": 11143258,
+        "key": "狂热sul",
+        "name": {
+            "zh-hans": "狂热",
+            "zh-hant": "熱忱",
+            "en": "Zeal",
+            "de": "Eifer",
+            "ja": "熱狂",
+            "ko": "열의"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/狂热.png"
+    },
+    {
+        "id": 11159837,
+        "key": "急行军",
+        "name": {
+            "zh-hans": "急行军",
+            "zh-hant": "強行軍",
+            "en": "Forced March",
+            "de": "Gewaltmarsch",
+            "ja": "強行軍",
+            "ko": "강행군"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/急行军.png"
+    },
+    {
+        "id": 11184522,
+        "key": "装甲野兽sul",
+        "name": {
+            "zh-hans": "装甲野兽",
+            "zh-hant": "裝甲野獸",
+            "en": "Armored Beasts",
+            "de": "Gepanzerte Tiere",
+            "ja": "装甲獣",
+            "ko": "갑옷 입은 야수"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/装甲野兽.png"
+    },
+    {
+        "id": 11246320,
+        "key": "象轿兵",
+        "name": {
+            "zh-hans": "象轿兵",
+            "zh-hant": "象車",
+            "en": "Howdahs",
+            "de": "Howdahs",
+            "ja": "ハウダ",
+            "ko": "하우다"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/象轿兵.png"
+    },
+    {
+        "id": 11184528,
+        "key": "村庄要塞",
+        "name": {
+            "zh-hans": "村庄要塞",
+            "zh-hant": "村莊要塞",
+            "en": "Village Fortresses",
+            "de": "Dorfbefestigungen",
+            "ja": "村の要塞",
+            "ko": "마을 요새"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/村庄要塞.png"
+    },
+    {
+        "id": 11182679,
+        "key": "缓燃防御",
+        "name": {
+            "zh-hans": "缓燃防御",
+            "zh-hant": "緩燃防禦",
+            "en": "Slow-Burning Defenses",
+            "de": "Schwer brennbare Verteidigungsanlagen",
+            "ja": "延焼抑制防御",
+            "ko": "완연 방어"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/缓燃防御.png"
+    },
+    {
+        "id": 11182870,
+        "key": "强化地基",
+        "name": {
+            "zh-hans": "强化地基",
+            "zh-hant": "加強地基",
+            "en": "Reinforced Foundations",
+            "de": "Verstärkte Fundamente",
+            "ja": "土台強化",
+            "ko": "보강된 토대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/强化地基.png"
+    },
+    {
+        "id": 11184526,
+        "key": "宁静之地",
+        "name": {
+            "zh-hans": "宁静之地",
+            "zh-hant": "寧靜之地",
+            "en": "Tranquil Venue",
+            "de": "Ort des Friedens",
+            "ja": "安静の地",
+            "ko": "침묵의 전당"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/宁静之地.png"
+    },
+    {
+        "id": 11265653,
+        "key": "派sul",
+        "name": {
+            "zh-hans": "派",
+            "zh-hant": "派",
+            "en": "Paiks",
+            "de": "Paiks",
+            "ja": "ペイク",
+            "ko": "강타"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/派.png"
+    },
+    {
+        "id": 11265651,
+        "key": "象夫sul",
+        "name": {
+            "zh-hans": "象夫",
+            "zh-hant": "象伕",
+            "en": "Mahouts",
+            "de": "Mahouts",
+            "ja": "象使い",
+            "ko": "코끼리 사육"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/象夫.png"
+    },
+    {
+        "id": 11169611,
+        "key": "珩磨剑刃",
+        "name": {
+            "zh-hans": "珩磨剑刃",
+            "zh-hant": "珩磨劍刃",
+            "en": "Honed Blades",
+            "de": "Geschärfte Klingen",
+            "ja": "刀身研磨",
+            "ko": "검 갈기"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/珩磨剑刃.png"
+    },
+    {
+        "id": 11184523,
+        "key": "丰衣足食",
+        "name": {
+            "zh-hans": "丰衣足食",
+            "zh-hant": "豐衣足食",
+            "en": "Hearty Rations",
+            "de": "Reichhaltige Rationen",
+            "ja": "豪華な配給",
+            "ko": "넉넉한 식량배급"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/丰衣足食.png"
+    },
+    {
+        "id": 11203762,
+        "key": "回收材料",
+        "name": {
+            "zh-hans": "回收材料",
+            "zh-hant": "回收的材料",
+            "en": "Salvaged Materials",
+            "de": "Wiederverwertete Materialien",
+            "ja": "回収した資材",
+            "ko": "회수한 재질"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/回收材料.png"
+    },
+    {
+        "id": 11271453,
+        "key": "腾格拉卡巴德堡垒瞭望",
+        "name": {
+            "zh-hans": "腾格拉卡巴德堡垒瞭望",
+            "zh-hant": "圖格魯卡巴德堡壘監控",
+            "en": "Tughlaqabad Fort Overwatch",
+            "de": "Aufsicht Tughlaqabad-Fort",
+            "ja": "トゥグラカバード砦の監視",
+            "ko": "투글라카바드 요새 감시"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/腾格拉卡巴德堡垒瞭望.png"
+    },
+    {
+        "id": 11269716,
+        "key": "附带损坏",
+        "name": {
+            "zh-hans": "附带损坏",
+            "zh-hant": "附帶損壞",
+            "en": "Collateral Damage",
+            "de": "Kollateralschaden",
+            "ja": "巻き添え被害",
+            "ko": "부수적 피해"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/附带损坏.png"
+    },
+    {
+        "id": 11269395,
+        "key": "大象看护人",
+        "name": {
+            "zh-hans": "大象看护人",
+            "zh-hant": "戰象看護員",
+            "en": "Elephant Caretakers",
+            "de": "Elefantenpfleger",
+            "ja": "エレファントの世話係",
+            "ko": "코끼리 관리사"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大象看护人.png"
+    },
+    {
+        "id": 11271639,
+        "key": "印度坎达直剑操练",
+        "name": {
+            "zh-hans": "印度坎达直剑操练",
+            "zh-hant": "坎達雙刃劍訓練",
+            "en": "Khanda Drills",
+            "de": "Khanda-Übungen",
+            "ja": "カンダ訓練",
+            "ko": "칸다 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/印度坎达直剑操练.png"
+    },
+    {
+        "id": 11271612,
+        "key": "内扎兵训练",
+        "name": {
+            "zh-hans": "内扎兵训练",
+            "zh-hant": "長柄武器訓練",
+            "en": "Neza Training",
+            "de": "Neza-Ausbildung",
+            "ja": "ネザの訓練",
+            "ko": "네자 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/内扎兵训练.png"
+    },
+    {
+        "id": 11266271,
+        "key": "编织篮子",
+        "name": {
+            "zh-hans": "编织篮子",
+            "zh-hant": "編織籃",
+            "en": "Woven Baskets",
+            "de": "Flechtkörbe",
+            "ja": "編み籠",
+            "ko": "직조 바구니"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/编织篮子.png"
+    },
+    {
+        "id": 11271197,
+        "key": "运载体格",
+        "name": {
+            "zh-hans": "运载体格",
+            "zh-hant": "搬運框架",
+            "en": "Carrying Frame",
+            "de": "Tragerahmen",
+            "ja": "キャリング フレーム",
+            "ko": "운반 틀"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/运载体格.png"
+    },
+    {
+        "id": 11266269,
+        "key": "大象挽具",
+        "name": {
+            "zh-hans": "大象挽具",
+            "zh-hant": "大象挽具",
+            "en": "Elephant Harness",
+            "de": "Elefanten-Geschirr",
+            "ja": "エレファントのハーネス",
+            "ko": "코끼리 마구"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大象挽具.png"
+    },
+    {
+        "id": 11266292,
+        "key": "强化武装弩炮",
+        "name": {
+            "zh-hans": "强化武装弩炮",
+            "zh-hant": "強化武裝弩砲",
+            "en": "Reinforced Arm Ballista",
+            "de": "Verstärkte Arm-Balliste",
+            "ja": "強化アーム バリスタ",
+            "ko": "강화 암 발리스타"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/强化武装弩炮.png"
+    },
+    {
+        "id": 11271647,
+        "key": "战地修理点",
+        "name": {
+            "zh-hans": "战地修理点",
+            "zh-hant": "戰地維修站",
+            "en": "Field Repair Site",
+            "de": "Reparatur-Standort im Feld",
+            "ja": "野戦修理所",
+            "ko": "야전 수리 거점"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/战地修理点.png"
+    },
+    {
+        "id": 11270070,
+        "key": "沙希城墙",
+        "name": {
+            "zh-hans": "沙希城墙",
+            "zh-hant": "沙希城牆",
+            "en": "Shahi Walls",
+            "de": "Shahi-Mauern",
+            "ja": "シャヒの壁",
+            "ko": "샤히 성벽"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/沙希城墙.png"
+    },
+    {
+        "id": 11271198,
+        "key": "红砖堡垒",
+        "name": {
+            "zh-hans": "红砖堡垒",
+            "zh-hant": "紅磚稜堡",
+            "en": "Red Brick Bastions",
+            "de": "Rote Ziegelbastionen",
+            "ja": "赤レンガの要塞",
+            "ko": "붉은 벽돌 요새"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/红砖堡垒.png"
+    },
+    {
+        "id": 11270558,
+        "key": "阿乌里亚的诅咒",
+        "name": {
+            "zh-hans": "阿乌里亚的诅咒",
+            "zh-hant": "奧里亞的詛咒",
+            "en": "Curse of Auliya",
+            "de": "Fluch von Auliya",
+            "ja": "アウリヤの呪い",
+            "ko": "올리야의 저주"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/阿乌里亚的诅咒.png"
+    },
+    {
+        "id": 11270543,
+        "key": "阿杰梅尔恩人",
+        "name": {
+            "zh-hans": "阿杰梅尔恩人",
+            "zh-hant": "阿傑梅爾資助者",
+            "en": "Ajmer Benefactor",
+            "de": "Ajmer-Wohltäter",
+            "ja": "アジュメールの恩人",
+            "ko": "아지메르 후원자"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/阿杰梅尔恩人.png"
+    },
+    {
+        "id": 11270544,
+        "key": "巴卡尔恩人",
+        "name": {
+            "zh-hans": "巴卡尔恩人",
+            "zh-hant": "巴克卡爾資助者",
+            "en": "Bhakkar Benefactor",
+            "de": "Bhakkar-Wohltäter",
+            "ja": "バッカルの恩人",
+            "ko": "바카르 후원자"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/巴卡尔恩人.png"
+    },
+    {
+        "id": 11270545,
+        "key": "贾洛尔恩人",
+        "name": {
+            "zh-hans": "贾洛尔恩人",
+            "zh-hant": "賈羅爾資助者",
+            "en": "Jalor Benefactor",
+            "de": "Jalor-Wohltäter",
+            "ja": "ジャロールの恩人",
+            "ko": "잘로르 후원자"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/贾洛尔恩人.png"
+    },
+    {
+        "id": 11270546,
+        "key": "木尔坦恩人",
+        "name": {
+            "zh-hans": "木尔坦恩人",
+            "zh-hant": "木爾坦資助者",
+            "en": "Multan Benefactor",
+            "de": "Multan-Wohltäter",
+            "ja": "ムルタンの恩人",
+            "ko": "물탄 후원자"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/木尔坦恩人.png"
+    },
+    {
+        "id": 11270547,
+        "key": "赫万恩人",
+        "name": {
+            "zh-hans": "赫万恩人",
+            "zh-hant": "塞萬資助者",
+            "en": "Sehwan Benefactor",
+            "de": "Sehwan-Wohltäter",
+            "ja": "セーワンの恩人",
+            "ko": "세완 후원자"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/赫万恩人.png"
+    },
+    {
+        "id": 11270548,
+        "key": "乌奇恩人",
+        "name": {
+            "zh-hans": "乌奇恩人",
+            "zh-hant": "烏奇資助者",
+            "en": "Uch Benefactor",
+            "de": "Uch-Wohltäter",
+            "ja": "ウチュの恩人",
+            "ko": "우치 후원자"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/乌奇恩人.png"
+    },
+    {
+        "id": 11203764,
+        "key": "海盗行为",
+        "name": {
+            "zh-hans": "海盗行为",
+            "zh-hant": "海盜行為",
+            "en": "Piracy",
+            "de": "Piraterie",
+            "ja": "海賊行為",
+            "ko": "해적질"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/海盗行为.png"
+    },
+    {
+        "id": 11159153,
+        "key": "卓越机动性",
+        "name": {
+            "zh-hans": "卓越机动性",
+            "zh-hant": "卓越機動性",
+            "en": "Superior Mobility",
+            "de": "Überlegene Mobilität",
+            "ja": "高機動性",
+            "ko": "뛰어난 기동력"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/卓越机动性.png"
+    },
+    {
+        "id": 11167681,
+        "key": "镝矢",
+        "name": {
+            "zh-hans": "镝矢",
+            "zh-hant": "哨箭",
+            "en": "Whistling Arrows",
+            "de": "Das Pfeifen der Pfeile",
+            "ja": "鏑矢",
+            "ko": "효시"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/镝矢.png"
+    },
+    {
+        "id": 11190195,
+        "key": "突袭赏金",
+        "name": {
+            "zh-hans": "突袭赏金",
+            "zh-hant": "突襲賞金",
+            "en": "Raid Bounty",
+            "de": "Plünderbeute",
+            "ja": "襲撃の戦利品",
+            "ko": "습격 상금"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/突袭赏金.png"
+    },
+    {
+        "id": 11190196,
+        "key": "石料赏金",
+        "name": {
+            "zh-hans": "石料赏金",
+            "zh-hant": "石料賞金",
+            "en": "Stone Bounty",
+            "de": "Steinbeute",
+            "ja": "石材の戦利品",
+            "ko": "석재 상금"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/石料赏金.png"
+    },
+    {
+        "id": 11190199,
+        "key": "更多火炬",
+        "name": {
+            "zh-hans": "更多火炬",
+            "zh-hant": "額外火炬",
+            "en": "Additional Torches",
+            "de": "Zusätzliche Fackeln",
+            "ja": "予備の松明",
+            "ko": "횃불 추가"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/更多火炬.png"
+    },
+    {
+        "id": 11190194,
+        "key": "驿站网络",
+        "name": {
+            "zh-hans": "驿站网络",
+            "zh-hant": "驛站網路",
+            "en": "Yam Network",
+            "de": "Jam-Netzwerk",
+            "ja": "ヤム網",
+            "ko": "역참망"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/驿站网络.png"
+    },
+    {
+        "id": 11190198,
+        "key": "石料商业",
+        "name": {
+            "zh-hans": "石料商业",
+            "zh-hant": "石料商業",
+            "en": "Stone Commerce",
+            "de": "Steinhandel",
+            "ja": "石材売買",
+            "ko": "석재 상업"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/石料商业.png"
+    },
+    {
+        "id": 11190190,
+        "key": "西哈弓臂",
+        "name": {
+            "zh-hans": "西哈弓臂",
+            "zh-hant": "西哈弓臂",
+            "en": "Siha Bow Limbs",
+            "de": "Siha-Bogenteile",
+            "ja": "強化弓",
+            "ko": "시하 활대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/西哈弓臂.png"
+    },
+    {
+        "id": 11169987,
+        "key": "僧侣祭坛",
+        "name": {
+            "zh-hans": "僧侣祭坛",
+            "zh-hant": "僧侶祭壇",
+            "en": "Monastic Shrines",
+            "de": "Mönchsschreine",
+            "ja": "修行の祠",
+            "ko": "수도용 신전"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/僧侣祭坛.png"
+    },
+    {
+        "id": 11252401,
+        "key": "草原长矛骑兵",
+        "name": {
+            "zh-hans": "草原长矛骑兵",
+            "zh-hant": "草原槍騎兵",
+            "en": "Steppe Lancers",
+            "de": "Steppenlanzenreiter",
+            "ja": "草原槍騎兵",
+            "ko": "초원 창기병"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/草原长矛骑兵.png"
+    },
+    {
+        "id": 11185386,
+        "key": "蒙古和平",
+        "name": {
+            "zh-hans": "蒙古和平",
+            "zh-hant": "蒙古和平",
+            "en": "Pax Mongolica",
+            "de": "Pax Mongolica",
+            "ja": "パックス モンゴリカ",
+            "ko": "팍스 몽골리카"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/蒙古和平.png"
+    },
+    {
+        "id": 11266944,
+        "key": "土芯墙",
+        "name": {
+            "zh-hans": "土芯墙",
+            "zh-hant": "土芯牆",
+            "en": "Earthen Core Walls",
+            "de": "Irdene Kernmauern",
+            "ja": "土芯の壁",
+            "ko": "보강 흙벽"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/土芯墙.png"
+    },
+    {
+        "id": 11269786,
+        "key": "轮牧",
+        "name": {
+            "zh-hans": "轮牧",
+            "zh-hant": "輪替放牧",
+            "en": "Rotation Grazing",
+            "de": "Wechselweiden",
+            "ja": "輪換放牧",
+            "ko": "회전 방목"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/轮牧.png"
+    },
+    {
+        "id": 11269787,
+        "key": "过度放牧",
+        "name": {
+            "zh-hans": "过度放牧",
+            "zh-hant": "過度放牧",
+            "en": "Over Grazing",
+            "de": "Überweidung",
+            "ja": "過放牧",
+            "ko": "과도방목"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/过度放牧.png"
+    },
+    {
+        "id": 11271720,
+        "key": "敖包祭品",
+        "name": {
+            "zh-hans": "敖包祭品",
+            "zh-hant": "敖包獻祭",
+            "en": "Ovoo Offering",
+            "de": "Obo-Angebot",
+            "ja": "オボーの供物",
+            "ko": "돌 제단 제물"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/敖包祭品.png"
+    },
+    {
+        "id": 11271721,
+        "key": "敖包仪式",
+        "name": {
+            "zh-hans": "敖包仪式",
+            "zh-hant": "敖包儀式",
+            "en": "Ovoo Ceremony",
+            "de": "Obo-Zeremonie",
+            "ja": "オボー祭祀",
+            "ko": "돌 제단 의식"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/敖包仪式.png"
+    },
+    {
+        "id": 11271417,
+        "key": "战场救援",
+        "name": {
+            "zh-hans": "战场救援",
+            "zh-hant": "戰場回收",
+            "en": "Battlefield Salvage",
+            "de": "Schlachtfeld-Bergung",
+            "ja": "戦場回収",
+            "ko": "야전 인양"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/战场救援.png"
+    },
+    {
+        "id": 11266940,
+        "key": "兵营援军",
+        "name": {
+            "zh-hans": "兵营援军",
+            "zh-hant": "軍營增援",
+            "en": "Barracks Reinforcements",
+            "de": "Verstärkung für Kasernen",
+            "ja": "戦士育成所の増援",
+            "ko": "보병 양성소 증원"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/兵营援军.png"
+    },
+    {
+        "id": 11268792,
+        "key": "软甲金帐汗国",
+        "name": {
+            "zh-hans": "软甲",
+            "zh-hant": "襯墊護甲",
+            "en": "Padded Armor",
+            "de": "Gepolsterte Rüstung",
+            "ja": "射手用胸当て",
+            "ko": "누비 갑옷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/软甲.png"
+    },
+    {
+        "id": 11271361,
+        "key": "萨莱长矛骑兵",
+        "name": {
+            "zh-hans": "萨莱长矛骑兵",
+            "zh-hant": "薩萊長矛騎兵",
+            "en": "Sarai Lancers",
+            "de": "Sarai-Lanzenreiter",
+            "ja": "サライ槍騎兵",
+            "ko": "사라이 창기병"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/萨莱长矛骑兵.png"
+    },
+    {
+        "id": 11268766,
+        "key": "马厩援军",
+        "name": {
+            "zh-hans": "马厩援军",
+            "zh-hant": "馬廄增援",
+            "en": "Stables Reinforcements",
+            "de": "Verstärkung für Ställe",
+            "ja": "騎兵育成所の増援",
+            "ko": "기병 양성소 증원"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/马厩援军.png"
+    },
+    {
+        "id": 11268807,
+        "key": "三连发",
+        "name": {
+            "zh-hans": "三连发",
+            "zh-hant": "三連射",
+            "en": "Triple Shot",
+            "de": "Dreifachschuss",
+            "ja": "トリプル ショット",
+            "ko": "트리플 샷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/三连发.png"
+    },
+    {
+        "id": 11266924,
+        "key": "靶场援军",
+        "name": {
+            "zh-hans": "靶场援军",
+            "zh-hant": "射箭場增援",
+            "en": "Archery Range Reinforcements",
+            "de": "Verstärkung für Schießstände",
+            "ja": "弓兵育成所の増援",
+            "ko": "궁사 양성소 증원"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/靶场援军.png"
+    },
+    {
+        "id": 11266943,
+        "key": "已增加补给",
+        "name": {
+            "zh-hans": "已增加补给",
+            "zh-hant": "增加補給",
+            "en": "Increased Supplies",
+            "de": "Erhöhte Vorräte",
+            "ja": "物資の増加",
+            "ko": "보급품 증가"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/已增加补给.png"
+    },
+    {
+        "id": 11271419,
+        "key": "敖包什一税",
+        "name": {
+            "zh-hans": "敖包什一税",
+            "zh-hant": "敖包什一稅",
+            "en": "Ovoo Tithe",
+            "de": "Obo-Zehnt",
+            "ja": "オボーの什一税",
+            "ko": "돌 제단 십일조"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/敖包什一税.png"
+    },
+    {
+        "id": 11268784,
+        "key": "就地坚守",
+        "name": {
+            "zh-hans": "就地坚守",
+            "zh-hant": "灘頭堡",
+            "en": "Beachhead",
+            "de": "Brückenkopf",
+            "ja": "海岸堡",
+            "ko": "상륙 거점"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/就地坚守.png"
+    },
+    {
+        "id": 11268809,
+        "key": "荣光冲锋",
+        "name": {
+            "zh-hans": "荣光冲锋",
+            "zh-hant": "光榮衝鋒",
+            "en": "Glorious Charge",
+            "de": "Glorreicher Angriff",
+            "ja": "栄光の突撃",
+            "ko": "영광의 돌격"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/荣光冲锋.png"
+    },
+    {
+        "id": 11270853,
+        "key": "解锁牲畜围栏法令",
+        "name": {
+            "zh-hans": "解锁牲畜围栏法令",
+            "zh-hant": "解鎖牲畜圍欄敕令",
+            "en": "Unlock Stockyard Edict",
+            "de": "Koppelhof freischalten",
+            "ja": "家畜飼育場の勅令を解除する",
+            "ko": "가축우리 칙령 개방"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/解锁牲畜围栏法令.png"
+    },
+    {
+        "id": 11270851,
+        "key": "解锁肉盾法令",
+        "name": {
+            "zh-hans": "解锁肉盾法令",
+            "zh-hant": "解鎖人盾戰術敕令",
+            "en": "Unlock Kharash Edict",
+            "de": "Kharasch-Edikt freischalten",
+            "ja": "ハラシュの勅令を解除する",
+            "ko": "카라쉬 칙령 잠금 해제"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/解锁肉盾法令.png"
+    },
+    {
+        "id": 11266418,
+        "key": "汗与土尔扈特",
+        "name": {
+            "zh-hans": "汗与土尔扈特",
+            "zh-hant": "可汗與土爾扈特部",
+            "en": "Khan and Torguuds",
+            "de": "Khans und Torguten",
+            "ja": "ハーンとトルグート",
+            "ko": "칸과 토르구드"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/汗与土尔扈特.png"
+    },
+    {
+        "id": 11266419,
+        "key": "建筑车",
+        "name": {
+            "zh-hans": "建筑车",
+            "zh-hant": "建築馬車",
+            "en": "Building Carts",
+            "de": "Gebäudekarren",
+            "ja": "建造物の荷車",
+            "ko": "건축 카트"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/建筑车.png"
+    },
+    {
+        "id": 11266522,
+        "key": "莫斯科贡赋",
+        "name": {
+            "zh-hans": "莫斯科贡赋",
+            "zh-hant": "莫斯科實物稅",
+            "en": "Muscovy Yasak",
+            "de": "Moskowitischer Tribut",
+            "ja": "モスクワ大公国のヤサク",
+            "ko": "모스크바 야사크"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/莫斯科贡赋.png"
+    },
+    {
+        "id": 11266523,
+        "key": "圣物敖包",
+        "name": {
+            "zh-hans": "圣物敖包",
+            "zh-hant": "聖物敖包",
+            "en": "Relic Ovoos",
+            "de": "Reliquien-Obos",
+            "ja": "聖遺物オボー",
+            "ko": "유물 돌 제단"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/圣物敖包.png"
+    },
+    {
+        "id": 11266525,
+        "key": "驿站网络贸易",
+        "name": {
+            "zh-hans": "驿站网络贸易",
+            "zh-hant": "驛站網路貿易",
+            "en": "Yam Network Trade",
+            "de": "Jam-Netzwerk-Handel",
+            "ja": "ヤム網交易",
+            "ko": "역참망 교역"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/驿站网络贸易.png"
+    },
+    {
+        "id": 11266524,
+        "key": "石料军队",
+        "name": {
+            "zh-hans": "石料军队",
+            "zh-hant": "石料大軍",
+            "en": "Stone Armies",
+            "de": "Steinarmeen",
+            "ja": "石材部隊",
+            "ko": "석재 군대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/石料军队.png"
+    },
+    {
+        "id": 11185225,
+        "key": "圈地",
+        "name": {
+            "zh-hans": "圈地",
+            "zh-hant": "圈地",
+            "en": "Enclosures",
+            "de": "Umzäunungen",
+            "ja": "囲い込み農場",
+            "ko": "농장 울타리"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/圈地.png"
+    },
+    {
+        "id": 11197956,
+        "key": "重装甲",
+        "name": {
+            "zh-hans": "重装甲",
+            "zh-hant": "重裝甲",
+            "en": "Armor Clad",
+            "de": "Geharnischt",
+            "ja": "鉄甲",
+            "ko": "갑옷 추가"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/重装甲.png"
+    },
+    {
+        "id": 11203758,
+        "key": "海军部",
+        "name": {
+            "zh-hans": "海军部",
+            "zh-hant": "海事法",
+            "en": "Admiralty",
+            "de": "Admiralität",
+            "ja": "海軍本部",
+            "ko": "해군 본부"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/海军部.png"
+    },
+    {
+        "id": 11159356,
+        "key": "万箭齐发",
+        "name": {
+            "zh-hans": "万箭齐发",
+            "zh-hant": "萬箭齊發",
+            "en": "Arrow Volley",
+            "de": "Pfeilsalve",
+            "ja": "一斉射撃",
+            "ko": "화살 일제 사격"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/万箭齐发.png"
+    },
+    {
+        "id": 11185236,
+        "key": "散射炮弹",
+        "name": {
+            "zh-hans": "散射炮弹",
+            "zh-hant": "散射砲彈",
+            "en": "Shattering Projectiles",
+            "de": "Trümmerprojektile",
+            "ja": "炸裂弾",
+            "ko": "파쇄탄"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/散射炮弹.png"
+    },
+    {
+        "id": 11197954,
+        "key": "城堡网络",
+        "name": {
+            "zh-hans": "城堡网络",
+            "zh-hant": "城堡網路",
+            "en": "Network of Citadels",
+            "de": "Netz aus Zitadellen",
+            "ja": "城塞網",
+            "ko": "요새 연락망"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/城堡网络.png"
+    },
+    {
+        "id": 11266377,
+        "key": "投掷匕首操练",
+        "name": {
+            "zh-hans": "投掷匕首操练",
+            "zh-hant": "丟擲匕首訓練",
+            "en": "Throwing Dagger Drills",
+            "de": "Dolchwurfübungen",
+            "ja": "短剣投げ訓練",
+            "ko": "투척용 단검 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/投掷匕首操练.png"
+    },
+    {
+        "id": 11265402,
+        "key": "钩镰兵",
+        "name": {
+            "zh-hans": "钩镰兵",
+            "zh-hant": "長柄斧兵",
+            "en": "Billmen",
+            "de": "Hippenträger",
+            "ja": "ビルメン",
+            "ko": "빌병"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/钩镰兵.png"
+    },
+    {
+        "id": 11265415,
+        "key": "衬垫外衣",
+        "name": {
+            "zh-hans": "衬垫外衣",
+            "zh-hant": "護甲衣",
+            "en": "Padded Jack",
+            "de": "Wattierte Jacke",
+            "ja": "パッド入りジャケット",
+            "ko": "갬비슨"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/衬垫外衣.png"
+    },
+    {
+        "id": 11265419,
+        "key": "协同射击",
+        "name": {
+            "zh-hans": "协同射击",
+            "zh-hant": "同步射擊",
+            "en": "Synchronized Shot",
+            "de": "Synchronschuss",
+            "ja": "同期射撃",
+            "ko": "일제 사격"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/协同射击.png"
+    },
+    {
+        "id": 11265410,
+        "key": "土地集中管理制",
+        "name": {
+            "zh-hans": "土地集中管理制",
+            "zh-hant": "集約式土地利用",
+            "en": "Condensed Land Practices",
+            "de": "Konzentrierte Landübungen",
+            "ja": "集約土地慣行",
+            "ko": "집약적 토지 정책"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/土地集中管理制.png"
+    },
+    {
+        "id": 11265616,
+        "key": "敞田制",
+        "name": {
+            "zh-hans": "敞田制",
+            "zh-hant": "敞田制",
+            "en": "Open Field System",
+            "de": "Freies-Feld-System",
+            "ja": "開放耕地制",
+            "ko": "개방경지제"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/敞田制.png"
+    },
+    {
+        "id": 11268612,
+        "key": "免役税",
+        "name": {
+            "zh-hans": "免役税",
+            "zh-hant": "兵役免除稅",
+            "en": "Scutage",
+            "de": "Schildgeld",
+            "ja": "軍役代納金",
+            "ko": "병역 면제세"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/免役税.png"
+    },
+    {
+        "id": 11268585,
+        "key": "召集贵族",
+        "name": {
+            "zh-hans": "召集贵族",
+            "zh-hant": "召集貴族",
+            "en": "Muster the Nobles",
+            "de": "Lassen Sie den Adel antreten",
+            "ja": "貴族を召集する",
+            "ko": "귀족 소집"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/召集贵族.png"
+    },
+    {
+        "id": 11265406,
+        "key": "郡税",
+        "name": {
+            "zh-hans": "郡税",
+            "zh-hant": "郡徵召兵",
+            "en": "Shire Levy",
+            "de": "Grafschaftsmiliz",
+            "ja": "シャイア召集",
+            "ko": "샤이어 징집"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/郡税.png"
+    },
+    {
+        "id": 11268586,
+        "key": "完美的民兵计划",
+        "name": {
+            "zh-hans": "完美的民兵计划",
+            "zh-hant": "徵召民兵計畫",
+            "en": "Exact Militia Program",
+            "de": "Exaktes Milizprogramm",
+            "ja": "民兵プログラムを実行",
+            "ko": "정확한 시민군 프로그램"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/完美的民兵计划.png"
+    },
+    {
+        "id": 11266302,
+        "key": "山地训练",
+        "name": {
+            "zh-hans": "山地训练",
+            "zh-hant": "山丘訓練",
+            "en": "Hill Training",
+            "de": "Hügeltraining",
+            "ja": "丘の訓練",
+            "ko": "언덕 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/山地训练.png"
+    },
+    {
+        "id": 11265408,
+        "key": "埃索斯的项圈",
+        "name": {
+            "zh-hans": "埃索斯的项圈",
+            "zh-hant": "艾塞斯的頸章",
+            "en": "Collar of Esses",
+            "de": "Amtskette von Esses",
+            "ja": "エッセンの引き具",
+            "ko": "에세스의 목걸이"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/埃索斯的项圈.png"
+    },
+    {
+        "id": 11265421,
+        "key": "战狼号巨型投石机",
+        "name": {
+            "zh-hans": "战狼号巨型投石机",
+            "zh-hant": "戰狼號巨型投石機",
+            "en": "Warwolf Trebuchet",
+            "de": "Warwolf-Tribok",
+            "ja": "ウォーウルフ遠投投石機",
+            "ko": "워울프 트레뷰셋 투석기"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/战狼号巨型投石机.png"
+    },
+    {
+        "id": 11265486,
+        "key": "勃艮地进口货物",
+        "name": {
+            "zh-hans": "勃艮第进口货物",
+            "zh-hant": "勃艮第進口",
+            "en": "Burgundian Imports",
+            "de": "Burgunder-Importe",
+            "ja": "ブルゴーニュ輸入品",
+            "ko": "부르고뉴 수입"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/勃艮地进口货物.png"
+    },
+    {
+        "id": 11265413,
+        "key": "军事战术训练",
+        "name": {
+            "zh-hans": "军事战术训练",
+            "zh-hant": "軍事戰術訓練",
+            "en": "Military Tactics Training",
+            "de": "Militärisches Taktiktraining",
+            "ja": "軍事戦術訓練",
+            "ko": "군사 전술 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/军事战术训练.png"
+    },
+    {
+        "id": 11265417,
+        "key": "王冠舰船",
+        "name": {
+            "zh-hans": "王冠舰船",
+            "zh-hant": "皇家艦隊",
+            "en": "Ships of the Crown",
+            "de": "Schiffe der Krone",
+            "ja": "王冠の船",
+            "ko": "왕실 함대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/王冠舰船.png"
+    },
+    {
+        "id": 11232170,
+        "key": "适应性强的船身",
+        "name": {
+            "zh-hans": "适应性强的船身",
+            "zh-hant": "適應性強的船身",
+            "en": "Adaptable Hulls",
+            "de": "Anpassungsfähige Rümpfe",
+            "ja": "適応可能な船体",
+            "ko": "적응력이 뛰어난 선체"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/适应性强的船身.png"
+    },
+    {
+        "id": 11146189,
+        "key": "城堡炮塔",
+        "name": {
+            "zh-hans": "城堡炮塔",
+            "zh-hant": "城堡砲塔",
+            "en": "Castle Turret",
+            "de": "Burgturm",
+            "ja": "小塔",
+            "ko": "성 포탑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/城堡炮塔.png"
+    },
+    {
+        "id": 11146186,
+        "key": "城堡瞭望台",
+        "name": {
+            "zh-hans": "城堡瞭望台",
+            "zh-hant": "城堡瞭望",
+            "en": "Castle Watch",
+            "de": "Burgwache",
+            "ja": "城の見張り",
+            "ko": "성 망루"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/城堡瞭望台.png"
+    },
+    {
+        "id": 11250516,
+        "key": "骑射培训",
+        "name": {
+            "zh-hans": "骑射培训",
+            "zh-hant": "騎射訓練",
+            "en": "Mounted Training",
+            "de": "Reittraining",
+            "ja": "騎射トレーニング",
+            "ko": "기마 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑射培训.png"
+    },
+    {
+        "id": 11161695,
+        "key": "贵族铁骑的坚毅",
+        "name": {
+            "zh-hans": "贵族铁骑的坚毅",
+            "zh-hant": "貴族鐵騎的堅毅",
+            "en": "Boyar's Fortitude",
+            "de": "Tapferkeit der Bojaren",
+            "ja": "ボヤールの不屈の精神",
+            "ko": "보야르의 강인함"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/贵族铁骑的坚毅.png"
+    },
+    {
+        "id": 11249942,
+        "key": "骑士长柄斧",
+        "name": {
+            "zh-hans": "骑士长柄斧",
+            "zh-hant": "戰斧騎士",
+            "en": "Knight Poleaxes",
+            "de": "Ritter-Mordäxte",
+            "ja": "騎士のポールアックス",
+            "ko": "기사 전투도끼"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑士长柄斧.png"
+    },
+    {
+        "id": 11246389,
+        "key": "圣人的崇拜",
+        "name": {
+            "zh-hans": "圣人的崇拜",
+            "zh-hant": "聖者的崇拜",
+            "en": "Saint's Veneration",
+            "de": "Die Verehrung des Heiligen",
+            "ja": "聖人の崇拝",
+            "ko": "성인의 숭배"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/圣人的崇拜.png"
+    },
+    {
+        "id": 11191583,
+        "key": "圣者之触",
+        "name": {
+            "zh-hans": "圣者之触",
+            "zh-hant": "聖者之觸",
+            "en": "Saint's Reach",
+            "de": "Reichweite des Heiligen",
+            "ja": "聖人の領域",
+            "ko": "성인의 손길"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/圣者之触.png"
+    },
+    {
+        "id": 11246388,
+        "key": "神圣之光",
+        "name": {
+            "zh-hans": "神圣之光",
+            "zh-hant": "神聖之光",
+            "en": "Divine Light",
+            "de": "Göttliches Licht",
+            "ja": "神の光",
+            "ko": "신성한 빛"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/神圣之光.png"
+    },
+    {
+        "id": 11161698,
+        "key": "漂泊城镇",
+        "name": {
+            "zh-hans": "漂泊城镇",
+            "zh-hant": "漂泊城鎮",
+            "en": "Wandering Town",
+            "de": "Wandernde Stadt",
+            "ja": "走る町",
+            "ko": "마을 돌아다니기"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/漂泊城镇.png"
+    },
+    {
+        "id": 11191591,
+        "key": "攻城人员训练",
+        "name": {
+            "zh-hans": "攻城人员训练",
+            "zh-hant": "攻城人員訓練",
+            "en": "Siege Crew Training",
+            "de": "Belagerungstrupp-Ausbildung",
+            "ja": "攻囲要員訓練",
+            "ko": "공성 병력 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/攻城人员训练.png"
+    },
+    {
+        "id": 11191594,
+        "key": "精密枪械",
+        "name": {
+            "zh-hans": "精密枪械",
+            "zh-hant": "精密槍械",
+            "en": "Fine Tuned Guns",
+            "de": "Feinjustierte Geschütze",
+            "ja": "調整済み大砲",
+            "ko": "대포 미세 조정"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/精密枪械.png"
+    },
+    {
+        "id": 11191585,
+        "key": "钢带臂",
+        "name": {
+            "zh-hans": "钢带臂",
+            "zh-hant": "鋼帶臂",
+            "en": "Banded Arms",
+            "de": "Verstärkter Wurfarm",
+            "ja": "バンデッド アーム",
+            "ko": "팔띠"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/钢带臂.png"
+    },
+    {
+        "id": 11257147,
+        "key": "重型德罗蒙战舰",
+        "name": {
+            "zh-hans": "重型德罗蒙战舰",
+            "zh-hant": "重型德羅蒙戰艦",
+            "en": "Heavy Dromon",
+            "de": "Schwere Dromone",
+            "ja": "重装ドロモン",
+            "ko": "중형 드로몬"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/重型德罗蒙战舰.png"
+    },
+    {
+        "id": 11257089,
+        "key": "液体炸药",
+        "name": {
+            "zh-hans": "液体炸药",
+            "zh-hant": "液體炸藥",
+            "en": "Liquid Explosives",
+            "de": "Flüssigsprengstoffe",
+            "ja": "液体爆薬",
+            "ko": "액체형 폭발물"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/液体炸药.png"
+    },
+    {
+        "id": 11233804,
+        "key": "边境聚落",
+        "name": {
+            "zh-hans": "边境聚落",
+            "zh-hant": "邊境聚落",
+            "en": "Border Settlements",
+            "de": "Grenzsiedlungen",
+            "ja": "国境集落",
+            "ko": "변방 정착지"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/边境聚落.png"
+    },
+    {
+        "id": 11234018,
+        "key": "掠夺者",
+        "name": {
+            "zh-hans": "掠夺者",
+            "zh-hant": "掠奪者",
+            "en": "Expilatores",
+            "de": "Expilatores",
+            "ja": "略奪者",
+            "ko": "약탈자"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/掠夺者.png"
+    },
+    {
+        "id": 11234017,
+        "key": "纵火者",
+        "name": {
+            "zh-hans": "纵火者",
+            "zh-hant": "拜占庭突襲騎兵",
+            "en": "Trapezites",
+            "de": "Trapeziten",
+            "ja": "トラペズィテース",
+            "ko": "트라페지테스"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/纵火者.png"
+    },
+    {
+        "id": 11233802,
+        "key": "希腊之火炮弹",
+        "name": {
+            "zh-hans": "希腊之火炮弹",
+            "zh-hant": "希臘之火砲彈",
+            "en": "Greek Fire Projectiles",
+            "de": "Griechische Feuergeschosse",
+            "ja": "ギリシャ火弾",
+            "ko": "그리스의 불 발사체"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/希腊之火炮弹.png"
+    },
+    {
+        "id": 11234019,
+        "key": "努梅里",
+        "name": {
+            "zh-hans": "努梅里",
+            "zh-hant": "羅馬士兵",
+            "en": "Numeri",
+            "de": "Numeri",
+            "ja": "ヌメリ",
+            "ko": "누메리"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/努梅里.png"
+    },
+    {
+        "id": 11249532,
+        "key": "西方雇佣兵合同",
+        "name": {
+            "zh-hans": "西方雇佣兵合同",
+            "zh-hant": "西方傭兵契約",
+            "en": "Western Mercenary Contract",
+            "de": "Westlicher Söldnervertrag",
+            "ja": "西部傭兵契約",
+            "ko": "서방 용병 계약"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/西方雇佣兵合同.png"
+    },
+    {
+        "id": 11249531,
+        "key": "东方雇佣兵合同",
+        "name": {
+            "zh-hans": "东方雇佣兵合同",
+            "zh-hant": "東方傭兵契約",
+            "en": "Eastern Mercenary Contract",
+            "de": "Östlicher Söldnervertrag",
+            "ja": "東部傭兵契約",
+            "ko": "동방 용병 계약"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/东方雇佣兵合同.png"
+    },
+    {
+        "id": 11249533,
+        "key": "丝绸之路雇佣兵合同",
+        "name": {
+            "zh-hans": "丝绸之路雇佣兵合同",
+            "zh-hant": "絲綢之路傭兵契約",
+            "en": "Silk Road Mercenary Contract",
+            "de": "Seidenstraßen-Söldnervertrag",
+            "ja": "シルクロード傭兵契約",
+            "ko": "실크로드 용병 계약"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/丝绸之路雇佣兵合同.png"
+    },
+    {
+        "id": 11233795,
+        "key": "泪滴盾牌",
+        "name": {
+            "zh-hans": "泪滴盾牌",
+            "zh-hant": "淚型盾",
+            "en": "Teardrop Shields",
+            "de": "Tropfenschilde",
+            "ja": "涙滴盾",
+            "ko": "티어드롭 방패"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/泪滴盾牌.png"
+    },
+    {
+        "id": 11233798,
+        "key": "狂暴速度",
+        "name": {
+            "zh-hans": "狂暴速度",
+            "zh-hant": "兇猛速度",
+            "en": "Ferocious Speed",
+            "de": "Wilde Geschwindigkeit",
+            "ja": "猛スピード",
+            "ko": "맹렬한 속도"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/狂暴速度.png"
+    },
+    {
+        "id": 11258252,
+        "key": "老练合同",
+        "name": {
+            "zh-hans": "老练合同",
+            "zh-hant": "老練契約",
+            "en": "Veteran Contract",
+            "de": "Veteranen-Vertrag",
+            "ja": "古参契約",
+            "ko": "베테랑 계약"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/老练合同.png"
+    },
+    {
+        "id": 11258253,
+        "key": "精锐合同",
+        "name": {
+            "zh-hans": "精锐合同",
+            "zh-hant": "精銳契約",
+            "en": "Elite Contract",
+            "de": "Elite-Vertrag",
+            "ja": "精鋭契約",
+            "ko": "정예 계약"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/精锐合同.png"
+    },
+    {
+        "id": 11269683,
+        "key": "长柄逆刃刀",
+        "name": {
+            "zh-hans": "长柄逆刃刀",
+            "zh-hant": "長柄逆刃刀",
+            "en": "Rhomphaia",
+            "de": "Rhomphaia",
+            "ja": "ロンパイア",
+            "ko": "롬파이아"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/长柄逆刃刀.png"
+    },
+    {
+        "id": 11269692,
+        "key": "长期围城",
+        "name": {
+            "zh-hans": "长期围攻",
+            "zh-hant": "持久攻城",
+            "en": "Prolonged Siege",
+            "de": "Verlängerte Belagerung",
+            "ja": "長期化した攻囲",
+            "ko": "장기 공성전"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/长期围城.png"
+    },
+    {
+        "id": 11269689,
+        "key": "罗马火",
+        "name": {
+            "zh-hans": "罗马火",
+            "zh-hant": "羅馬之火",
+            "en": "Roman Fire",
+            "de": "Römisches Feuer",
+            "ja": "ローマの炎",
+            "ko": "로마의 불"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/罗马火.png"
+    },
+    {
+        "id": 11269383,
+        "key": "宫殿掠夺",
+        "name": {
+            "zh-hans": "宫殿掠夺",
+            "zh-hant": "波洛茨克的寶藏",
+            "en": "Polutasvarf",
+            "de": "Polutasvarf",
+            "ja": "ポルタスバルフ",
+            "ko": "폴루타스바르프"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/宫殿掠夺.png"
+    },
+    {
+        "id": 11269569,
+        "key": "毁灭致盲",
+        "name": {
+            "zh-hans": "毁灭致盲",
+            "zh-hant": "毀滅性致盲",
+            "en": "Ruinous Blinding",
+            "de": "Vernichtende Blendung",
+            "ja": "壊滅的な目つぶし",
+            "ko": "파멸의 섬광"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/毁灭致盲.png"
+    },
+    {
+        "id": 11270254,
+        "key": "图案焊接",
+        "name": {
+            "zh-hans": "图案焊接",
+            "zh-hant": "花紋焊接",
+            "en": "Pattern Welding",
+            "de": "Modell-Schweißen",
+            "ja": "パターン溶接",
+            "ko": "패턴 용접"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/图案焊接.png"
+    },
+    {
+        "id": 11270446,
+        "key": "对接锁子甲",
+        "name": {
+            "zh-hans": "对接锁子甲",
+            "zh-hant": "對接鏈甲",
+            "en": "Butted Chainmail",
+            "de": "Konifiziertes Kettenhemd",
+            "ja": "バテッド チェインメイル",
+            "ko": "덧댄 사슬 갑옷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/对接锁子甲.png"
+    },
+    {
+        "id": 11270447,
+        "key": "磨刀石",
+        "name": {
+            "zh-hans": "磨刀石",
+            "zh-hant": "磨刀石",
+            "en": "Sharpening Stones",
+            "de": "Wetzsteine",
+            "ja": "砥石",
+            "ko": "숫돌"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/磨刀石.png"
+    },
+    {
+        "id": 11270448,
+        "key": "札甲",
+        "name": {
+            "zh-hans": "札甲",
+            "zh-hant": "札甲",
+            "en": "Lamellar Armor",
+            "de": "Lamellenrüstung",
+            "ja": "ラメラ装甲",
+            "ko": "찰갑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/札甲.png"
+    },
+    {
+        "id": 11270449,
+        "key": "刀片嵌饰",
+        "name": {
+            "zh-hans": "刀片嵌饰",
+            "zh-hant": "刀刃鑲嵌",
+            "en": "Blade Inlaying",
+            "de": "Klingenverzierung",
+            "ja": "剣の象嵌",
+            "ko": "검 장식"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/刀片嵌饰.png"
+    },
+    {
+        "id": 11270450,
+        "key": "鳞纹马铠",
+        "name": {
+            "zh-hans": "鳞纹马铠",
+            "zh-hant": "鱗甲馬鎧",
+            "en": "Scale Barding",
+            "de": "Schuppenpanzer für Pferde",
+            "ja": "魚鱗騎馬鎧",
+            "ko": "비늘 마갑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/鳞纹马铠.png"
+    },
+    {
+        "id": 11270453,
+        "key": "防御工事",
+        "name": {
+            "zh-hans": "防御工事",
+            "zh-hant": "防禦工事",
+            "en": "Fortifications",
+            "de": "Strukturen",
+            "ja": "要塞化",
+            "ko": "요새"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/防御工事.png"
+    },
+    {
+        "id": 11270634,
+        "key": "铁制配件",
+        "name": {
+            "zh-hans": "铁制配件",
+            "zh-hant": "鐵配件",
+            "en": "Iron Fittings",
+            "de": "Eisenbeschläge",
+            "ja": "鉄製の付属品",
+            "ko": "철제 부속"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/铁制配件.png"
+    },
+    {
+        "id": 11252491,
+        "key": "编织袋",
+        "name": {
+            "zh-hans": "编织袋",
+            "zh-hant": "田原",
+            "en": "Tawara",
+            "de": "Tawara",
+            "ja": "俵",
+            "ko": "타와라"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/编织袋.png"
+    },
+    {
+        "id": 11252493,
+        "key": "竹细工",
+        "name": {
+            "zh-hans": "竹细工",
+            "zh-hant": "竹細工",
+            "en": "Takezaiku",
+            "de": "Takezaiku",
+            "ja": "竹細工",
+            "ko": "다케자이쿠"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/竹细工.png"
+    },
+    {
+        "id": 11252492,
+        "key": "札差",
+        "name": {
+            "zh-hans": "札差",
+            "zh-hant": "札差",
+            "en": "Fudasashi",
+            "de": "Fudasashi",
+            "ja": "札差",
+            "ko": "후다사시"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/札差.png"
+    },
+    {
+        "id": 11247611,
+        "key": "镀铜",
+        "name": {
+            "zh-hans": "镀铜",
+            "zh-hant": "鍍銅",
+            "en": "Copper Plating",
+            "de": "Verkupferung",
+            "ja": "銅メッキ",
+            "ko": "구리 도금"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/镀铜.png"
+    },
+    {
+        "id": 11252360,
+        "key": "吹踏鞴制钢法",
+        "name": {
+            "zh-hans": "吹踏鞴制钢法",
+            "zh-hant": "吹踏鞴",
+            "en": "Tatara",
+            "de": "Tatara",
+            "ja": "多々良",
+            "ko": "타타라"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/吹踏鞴制钢法.png"
+    },
+    {
+        "id": 11252361,
+        "key": "火造",
+        "name": {
+            "zh-hans": "火造",
+            "zh-hant": "火造",
+            "en": "Hizukuri",
+            "de": "Hizukuri",
+            "ja": "火造り",
+            "ko": "히즈쿠리"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火造.png"
+    },
+    {
+        "id": 11252362,
+        "key": "甲伏锻",
+        "name": {
+            "zh-hans": "甲伏锻",
+            "zh-hant": "甲伏鍛",
+            "en": "Kobuse-gitae",
+            "de": "Kobuse-gitae",
+            "ja": "甲伏せ鍛え",
+            "ko": "고부세기태"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/甲伏锻.png"
+    },
+    {
+        "id": 11257247,
+        "key": "淬火",
+        "name": {
+            "zh-hans": "淬火",
+            "zh-hant": "焠火",
+            "en": "Yaki-ire",
+            "de": "Yaki-ire",
+            "ja": "焼き入れ",
+            "ko": "야키-이레"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/淬火.png"
+    },
+    {
+        "id": 11252364,
+        "key": "大名宫邸",
+        "name": {
+            "zh-hans": "大名官邸",
+            "zh-hant": "大名宮殿",
+            "en": "Daimyo Palace",
+            "de": "Daimyo-Palast",
+            "ja": "大名屋敷",
+            "ko": "다이묘 궁전"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大名宫邸.png"
+    },
+    {
+        "id": 11252365,
+        "key": "幕府城",
+        "name": {
+            "zh-hans": "幕府城",
+            "zh-hant": "幕府將軍城堡",
+            "en": "Shogunate Castle",
+            "de": "Shogunat-Burg",
+            "ja": "幕府",
+            "ko": "막부 성"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/幕府城.png"
+    },
+    {
+        "id": 11247617,
+        "key": "大太刀",
+        "name": {
+            "zh-hans": "大太刀",
+            "zh-hant": "大太刀",
+            "en": "Odachi",
+            "de": "Odachi",
+            "ja": "大太刀",
+            "ko": "오다치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大太刀.png"
+    },
+    {
+        "id": 11247621,
+        "key": "胴丸护甲",
+        "name": {
+            "zh-hans": "胴丸护甲",
+            "zh-hant": "胴丸盔甲",
+            "en": "Do-maru Armor",
+            "de": "Domaru-Rüstung",
+            "ja": "胴丸",
+            "ko": "도마루 갑옷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/胴丸护甲.png"
+    },
+    {
+        "id": 11247505,
+        "key": "鸣镝矢",
+        "name": {
+            "zh-hans": "鸣镝矢",
+            "zh-hant": "鏑矢哨箭",
+            "en": "Kabura-ya Whistling Arrow",
+            "de": "Pfeifender Kabur-ya-Pfeil",
+            "ja": "鏑矢 (笛音の矢)",
+            "ko": "카부라야 효시 화살"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/鸣镝矢.png"
+    },
+    {
+        "id": 11247612,
+        "key": "日本长枪",
+        "name": {
+            "zh-hans": "日本长枪",
+            "zh-hant": "長槍",
+            "en": "Nagae Yari",
+            "de": "Nagae Yari",
+            "ja": "長柄槍",
+            "ko": "나가에 야리"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/日本长枪.png"
+    },
+    {
+        "id": 11258004,
+        "key": "织田战术",
+        "name": {
+            "zh-hans": "织田战术",
+            "zh-hant": "織田戰術",
+            "en": "Oda Tactics",
+            "de": "Oda-Taktiken",
+            "ja": "織田の戦術",
+            "ko": "오다 전술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/织田战术.png"
+    },
+    {
+        "id": 11260940,
+        "key": "神道教仪式",
+        "name": {
+            "zh-hans": "神道教仪式",
+            "zh-hant": "神道儀式",
+            "en": "Shinto Rituals",
+            "de": "Shinto-Rituale",
+            "ja": "神道の儀式",
+            "ko": "신토 의식"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/神道教仪式.png"
+    },
+    {
+        "id": 11260942,
+        "key": "祗园祭",
+        "name": {
+            "zh-hans": "祗园祭",
+            "zh-hant": "祗園祭",
+            "en": "Gion Festival",
+            "de": "Gion-Fest",
+            "ja": "祇園祭",
+            "ko": "기온 축제"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/祗园祭.png"
+    },
+    {
+        "id": 11260949,
+        "key": "分灵",
+        "name": {
+            "zh-hans": "分灵",
+            "zh-hant": "分靈",
+            "en": "Bunrei",
+            "de": "Bunrei",
+            "ja": "分霊",
+            "ko": "분레이"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/分灵.png"
+    },
+    {
+        "id": 11260973,
+        "key": "禅宗",
+        "name": {
+            "zh-hans": "禅宗",
+            "zh-hant": "禪宗",
+            "en": "Zen",
+            "de": "Zen",
+            "ja": "禅",
+            "ko": "선불교"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/禅宗.png"
+    },
+    {
+        "id": 11260972,
+        "key": "涅槃",
+        "name": {
+            "zh-hans": "涅槃",
+            "zh-hant": "涅槃",
+            "en": "Nehan",
+            "de": "Nehan",
+            "ja": "涅槃",
+            "ko": "네한"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/涅槃.png"
+    },
+    {
+        "id": 11266846,
+        "key": "轻质利刃",
+        "name": {
+            "zh-hans": "轻质利刃",
+            "zh-hant": "輕量化刀刃",
+            "en": "Lightweight Blades",
+            "de": "Leichte Klingen",
+            "ja": "軽量ブレード",
+            "ko": "경량 검"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/轻质利刃.png"
+    },
+    {
+        "id": 11266844,
+        "key": "日本武士弓",
+        "name": {
+            "zh-hans": "日本武士弓",
+            "zh-hant": "武士弓",
+            "en": "Samurai Bow",
+            "de": "Samurai-Bogen",
+            "ja": "武士の弓",
+            "ko": "사무라이 활"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/日本武士弓.png"
+    },
+    {
+        "id": 11268580,
+        "key": "十字叠层护甲",
+        "name": {
+            "zh-hans": "十字叠层护甲",
+            "zh-hant": "交疊摺疊甲",
+            "en": "Cross Folded Armor",
+            "de": "Kreuzgefaltete Rüstung",
+            "ja": "畳具足",
+            "ko": "접어 만든 갑옷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/十字叠层护甲.png"
+    },
+    {
+        "id": 11266805,
+        "key": "肥后弓",
+        "name": {
+            "zh-hans": "肥后弓",
+            "zh-hant": "肥後弓",
+            "en": "Higoyumi",
+            "de": "Higoyumi",
+            "ja": "肥後弓",
+            "ko": "히고유미"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/肥后弓.png"
+    },
+    {
+        "id": 11268577,
+        "key": "火绳枪盾",
+        "name": {
+            "zh-hans": "火绳枪盾",
+            "zh-hant": "火繩槍盾",
+            "en": "Tanegashima Tate",
+            "de": "Tanegashima Tate",
+            "ja": "種子島の盾",
+            "ko": "타네가시마 타테"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/火绳枪盾.png"
+    },
+    {
+        "id": 11268567,
+        "key": "驯马",
+        "name": {
+            "zh-hans": "驯马",
+            "zh-hant": "馬匹訓練",
+            "en": "Horse Training",
+            "de": "Pferdetraining",
+            "ja": "調教師",
+            "ko": "말 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/驯马.png"
+    },
+    {
+        "id": 11268571,
+        "key": "强化日本长枪",
+        "name": {
+            "zh-hans": "强化日本长枪",
+            "zh-hant": "改良型日本長槍",
+            "en": "Improved Yari",
+            "de": "Verbessertes Yari",
+            "ja": "槍 (改)",
+            "ko": "개선된 야리"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/强化日本长枪.png"
+    },
+    {
+        "id": 11268575,
+        "key": "骑马日本武士大太刀",
+        "name": {
+            "zh-hans": "骑马日本武士大太刀",
+            "zh-hant": "騎馬武士大太刀",
+            "en": "Mounted Samurai Odachi",
+            "de": "Berittener Samurai mit Odachi",
+            "ja": "騎乗武士大太刀",
+            "ko": "기마 사무라이 오다치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骑马日本武士大太刀.png"
+    },
+    {
+        "id": 11270513,
+        "key": "屋台农田采集",
+        "name": {
+            "zh-hans": "屋台农田采集",
+            "zh-hant": "屋台農田採集",
+            "en": "Yatai Farm Gather",
+            "de": "Yatai-Feld-Versammlung",
+            "ja": "屋台畑採集",
+            "ko": "야타이 농장 채집"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/屋台农田采集.png"
+    },
+    {
+        "id": 11268530,
+        "key": "汉方医学",
+        "name": {
+            "zh-hans": "汉方医学",
+            "zh-hant": "漢方醫學",
+            "en": "Kampo Medicine",
+            "de": "Kampo-Medizin",
+            "ja": "漢方薬学",
+            "ko": "캄포 의학"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/汉方医学.png"
+    },
+    {
+        "id": 11268529,
+        "key": "念佛",
+        "name": {
+            "zh-hans": "念佛",
+            "zh-hant": "念佛",
+            "en": "Nenbutsu",
+            "de": "Nenbutsu",
+            "ja": "念仏",
+            "ko": "넨부츠"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/念佛.png"
+    },
+    {
+        "id": 11270025,
+        "key": "山顶训练",
+        "name": {
+            "zh-hans": "山顶训练",
+            "zh-hant": "山頂訓練",
+            "en": "Mountain Top Training",
+            "de": "Berggipfel-Training",
+            "ja": "山頂トレーニング",
+            "ko": "산 정상 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/山顶训练.png"
+    },
+    {
+        "id": 11218022,
+        "key": "外勤任务",
+        "name": {
+            "zh-hans": "外勤任务",
+            "zh-hant": "外勤任務",
+            "en": "Field Work",
+            "de": "Außeneinsatz",
+            "ja": "随行",
+            "ko": "현장 작업"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/外勤任务.png"
+    },
+    {
+        "id": 11218016,
+        "key": "奥斯曼军乐队战鼓",
+        "name": {
+            "zh-hans": "奥斯曼军乐队战鼓",
+            "zh-hant": "鄂圖曼軍樂隊戰鼓",
+            "en": "Mehter Drums",
+            "de": "Mehter-Trommeln",
+            "ja": "メフテル戦鼓",
+            "ko": "메흐테르 북"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/奥斯曼军乐队战鼓.png"
+    },
+    {
+        "id": 11221945,
+        "key": "安纳托利亚山丘",
+        "name": {
+            "zh-hans": "安纳托利亚山丘",
+            "zh-hant": "安納托力亞山丘",
+            "en": "Anatolian Hills",
+            "de": "Anatolische Hügel",
+            "ja": "アナトリアの丘陵",
+            "ko": "아나톨리아 구릉지"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/安纳托利亚山丘.png"
+    },
+    {
+        "id": 11218018,
+        "key": "军事学校",
+        "name": {
+            "zh-hans": "军事学校",
+            "zh-hant": "軍事校園",
+            "en": "Military Campus",
+            "de": "Militärcampus",
+            "ja": "軍学校分校",
+            "ko": "군사 교정"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/军事学校2.png"
+    },
+    {
+        "id": 11265936,
+        "key": "大规模防御工事",
+        "name": {
+            "zh-hans": "大规模防御工事",
+            "zh-hant": "廣闊的防禦工事",
+            "en": "Extensive Fortifications",
+            "de": "Umfassende Befestigungsanlagen",
+            "ja": "大規模な要塞",
+            "ko": "강화 성벽 확장"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/大规模防御工事.png"
+    },
+    {
+        "id": 11268864,
+        "key": "阿金基轻骑兵系统",
+        "name": {
+            "zh-hans": "阿金基轻骑兵系统",
+            "zh-hant": "阿肯哲系統",
+            "en": "Akinji System",
+            "de": "Akinji-System",
+            "ja": "アキンジ システム",
+            "ko": "아킨지 시스템"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/阿金基轻骑兵系统.png"
+    },
+    {
+        "id": 11218012,
+        "key": "苏丹亲兵连队",
+        "name": {
+            "zh-hans": "苏丹亲兵连队",
+            "zh-hant": "蘇丹親兵連隊",
+            "en": "Janissary Company",
+            "de": "Janitscharen-Kompanie",
+            "ja": "イェニチェリ部隊",
+            "ko": "예니체리 중대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/苏丹亲兵连队.png"
+    },
+    {
+        "id": 11218009,
+        "key": "高级学院",
+        "name": {
+            "zh-hans": "高级学院",
+            "zh-hant": "進階學院",
+            "en": "Advanced Academy",
+            "de": "Fortgeschrittene Akademie",
+            "ja": "高等学院",
+            "ko": "고급 사관학교"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/高级学院.png"
+    },
+    {
+        "id": 11265899,
+        "key": "奥斯曼治下的和平",
+        "name": {
+            "zh-hans": "奥斯曼治下的和平",
+            "zh-hant": "鄂圖曼治世",
+            "en": "Pax Ottomana",
+            "de": "Pax Ottomana",
+            "ja": "パクス・オトマーナ",
+            "ko": "팍스 오스만"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/奥斯曼治下的和平.png"
+    },
+    {
+        "id": 11218015,
+        "key": "攻城人员",
+        "name": {
+            "zh-hans": "攻城人员",
+            "zh-hant": "攻城人員",
+            "en": "Siege Crews",
+            "de": "Belagerungstrupps",
+            "ja": "攻囲要員",
+            "ko": "공성 보조수"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/攻城人员.png"
+    },
+    {
+        "id": 11218025,
+        "key": "交易袋",
+        "name": {
+            "zh-hans": "交易袋",
+            "zh-hant": "交易袋",
+            "en": "Trade Bags",
+            "de": "Handelstasche",
+            "ja": "交易鞄",
+            "ko": "교역용 배낭"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/交易袋.png"
+    },
+    {
+        "id": 11217998,
+        "key": "重型火炮",
+        "name": {
+            "zh-hans": "重型火炮",
+            "zh-hant": "重型火砲",
+            "en": "Great Bombard",
+            "de": "Große Bombarde",
+            "ja": "大型射石砲",
+            "ko": "대형 사석포"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/重型火炮2.png"
+    },
+    {
+        "id": 11232182,
+        "key": "帝国舰队",
+        "name": {
+            "zh-hans": "帝国舰队",
+            "zh-hant": "帝國艦隊",
+            "en": "Imperial Fleet",
+            "de": "Kaiserliche Flotte",
+            "ja": "帝国艦隊",
+            "ko": "제국 함대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/帝国舰队.png"
+    },
+    {
+        "id": 11218008,
+        "key": "苏丹亲兵火枪",
+        "name": {
+            "zh-hans": "苏丹亲兵火枪",
+            "zh-hant": "蘇丹親兵火槍",
+            "en": "Janissary Guns",
+            "de": "Janitscharen-Geschütze",
+            "ja": "イェニチェリ銃",
+            "ko": "예니체리 총"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/苏丹亲兵火枪.png"
+    },
+    {
+        "id": 11218601,
+        "key": "堤岸修复",
+        "name": {
+            "zh-hans": "堤岸修复",
+            "zh-hant": "堤岸修復",
+            "en": "Banco Repairs",
+            "de": "Banco-Reparaturen",
+            "ja": "バンコの修理",
+            "ko": "방코 수리"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/堤岸修复.png"
+    },
+    {
+        "id": 11218603,
+        "key": "本地知识",
+        "name": {
+            "zh-hans": "本地知识",
+            "zh-hant": "本地知識",
+            "en": "Local Knowledge",
+            "de": "Ortskenntnisse",
+            "ja": "ローカル ノレッジ",
+            "ko": "토착 지식"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/本地知识.png"
+    },
+    {
+        "id": 11218600,
+        "key": "毒箭",
+        "name": {
+            "zh-hans": "毒箭",
+            "zh-hant": "毒箭",
+            "en": "Poisoned Arrows",
+            "de": "Vergiftete Pfeile",
+            "ja": "毒矢",
+            "ko": "독화살"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/毒箭.png"
+    },
+    {
+        "id": 11218507,
+        "key": "进口护甲",
+        "name": {
+            "zh-hans": "进口护甲",
+            "zh-hant": "進口護甲",
+            "en": "Imported Armor",
+            "de": "Importierte Rüstung",
+            "ja": "輸入鎧",
+            "ko": "수입 갑옷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/进口护甲.png"
+    },
+    {
+        "id": 11218602,
+        "key": "法里玛领导制效果",
+        "name": {
+            "zh-hans": "法里玛领导制",
+            "zh-hant": "法里瑪領導制",
+            "en": "Farima Leadership",
+            "de": "Farima-Führung",
+            "ja": "ファリマの指揮",
+            "ko": "파리마의 지도력"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/法里玛领导制.png"
+    },
+    {
+        "id": 11218608,
+        "key": "精准训练",
+        "name": {
+            "zh-hans": "精准训练",
+            "zh-hant": "精準訓練",
+            "en": "Precision Training",
+            "de": "Präzisionstraining",
+            "ja": "精密射撃訓練",
+            "ko": "정밀 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/精准训练.png"
+    },
+    {
+        "id": 11232538,
+        "key": "独木舟战术",
+        "name": {
+            "zh-hans": "独木舟战术",
+            "zh-hant": "獨木舟戰術",
+            "en": "Canoe Tactics",
+            "de": "Kanu-Taktiken",
+            "ja": "カヌー戦術",
+            "ko": "카누 전술"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/独木舟战术.png"
+    },
+    {
+        "id": 11273030,
+        "key": "蜂箱",
+        "name": {
+            "zh-hans": "蜂箱",
+            "zh-hant": "斯開普草屋",
+            "en": "Bee Skeps",
+            "de": "Bienenkörbe",
+            "ja": "蜂籠",
+            "ko": "짚 벌통"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/蜂箱.png"
+    },
+    {
+        "id": 11273031,
+        "key": "农庄",
+        "name": {
+            "zh-hans": "农庄",
+            "zh-hant": "農莊",
+            "en": "Farmstead",
+            "de": "Gehöft",
+            "ja": "農場",
+            "ko": "농가"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/农庄.png"
+    },
+    {
+        "id": 11273032,
+        "key": "牧场和织布机",
+        "name": {
+            "zh-hans": "牧场和织布机",
+            "zh-hant": "牧場與織布機",
+            "en": "Pasture and Loom",
+            "de": "Weide und Webstuhl",
+            "ja": "牧草地と織機",
+            "ko": "목초와 직조"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/牧场和织布机.png"
+    },
+    {
+        "id": 11274635,
+        "key": "邦地护林员",
+        "name": {
+            "zh-hans": "邦地护林员",
+            "zh-hant": "自由民林官",
+            "en": "Bondi Forester",
+            "de": "Bondi-Waldarbeiter",
+            "ja": "伐採者ボンディ",
+            "ko": "본디 벌목꾼"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/邦地护林员.png"
+    },
+    {
+        "id": 11273373,
+        "key": "法马瑟尔",
+        "name": {
+            "zh-hans": "法马瑟尔",
+            "zh-hant": "法瑪瑟",
+            "en": "Farmathr",
+            "de": "Farmathr",
+            "ja": "ファーマスル",
+            "ko": "파르마트르"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/法马瑟尔.png"
+    },
+    {
+        "id": 11273347,
+        "key": "民众教会",
+        "name": {
+            "zh-hans": "民众教会",
+            "zh-hant": "丹麥國教會",
+            "en": "Folkekirken",
+            "de": "Folkekirken",
+            "ja": "フォルケキルケン",
+            "ko": "덴마크 국교회"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/民众教会.png"
+    },
+    {
+        "id": 11273378,
+        "key": "轻便鞋",
+        "name": {
+            "zh-hans": "轻便鞋",
+            "zh-hant": "翻面鞋",
+            "en": "Turnshoes",
+            "de": "Wendeschuhe",
+            "ja": "ターンシューズ",
+            "ko": "턴슈즈"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/轻便鞋.png"
+    },
+    {
+        "id": 11273372,
+        "key": "哈姆拉姆尔",
+        "name": {
+            "zh-hans": "哈姆拉姆尔",
+            "zh-hant": "哈姆拉姆爾",
+            "en": "Hamrammr",
+            "de": "Hamrammr",
+            "ja": "ハムラム",
+            "ko": "함람르"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/哈姆拉姆尔.png"
+    },
+    {
+        "id": 11273411,
+        "key": "乌尔夫贝特剑",
+        "name": {
+            "zh-hans": "乌尔夫贝特剑",
+            "zh-hant": "烏爾夫伯特劍",
+            "en": "Ulfberht Swords",
+            "de": "Ulfberht-Schwerter",
+            "ja": "ウルフバート剣",
+            "ko": "울프베르트 검"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/乌尔夫贝特剑.png"
+    },
+    {
+        "id": 11273370,
+        "key": "莱克训练",
+        "name": {
+            "zh-hans": "莱克训练",
+            "zh-hant": "萊克爾訓練",
+            "en": "Leikr Training",
+            "de": "Leikr-Ertüchtigung",
+            "ja": "レイクル訓練",
+            "ko": "레이크르 훈련"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/莱克训练.png"
+    },
+    {
+        "id": 11273306,
+        "key": "丹麦长城",
+        "name": {
+            "zh-hans": "丹麦长城",
+            "zh-hant": "丹尼維爾克",
+            "en": "Danevirke",
+            "de": "Danewerk",
+            "ja": "ダネヴィアケ",
+            "ko": "다네비르케"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/丹麦长城科技.png"
+    },
+    {
+        "id": 11274611,
+        "key": "哈格尔·布罗达",
+        "name": {
+            "zh-hans": "哈格尔·布罗达",
+            "zh-hant": "箭如雨下",
+            "en": "Hagl Brodda",
+            "de": "Hagl Brodda",
+            "ja": "ハグル・ブロッダ",
+            "ko": "하글 브로다"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/哈格尔·布罗达.png"
+    },
+    {
+        "id": 11273374,
+        "key": "额外船桨",
+        "name": {
+            "zh-hans": "额外船桨",
+            "zh-hant": "增艙長船",
+            "en": "Extra Oars",
+            "de": "Mehr Riemen",
+            "ja": "追加オール",
+            "ko": "추가 노"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/额外船桨.png"
+    },
+    {
+        "id": 11273369,
+        "key": "加强龙骨",
+        "name": {
+            "zh-hans": "加强龙骨",
+            "zh-hant": "強化龍骨",
+            "en": "Reinforced Keel",
+            "de": "Verstärkter Kiel",
+            "ja": "強化竜骨",
+            "ko": "강화 용골"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/加强龙骨.png"
+    },
+    {
+        "id": 11273366,
+        "key": "日长石",
+        "name": {
+            "zh-hans": "日长石",
+            "zh-hant": "太陽石",
+            "en": "Sunstones",
+            "de": "Sonnesteine",
+            "ja": "太陽の石",
+            "ko": "선스톤"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/日长石.png"
+    },
+    {
+        "id": 11273371,
+        "key": "莱丁",
+        "name": {
+            "zh-hans": "莱丁",
+            "zh-hant": "勒丁",
+            "en": "Leding",
+            "de": "Leding",
+            "ja": "レイダング制",
+            "ko": "레이당"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/莱丁.png"
+    },
+    {
+        "id": 11273367,
+        "key": "斯内里斯普约特",
+        "name": {
+            "zh-hans": "斯内里斯普约特",
+            "zh-hant": "史聶里斯波特",
+            "en": "Snaerisspjot",
+            "de": "Snaerisspjot",
+            "ja": "スナイリススピョート",
+            "ko": "스네리슈표트"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/斯内里斯普约特.png"
+    },
+    {
+        "id": 11274077,
+        "key": "船体甲板",
+        "name": {
+            "zh-hans": "船体甲板",
+            "zh-hant": "船鎧甲",
+            "en": "Ship Barding",
+            "de": "Schiffsbeplattung",
+            "ja": "船体装甲",
+            "ko": "선체 장갑화"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/船体甲板.png"
+    },
+    {
+        "id": 11273056,
+        "key": "重装紧身上衣",
+        "name": {
+            "zh-hans": "重装紧身上衣",
+            "zh-hant": "厚重束腰外衣",
+            "en": "Heavy Tunics",
+            "de": "Sarrock",
+            "ja": "厚手のチュニック",
+            "ko": "두꺼운 튜닉"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/重装紧身上衣.png"
+    },
+    {
+        "id": 11273057,
+        "key": "锁子甲衫",
+        "name": {
+            "zh-hans": "锁子甲衫",
+            "zh-hant": "鎖子甲",
+            "en": "Mail Shirts",
+            "de": "Kettenhemden",
+            "ja": "鎖帷子",
+            "ko": "체인메일 셔츠"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/锁子甲衫.png"
+    },
+    {
+        "id": 11273058,
+        "key": "札甲金属板",
+        "name": {
+            "zh-hans": "札甲金属板",
+            "zh-hant": "片甲鐵片",
+            "en": "Lamellar Plating",
+            "de": "Lamellenpanzer",
+            "ja": "ラメラー防具",
+            "ko": "라멜라 갑옷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/札甲金属板.png"
+    },
+    {
+        "id": 11273059,
+        "key": "锻焊",
+        "name": {
+            "zh-hans": "锻焊",
+            "zh-hant": "鍛焊",
+            "en": "Forge Welding",
+            "de": "Pressschweißen",
+            "ja": "鍛接",
+            "ko": "단조 용접"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/锻焊.png"
+    },
+    {
+        "id": 11273060,
+        "key": "骨灰钢",
+        "name": {
+            "zh-hans": "骨灰钢",
+            "zh-hant": "骨灰鋼",
+            "en": "Bone Ash Steel",
+            "de": "Beinaschenstahl",
+            "ja": "骨灰鋼",
+            "ko": "골회 강철"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/骨灰钢.png"
+    },
+    {
+        "id": 11273061,
+        "key": "坩埚钢",
+        "name": {
+            "zh-hans": "坩埚钢",
+            "zh-hant": "坩堝鋼",
+            "en": "Crucible Steel",
+            "de": "Gussstahl",
+            "ja": "るつぼ鋼",
+            "ko": "도가니 강철"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/坩埚钢.png"
+    },
+    {
+        "id": 11273751,
+        "key": "搏林克鲁斯帆船",
+        "name": {
+            "zh-hans": "搏林克鲁斯帆船",
+            "zh-hant": "伯林長船船員",
+            "en": "Birlinn Crews",
+            "de": "Birlinn-Besatzungen",
+            "ja": "バーリン船",
+            "ko": "버린 선원"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/搏林克鲁斯帆船.png"
+    },
+    {
+        "id": 11273376,
+        "key": "华莱士的集合",
+        "name": {
+            "zh-hans": "华莱士的集合",
+            "zh-hant": "華勒斯集結",
+            "en": "Wallace's Rally",
+            "de": "Wallaces-Musterung",
+            "ja": "ウォレスの召集",
+            "ko": "월리스의 집결"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/华莱士的集合.png"
+    },
+    {
+        "id": 11273710,
+        "key": "加固塔楼",
+        "name": {
+            "zh-hans": "加固塔楼",
+            "zh-hant": "強化塔樓",
+            "en": "Fortified Tower Houses",
+            "de": "Befestigte Tower Houses",
+            "ja": "強化タワー ハウス",
+            "ko": "강화 타워 하우스"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/加固塔楼.png"
+    },
+    {
+        "id": 11273706,
+        "key": "防卫墙外围",
+        "name": {
+            "zh-hans": "防卫墙外围",
+            "zh-hant": "巴姆金",
+            "en": "Barmkins",
+            "de": "Barmkins",
+            "ja": "バームキン",
+            "ko": "바름킨"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/防卫墙外围.png"
+    },
+    {
+        "id": 11273651,
+        "key": "仙子之佑",
+        "name": {
+            "zh-hans": "仙子之佑",
+            "zh-hant": "仙子之護",
+            "en": "Fairy's Protection",
+            "de": "Feenschutz",
+            "ja": "妖精の加護",
+            "ko": "요정의 보호"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/仙子之佑.png"
+    },
+    {
+        "id": 11273567,
+        "key": "洛卡柏斧",
+        "name": {
+            "zh-hans": "洛卡柏斧",
+            "zh-hant": "洛哈伯之斧",
+            "en": "Lochaber Axes",
+            "de": "Lochaber-Äxte",
+            "ja": "ロッホアーバー斧",
+            "ko": "로하버 도끼"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/洛卡柏斧.png"
+    },
+    {
+        "id": 11273758,
+        "key": "笼手阔剑",
+        "name": {
+            "zh-hans": "笼手阔剑",
+            "zh-hant": "籠型護手闊劍",
+            "en": "Basket-hilted Broadswords",
+            "de": "Korbschwerter",
+            "ja": "バスケットヒルテッド ブロードソード",
+            "ko": "바스켓 힐트 브로드소드"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/笼手阔剑.png"
+    },
+    {
+        "id": 11273676,
+        "key": "农庄与牧场",
+        "name": {
+            "zh-hans": "农庄与牧场",
+            "zh-hant": "農村與牧場",
+            "en": "Fermtouns and Pastures",
+            "de": "Fermtouns und Weideland",
+            "ja": "ファームトゥーンと牧草地",
+            "ko": "펌툰과 목초지"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/农庄与牧场.png"
+    },
+    {
+        "id": 11273623,
+        "key": "狮之义务",
+        "name": {
+            "zh-hans": "狮之义务",
+            "zh-hant": "雄獅之責",
+            "en": "Lion's Duty",
+            "de": "Löwendienst",
+            "ja": "獅子の責務",
+            "ko": "사자의 의무"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/狮之义务.png"
+    },
+    {
+        "id": 11273661,
+        "key": "卡特蓝的足迹",
+        "name": {
+            "zh-hans": "卡特蓝的足迹",
+            "zh-hant": "卡特蘭小徑",
+            "en": "Cateran's Trail",
+            "de": "Cateran-Weg",
+            "ja": "カテランの道",
+            "ko": "케이터런의 길"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/卡特蓝的足迹.png"
+    },
+    {
+        "id": 11274405,
+        "key": "炖池",
+        "name": {
+            "zh-hans": "炖池",
+            "zh-hant": "養魚池",
+            "en": "Stew Ponds",
+            "de": "Fischteiche",
+            "ja": "養魚池",
+            "ko": "스튜 연못"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/炖池.png"
+    },
+    {
+        "id": 11273664,
+        "key": "氏族传统",
+        "name": {
+            "zh-hans": "氏族传统",
+            "zh-hant": "氏族傳統",
+            "en": "Clan Traditions",
+            "de": "Clan-Traditionen",
+            "ja": "氏族の伝統",
+            "ko": "클랜 전통"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/氏族传统.png"
+    },
+    {
+        "id": 11273626,
+        "key": "坚韧独立型",
+        "name": {
+            "zh-hans": "坚韧独立型",
+            "zh-hant": "堅韌不屈",
+            "en": "We Stand Alone",
+            "de": "Unbeugsam",
+            "ja": "孤軍奮闘",
+            "ko": "우리는 굴하지 않는다"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/坚韧独立型.png"
+    },
+    {
+        "id": 11273668,
+        "key": "暂搁旧怨",
+        "name": {
+            "zh-hans": "暂搁旧怨",
+            "zh-hant": "擱置世仇",
+            "en": "Feuds Aside",
+            "de": "Ruhende Fehde",
+            "ja": "抗争はさておき",
+            "ko": "원한을 뒤로하고"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/暂搁旧怨.png"
+    },
+    {
+        "id": 11274731,
+        "key": "簧轮燧发机",
+        "name": {
+            "zh-hans": "簧轮燧发机",
+            "zh-hant": "燧石槍",
+            "en": "Snaphance Locks",
+            "de": "Schnappschlösser",
+            "ja": "スナップハンス式ロック",
+            "ko": "스냅핸스락"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/簧轮燧发机.png"
+    },
+    {
+        "id": 11265488,
+        "key": "安全通道",
+        "name": {
+            "zh-hans": "安全通道",
+            "zh-hant": "安全通道",
+            "en": "Safe Passage",
+            "de": "Sichere Reise",
+            "ja": "安全な航路",
+            "ko": "안전한 통로"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/安全通道.png"
+    },
+    {
+        "id": 11268878,
+        "key": "庇护所",
+        "name": {
+            "zh-hans": "庇护所",
+            "zh-hant": "避難所",
+            "en": "Sanctuary",
+            "de": "Heiligtum",
+            "ja": "聖域",
+            "ko": "성지"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/庇护所.png"
+    },
+    {
+        "id": 11265489,
+        "key": "圣殿骑士的规矩",
+        "name": {
+            "zh-hans": "圣殿骑士的规矩",
+            "zh-hant": "聖殿騎士團的統治",
+            "en": "Rule of Templars",
+            "de": "Herrschaft der Templer",
+            "ja": "テンプル騎士団の支配",
+            "ko": "성전기사단의 통치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/圣殿骑士的规矩.png"
+    },
+    {
+        "id": 11266339,
+        "key": "布面甲",
+        "name": {
+            "zh-hans": "布面甲",
+            "zh-hant": "布面甲",
+            "en": "Brigandine",
+            "de": "Brigantine",
+            "ja": "ブリガンディン",
+            "ko": "브리간딘"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/布面甲.png"
+    },
+    {
+        "id": 11265492,
+        "key": "盲信主义",
+        "name": {
+            "zh-hans": "盲信主义",
+            "zh-hant": "盲信主義",
+            "en": "Fanaticism",
+            "de": "Fanatismus",
+            "ja": "狂信",
+            "ko": "광신교"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/盲信主义.png"
+    },
+    {
+        "id": 11266337,
+        "key": "齿轮弩",
+        "name": {
+            "zh-hans": "齿轮弩",
+            "zh-hant": "絞盤式上弦器",
+            "en": "Cranequins",
+            "de": "Armbrustspanner",
+            "ja": "クレインクイン",
+            "ko": "크레인퀸"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/齿轮弩.png"
+    },
+    {
+        "id": 11265491,
+        "key": "铁钳",
+        "name": {
+            "zh-hans": "铁钳",
+            "zh-hant": "鐵箍",
+            "en": "Iron Clamps",
+            "de": "Eisenklammern",
+            "ja": "鉄の締め具",
+            "ko": "철 클램프"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/铁钳.png"
+    },
+    {
+        "id": 11265493,
+        "key": "沙漠城堡",
+        "name": {
+            "zh-hans": "沙漠城堡",
+            "zh-hant": "沙漠城堡",
+            "en": "Desert Citadels",
+            "de": "Wüstenzitadellen",
+            "ja": "砂漠の城塞",
+            "ko": "사막 성채"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/沙漠城堡.png"
+    },
+    {
+        "id": 11265487,
+        "key": "藏宝塔",
+        "name": {
+            "zh-hans": "藏宝塔",
+            "zh-hant": "寶藏塔",
+            "en": "Treasure Towers",
+            "de": "Schatztürme",
+            "ja": "財宝の塔",
+            "ko": "보물탑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/藏宝塔.png"
+    },
+    {
+        "id": 11265494,
+        "key": "配重式防御",
+        "name": {
+            "zh-hans": "配重式防御",
+            "zh-hant": "配重防禦",
+            "en": "Counterweight Defenses",
+            "de": "Verteidigung (Gegengewicht)",
+            "ja": "対抗防衛",
+            "ko": "평형추 방어"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/配重式防御.png"
+    },
+    {
+        "id": 11265490,
+        "key": "本票",
+        "name": {
+            "zh-hans": "本票",
+            "zh-hant": "匯票",
+            "en": "Lettre de Change",
+            "de": "Wechsel",
+            "ja": "レトル・デ・シャンジュ",
+            "ko": "약속어음"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/本票.png"
+    },
+    {
+        "id": 11268504,
+        "key": "圣殿骑士舰队",
+        "name": {
+            "zh-hans": "十字军舰队",
+            "zh-hant": "十字軍艦隊",
+            "en": "Crusader Fleets",
+            "de": "Kreuzfahrer-Flotten",
+            "ja": "十字軍艦隊",
+            "ko": "십자군 함대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/圣殿骑士舰队.png"
+    },
+    {
+        "id": 11265379,
+        "key": "法兰西王国",
+        "name": {
+            "zh-hans": "法兰西王国",
+            "zh-hant": "法蘭西王國",
+            "en": "Kingdom of France",
+            "de": "Königreich Frankreich",
+            "ja": "フランス王国",
+            "ko": "프랑스 왕국"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/法兰西王国.png"
+    },
+    {
+        "id": 11265377,
+        "key": "医院骑士团",
+        "name": {
+            "zh-hans": "医院骑士团",
+            "zh-hant": "醫院騎士團",
+            "en": "Knights Hospitaller",
+            "de": "Johanniterorden",
+            "ja": "ホスピタル騎士団",
+            "ko": "구호 기사단"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/医院骑士团.png"
+    },
+    {
+        "id": 11265380,
+        "key": "安条克公国",
+        "name": {
+            "zh-hans": "安条克公国",
+            "zh-hant": "安條克公國",
+            "en": "Principality of Antioch",
+            "de": "Fürstentum Antiochia",
+            "ja": "アンティオキア公国",
+            "ko": "안티오크 공국"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/安条克公国.png"
+    },
+    {
+        "id": 11265385,
+        "key": "热那亚共和国",
+        "name": {
+            "zh-hans": "热那亚共和国",
+            "zh-hant": "熱那亞共和國",
+            "en": "Republic of Genoa",
+            "de": "Republik Genua",
+            "ja": "ジェノヴァ共和国",
+            "ko": "제노바 공화국"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/热那亚共和国.png"
+    },
+    {
+        "id": 11157627,
+        "key": "安茹帝国",
+        "name": {
+            "zh-hans": "安茹帝国",
+            "zh-hant": "安茹帝國",
+            "en": "The Angevin Empire",
+            "de": "Das Angevinische Reich",
+            "ja": "アンジュー帝国",
+            "ko": "앙주 제국"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/安茹帝国.png"
+    },
+    {
+        "id": 11265386,
+        "key": "卡斯蒂利亚王国",
+        "name": {
+            "zh-hans": "卡斯蒂利亚王国",
+            "zh-hant": "卡斯提爾王國",
+            "en": "Kingdom of Castile",
+            "de": "Königreich Kastilien",
+            "ja": "カスティーリャ王国",
+            "ko": "카스티야 왕국"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/卡斯蒂利亚王国.png"
+    },
+    {
+        "id": 11265382,
+        "key": "条顿骑士团",
+        "name": {
+            "zh-hans": "条顿骑士团",
+            "zh-hant": "條頓騎士團",
+            "en": "Teutonic Order",
+            "de": "Deutscher Orden",
+            "ja": "チュートン騎士団",
+            "ko": "튜턴 기사단"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/条顿骑士团.png"
+    },
+    {
+        "id": 11265383,
+        "key": "威尼斯共和国",
+        "name": {
+            "zh-hans": "威尼斯共和国",
+            "zh-hant": "威尼斯共和國",
+            "en": "Republic of Venice",
+            "de": "Republik Venedig",
+            "ja": "ベネチア共和国",
+            "ko": "베네치아 공화국"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/威尼斯共和国.png"
+    },
+    {
+        "id": 11265381,
+        "key": "波兰王国",
+        "name": {
+            "zh-hans": "波兰王国",
+            "zh-hant": "波蘭王國",
+            "en": "Kingdom of Poland",
+            "de": "Königreich Polen",
+            "ja": "ポーランド王国",
+            "ko": "폴란드 왕국"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/ability/波兰王国.png"
+    },
+    {
+        "id": 11271749,
+        "key": "集体狩猎",
+        "name": {
+            "zh-hans": "集体狩猎",
+            "zh-hant": "群獵",
+            "en": "Collective Hunting",
+            "de": "Kollektive Jagd",
+            "ja": "集団狩猟",
+            "ko": "집단 사냥"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/集体狩猎.png"
+    },
+    {
+        "id": 11271316,
+        "key": "靺鞨世系",
+        "name": {
+            "zh-hans": "靺鞨世系",
+            "zh-hant": "靺鞨世系",
+            "en": "Mohe Ancestry",
+            "de": "Mohe-Vorfahren",
+            "ja": "靺鞨の祖先",
+            "ko": "말갈 혈통"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/靺鞨世系.png"
+    },
+    {
+        "id": 11271317,
+        "key": "狩猎传统",
+        "name": {
+            "zh-hans": "狩猎传统",
+            "zh-hant": "狩獵傳統",
+            "en": "Hunting Tradition",
+            "de": "Jagdbrauch",
+            "ja": "狩猟の伝統",
+            "ko": "사냥 전통"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/狩猎传统.png"
+    },
+    {
+        "id": 11271731,
+        "key": "重型马",
+        "name": {
+            "zh-hans": "重型马",
+            "zh-hant": "挽馬",
+            "en": "Draft Horses",
+            "de": "Pferde rekrutieren",
+            "ja": "ドラフトホース",
+            "ko": "짐수레 말"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/重型马.png"
+    },
+    {
+        "id": 11271542,
+        "key": "风暴长矛",
+        "name": {
+            "zh-hans": "风暴长矛",
+            "zh-hant": "風雷火槍",
+            "en": "Storm Lances",
+            "de": "Sturmlanzen",
+            "ja": "嵐の槍",
+            "ko": "폭풍창"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/风暴长矛.png"
+    },
+    {
+        "id": 11271314,
+        "key": "塔盾",
+        "name": {
+            "zh-hans": "塔盾",
+            "zh-hant": "塔盾",
+            "en": "Tower Shields",
+            "de": "Turmschilde",
+            "ja": "塔の盾",
+            "ko": "타워 방패"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/塔盾.png"
+    },
+    {
+        "id": 11271233,
+        "key": "猛安谋克据点",
+        "name": {
+            "zh-hans": "猛安谋克据点",
+            "zh-hant": "猛安謀克屯寨",
+            "en": "Meng'an Mouke Emplacement",
+            "de": "Meng'an-Mouke-Stellung",
+            "ja": "猛安謀克陣地",
+            "ko": "맹안모극 배치"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/猛安谋克据点.png"
+    },
+    {
+        "id": 11271753,
+        "key": "飞火营",
+        "name": {
+            "zh-hans": "飞火营",
+            "zh-hant": "飛火營",
+            "en": "Flying Fire Battalions",
+            "de": "Fliegende Feuerbataillone",
+            "ja": "飛火大隊",
+            "ko": "속사 부대"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/飞火营.png"
+    },
+    {
+        "id": 11271862,
+        "key": "海军弩",
+        "name": {
+            "zh-hans": "海军弩",
+            "zh-hant": "海軍弩",
+            "en": "Naval Crossbows",
+            "de": "Marine-Armbrüste",
+            "ja": "軍艦の弩兵",
+            "ko": "해상 석궁"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/海军弩.png"
+    },
+    {
+        "id": 11271814,
+        "key": "轻质框架",
+        "name": {
+            "zh-hans": "轻质框架",
+            "zh-hant": "輕型框架",
+            "en": "Lightweight Frames",
+            "de": "Leichte Rahmen",
+            "ja": "軽量部品",
+            "ko": "경량 틀"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/轻质框架.png"
+    },
+    {
+        "id": 11271813,
+        "key": "加强轮轴",
+        "name": {
+            "zh-hans": "加强轮轴",
+            "zh-hant": "強化輪軸",
+            "en": "Reinforced Axles",
+            "de": "Verstärkte Achsen",
+            "ja": "強化車軸",
+            "ko": "강화된 차축"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/加强轮轴.png"
+    },
+    {
+        "id": 11271297,
+        "key": "箭猪防御",
+        "name": {
+            "zh-hans": "箭猪防御",
+            "zh-hant": "豪豬防禦",
+            "en": "Porcupine Defense",
+            "de": "Stachelschweinverteidigung",
+            "ja": "ヤマアラシ防御",
+            "ko": "가시 방어"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/箭猪防御.png"
+    },
+    {
+        "id": 11271856,
+        "key": "霹雳炮",
+        "name": {
+            "zh-hans": "霹雳炮",
+            "zh-hant": "霹靂砲",
+            "en": "Pili Pao",
+            "de": "Pili Pao",
+            "ja": "霹靂砲",
+            "ko": "벽력포"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/霹雳炮.png"
+    },
+    {
+        "id": 11271656,
+        "key": "间棉护甲",
+        "name": {
+            "zh-hans": "间棉护甲",
+            "zh-hant": "繸甲",
+            "en": "Quilted Armor",
+            "de": "Waffenrock",
+            "ja": "刺し子縫いの鎧",
+            "ko": "누빔 갑옷"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/间棉护甲.png"
+    },
+    {
+        "id": 11271327,
+        "key": "衬垫札甲",
+        "name": {
+            "zh-hans": "衬垫札甲",
+            "zh-hant": "布面甲",
+            "en": "Padded Lamellar",
+            "de": "Gefütterter Lamellenpanzer",
+            "ja": "詰め物入り薄片鎧",
+            "ko": "덧댄 찰갑"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/衬垫札甲.png"
+    },
+    {
+        "id": 11271320,
+        "key": "海上之盟",
+        "name": {
+            "zh-hans": "海上之盟",
+            "zh-hant": "海上結盟",
+            "en": "Alliance Conducted at Sea",
+            "de": "Auf See gegründete Allianz",
+            "ja": "海上の盟",
+            "ko": "해상 동맹"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/海上之盟.png"
+    },
+    {
+        "id": 11271588,
+        "key": "震天雷",
+        "name": {
+            "zh-hans": "震天雷",
+            "zh-hant": "震天雷",
+            "en": "Heaven Shaking Thunder",
+            "de": "Himmelserschütterer",
+            "ja": "天震雷",
+            "ko": "폭발하는 천둥"
+        },
+        "icon": "https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/震天雷.png"
+    }
+]

@@ -1,0 +1,2026 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">帝国时代4 文明兵种图表</title>
+<link href="https://seicing.com/css/table_dnfclass.css" rel="stylesheet" type="text/css" media="screen" />
+<link rel="preload" href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/chi/侦察兵1.png" as="image">
+<link rel="preload" href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/chi/侦察兵2.png" as="image">
+<link rel="preload" href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/chi/侦察兵3.png" as="image">
+<link rel="preload" href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/chi/侦察兵4.png" as="image">
+<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+    #topControls {
+        max-width: 100%;
+        margin: 0 auto 10px auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    /* 手机端隐藏 */
+    @media screen and (max-width: 820px) {
+        #tableSizeButtons {
+            display: none;
+        }
+    }
+
+    #age-buttons {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    #tableSizeButtons {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+
+    .table-size-btn {
+        height: 30px;
+        min-width: 35px;
+        padding: 0 8px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        font-size: 13px;
+        font-weight: 500;
+        margin: 0;
+        cursor: pointer;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #f0f0f0;
+        color: #333;
+        transition: all 0.2s ease;
+    }
+
+    .table-size-btn.active {
+        background: #50473E;
+        color: white;
+        border-color: #50473E;
+    }
+
+    .age-button {
+        height: 30px;
+        min-width: 20px;
+        padding: 0 8px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        font-size: 13px;
+        font-weight: 500;
+        margin: 0;
+        cursor: pointer;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #f0f0f0;
+        color: #333;
+        transition: all 0.2s ease;
+    }
+
+    .age-button.active {
+        background-color: #50473E;
+        color: white;
+        border-color: #50473E;
+    }
+
+    #customers {
+        width: 800px;
+        max-width: 100%;
+        margin: 0 auto;
+        border-collapse: separate;
+        border-spacing: 0 5px;
+        table-layout: fixed;
+    }
+
+    #customers td {
+        width: 20%;
+        text-align: center;
+        vertical-align: bottom;
+        border: none;
+        padding: 0;
+    }
+
+    #customers td img {
+        display: inline-block;
+        max-width: 100%;
+        height: auto;
+        vertical-align: bottom;
+    }
+
+    @media (max-width: 768px) {
+        #customers {
+            width: 100%;
+        }
+    }
+
+    .civ-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        align-items: center;
+    }
+
+    .civactbtn {
+        display: block;
+        margin: 0;
+    }
+
+    .civactbtn img {
+        width: 25px;
+        transition:
+            filter 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .civactbtn.active img {
+        width: 25px;
+        filter:
+            drop-shadow(0 0 1px rgba(0, 0, 0, 1)) drop-shadow(0 0 2px rgba(0, 0, 0, 1));
+        transform: scale(1.08);
+    }
+
+    /* 统一多单位容器样式 */
+    .multi-unit-box {
+        display: flex;
+        justify-content: space-evenly;
+        /* 核心：在格子内均匀散开，拉开小人之间的间距 */
+        align-items: flex-end;
+        /* 底部对齐 */
+        width: 100%;
+        height: 100%;
+    }
+
+    .multi-unit-img {
+        flex-shrink: 0;
+        /* 保持图片 1:1 正常比例不被挤压 */
+    }
+
+    /* =========================================================
+   【彻底解决模板裁切】重写外层 .post 和 .entry 容器的 overflow 规则
+   ========================================================= */
+    .post,
+    .entry,
+    #content,
+    #page,
+    #wrapper,
+    #wrapper2 {
+        overflow: visible !important;
+        /* 允许内部图片突破 800px 容器限制溢出显示 */
+    }
+
+    @media screen and (max-width: 767px) {
+        #customers td img {
+            position: static !important;
+            left: auto !important;
+            right: auto !important;
+            top: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+        }
+    }
+</style>
+
+</head>
+
+<body id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <button id="back-to-top-button">▲</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="width:1280px ; margin:auto">
+        <div id="wrapper2">
+            <div id="header" class="container">
+                <div id="logo">
+                    <H1>
+                        <span style="color: #FFFFFF">肥猫的秘密基地</span>
+                    </H1>
+                </div>
+            </div>
+            <div id="page">
+                <div id="content">
+                    <div class="post">
+                        <h2 class="title"><a href="#"><b></b></a></h2>
+                        <div style="clear: both;">&nbsp;</div>
+                        <div class="entry"><div id="lavipage" page="429"></div>
+<div style="width:0; height:0; overflow:hidden;">
+    <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/chi/侦察兵1.png" style="display:none;">
+    <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/chi/侦察兵2.png" style="display:none;">
+    <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/chi/侦察兵3.png" style="display:none;">
+    <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/chi/侦察兵4.png" style="display:none;">
+</div>
+<div class="civ-selector">
+    <a id="abbButton0" class="civactbtn" @click.prevent="showCiv('abb')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/abb.png"></a>
+    <a id="chiButton0" class="civactbtn active" @click.prevent="showCiv('chi')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/chi.png"></a>
+    <a id="engButton0" class="civactbtn" @click.prevent="showCiv('eng')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/eng.png"></a>
+    <a id="freButton0" class="civactbtn" @click.prevent="showCiv('fre')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/fre.png"></a>
+    <a id="rusButton0" class="civactbtn" @click.prevent="showCiv('rus')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/rus.png"></a>
+    <a id="hreButton0" class="civactbtn" @click.prevent="showCiv('hre')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/hre.png"></a>
+    <a id="monButton0" class="civactbtn" @click.prevent="showCiv('mon')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/mon.png"></a>
+    <a id="sulButton0" class="civactbtn" @click.prevent="showCiv('sul')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/sul.png"></a>
+    <a id="ottButton0" class="civactbtn" @click.prevent="showCiv('ott')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/ott.png"></a>
+    <a id="malButton0" class="civactbtn" @click.prevent="showCiv('mal')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/mal.png"></a>
+    <a id="jpnButton0" class="civactbtn" @click.prevent="showCiv('jpn')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/jpn.png"></a>
+    <a id="byzButton0" class="civactbtn" @click.prevent="showCiv('byz')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/byz.png"></a>
+
+    <a id="vikButton0" class="civactbtn" @click.prevent="showCiv('vik')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/vik.png"></a>
+    <a id="scoButton0" class="civactbtn" @click.prevent="showCiv('sco')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/sco.png"></a>
+
+    <a id="kcrButton0" class="civactbtn" @click.prevent="showCiv('kcr')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/kcr.png"></a>
+    <a id="jinButton0" class="civactbtn" @click.prevent="showCiv('jin')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/jin.png"></a>
+    <a id="ayyButton0" class="civactbtn" @click.prevent="showCiv('ayy')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/ayy.png"></a>
+    <a id="zxlButton0" class="civactbtn" @click.prevent="showCiv('zxl')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/zxl.png"></a>
+    <a id="holButton0" class="civactbtn" @click.prevent="showCiv('hol')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/hol.png"></a>
+    <a id="jdaButton0" class="civactbtn" @click.prevent="showCiv('jda')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/jda.png"></a>
+    <a id="otdButton0" class="civactbtn" @click.prevent="showCiv('otd')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/otd.png"></a>
+    <a id="gohButton0" class="civactbtn" @click.prevent="showCiv('goh')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/goh.png"></a>
+    <a id="tugButton0" class="civactbtn" @click.prevent="showCiv('tug')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/tug.png"></a>
+    <a id="senButton0" class="civactbtn" @click.prevent="showCiv('sen')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/sen.png"></a>
+    <a id="macButton0" class="civactbtn" @click.prevent="showCiv('mac')"><img
+            src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/mac.png"></a>
+</div>
+<div id="topControls">
+    <div id="age-buttons">
+        <button class="age-button age-select-btn" data-age="1">Ⅰ</button>
+        <button class="age-button age-select-btn" data-age="2">Ⅱ</button>
+        <button class="age-button age-select-btn" data-age="3">Ⅲ</button>
+        <button class="age-button age-select-btn active" data-age="4">IV</button>
+        <button class="age-button" id="spFromBtn">特殊形态</button>
+        <button class="age-button" id="alignBtn">全时代对齐</button>
+    </div>
+    <div id="tableSizeButtons">
+        <button class="table-size-btn" id="exportPngBtn">导出PNG</button>
+        <button class="table-size-btn" id="limitHeightBtn">限高</button>
+        <button class="table-size-btn size-btn" data-width="50">50%</button>
+        <button class="table-size-btn size-btn active" data-width="85">85%</button>
+        <button class="table-size-btn size-btn" data-width="100">100%</button>
+    </div>
+</div>
+<div style="width:100%;">
+    <div>
+        <table id="customers" style="width:85%;float: left;">
+        </table>
+    </div>
+</div>
+</div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:relative; left:-20px">
+                    <a href="https://seicing.com/html/index-aoeseries.html"><b>返回上一页</b></a><br><br>
+
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
+                    
+<a href="https://seicing.com/html/index-aoeseries.html"><b>返回上一页</b></a>
+
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#sidebar').load('https://seicing.com/js/list/list_aoe.html');
+
+        // =========================================================
+        // 单位偏移坐标配置表 (在此定义特定文明单位的位置偏移)
+        // =========================================================
+        const unitOffsetRules = [
+            { civ: 'jpn', unit: '刀剑旗本武士', left: '0px', },
+            { civ: 'jpn', unit: '骑马旗本武士', left: '-35px', },
+            { civ: 'jpn', unit: '弓箭旗本武士', left: '-60px', },
+            { civ: 'tug', unit: '工作大象', left: '20px', },
+            { civ: 'ayy', unit: '贝都因剑士', left: '0px', },
+            { civ: 'sco', unit: '高地牛', left: '-20px', },
+            { civ: 'hre', unit: '国土佣仆', left: '10px', },
+            { civ: 'hol', unit: '兰开斯特领主', top: '25px', },
+            { civ: 'hol', unit: '伯爵护卫', left: '-20px', },
+            { civ: 'eng', unit: '温嘉德步兵', left: '15px', },
+            { civ: 'zxl', unit: '少林僧侣', left: '-10px', },
+            { civ: 'sen', unit: '忍者', left: '-10px', },
+            { civ: 'jpn', unit: '忍者', left: '-10px', },
+            { civ: 'chi', unit: '武士', left: '-20px', },
+            { civ: 'zxl', unit: '武士', left: '-20px', },
+            { civ: 'jpn', unit: '女武艺者', left: '-30px', },
+            { civ: 'sen', unit: '金碎棒日本武士', left: '-30px', },
+            { civ: 'jin', unit: '斩马刀', left: '-25px', },
+            { civ: 'jpn', unit: '武士', left: '-30px', },
+            { civ: 'sen', unit: '武士', left: '-30px', },
+            { civ: 'kcr', unit: '意大利佣兵', left: '10px', },
+            { civ: 'kcr', unit: '萨金特卫兵', left: '15px', },
+            { civ: 'kcr', unit: '重装长矛兵', left: '-25px', },
+            { civ: 'goh', unit: '罗斯贡品4', left: '-25px', },
+            { civ: 'goh', unit: '罗斯贡品莫斯科贡赋4', left: '-25px', },
+            { civ: 'rus', unit: '民兵长戟兵', left: '-10px', },
+            { civ: 'chi', unit: '诸葛弩手', left: '-10px', },
+            { civ: 'zxl', unit: '诸葛弩手', left: '-10px', },
+            { civ: 'jpn', unit: '步弓手', left: '-10px', },
+            { civ: 'sen', unit: '步弓手', left: '-10px', },
+            { civ: 'ayy', unit: '骆驼长矛骑兵', left: '-15px', },
+            { civ: 'ayy', unit: '骆驼长矛骑兵近战', left: '-15px', },
+            { civ: 'rus', unit: '火枪兵', left: '-5px', },
+            { civ: 'abb', unit: '商人', left: '-30px', },
+            { civ: 'ayy', unit: '商人', left: '-30px', },
+            { civ: 'sul', unit: '武士研磨剑刃', left: '-20px', },
+            { civ: 'sul', unit: '武士', left: '-10px', },
+            { civ: 'tug', unit: '武士印度坎达直剑训练', left: '-10px', },
+            { civ: 'mac', unit: '武士逆刀刃', left: '-25px', },
+            { civ: 'otd', unit: '镀金国土佣仆战戟', left: '-70px', },
+            { civ: 'ayy', unit: '德尔维希', left: '-20px', },
+            { civ: 'ayy', unit: '村民男', left: '0px', },
+            { civ: 'mal', unit: '长矛兵', left: '5px', },
+            { civ: 'otd', unit: '镀金长矛兵', left: '-10px', },
+            { civ: 'mac', unit: '阿特盖尔', left: '-10px', },
+            { civ: 'jpn', unit: '长矛兵日本长枪', left: '-10px', },
+            { civ: 'byz', unit: '长矛兵水滴盾', left: '-10px', },
+            { civ: 'jin', unit: '长矛兵风暴长矛', left: '-10px', },
+            { civ: 'tug', unit: '长矛兵内扎兵训练', left: '-10px', },
+            { civ: 'zxl', unit: '长矛兵火长矛', left: '-10px', },
+            { unit: '长矛兵', left: '-10px', },
+        ];
+
+        // 查找指定文明单位的偏移坐标规则
+        function getUnitOffsetRule(civKey, unitName) {
+            if (!unitName) return null;
+            const rawName = unitName.replace('.png', '').trim();
+            const cleanName = rawName.replace(/[1-8]$/, '').trim();
+
+            for (let rule of unitOffsetRules) {
+                let matchCiv = false;
+                if (Array.isArray(rule.civ)) {
+                    matchCiv = rule.civ.includes(civKey);
+                } else if (rule.civ) {
+                    matchCiv = (rule.civ === civKey || rule.civ === 'all');
+                } else {
+                    matchCiv = true;
+                }
+
+                if (!matchCiv) continue;
+
+                if (rule.unit === rawName || rule.unit === cleanName || rule.unit === 'all') {
+                    return rule;
+                }
+            }
+            return null;
+        }
+
+        // =========================================================
+        // 单位尺寸手动缩放比例配置表 (在此定义大型单位如骆驼系、大象系)
+        // 支持精确名称 (如 '战象') 或关键词 (如 '骆驼'、'大象')
+        // =========================================================
+        const unitMultiplierMap = {
+            '骆驼骑兵': 0.85,
+            '德尔维希': 0.85,
+            '阿塔贝格': 0.85,
+            '骆驼射手': 0.85,
+            '骆驼长矛骑兵': 0.85,
+            '沙漠掠夺者': 0.85,
+            '沙漠掠夺者弓箭': 0.85,
+            '战象': 0.85,
+            '箭塔象': 0.85,
+            '弩炮大象': 0.85,
+            '苏丹的精锐箭塔象': 0.85,
+            '医疗大象': 0.85,
+            '屋台': 0.75,
+            '高地牛': 0.85,
+            '突袭大象': 1.05,
+            '工作大象': 0.9,
+            '商人': 0.85,
+        };
+
+        // 计算单位手动缩放乘区系数
+        function getUnitScaleMultiplier($img) {
+            let multiplier = 1.0;
+            if ($img.hasClass('rakuda')) multiplier = 0.85;
+
+            const originalSrc = $img.data('original-src') || $img.attr('src') || '';
+            if (!originalSrc) return multiplier;
+
+            // 获取文件名（如 "战象4.png" -> "战象4"）
+            const fileName = originalSrc.split('/').pop().replace('.png', '').trim();
+            // 移除末尾时代数字（如 "战象4" -> "战象"）
+            const cleanName = fileName.replace(/[1-4]$/, '').trim();
+
+            // 1. 精确名称/无时代编号匹配
+            if (unitMultiplierMap[fileName] !== undefined) return unitMultiplierMap[fileName];
+            if (unitMultiplierMap[cleanName] !== undefined) return unitMultiplierMap[cleanName];
+
+            // 2. 关键词模糊匹配（如包含 "骆驼" 或 "大象"）
+            for (let key in unitMultiplierMap) {
+                if (fileName.includes(key) || cleanName.includes(key)) {
+                    return unitMultiplierMap[key];
+                }
+            }
+
+            return multiplier;
+        }
+
+        // =========================================================
+        // 高清透明底 PNG 导出 (智能检测：仅在图片飘出时动态增加安全缓冲区)
+        // =========================================================
+        $(document).on('click', '#exportPngBtn', function () {
+            const $btn = $(this);
+            $btn.text('导出中...');
+
+            const $tableEl = $('#customers');
+            const el = $tableEl[0];
+
+            // 1. 临时保存原样式，并在后台瞬时清除限高，防止截图插件压扁小人
+            const $imgs = $tableEl.find('img:not(.civ-flag)');
+            const originalStyles = [];
+            const originalTablePadding = $tableEl.css('padding');
+
+            $imgs.each(function () {
+                const $img = $(this);
+                originalStyles.push({
+                    $img: $img,
+                    width: $img.css('width'),
+                    height: $img.css('height'),
+                    maxWidth: $img.css('max-width'),
+                    objectFit: $img.css('object-fit'),
+                    objectPosition: $img.css('object-position')
+                });
+
+                // 瞬时恢复自适应高度
+                $img.css({
+                    height: 'auto',
+                    'object-fit': '',
+                    'object-position': ''
+                });
+            });
+
+            // 2. 智能检测是否有图片/武器飘出表格左右边界
+            const tableRect = el.getBoundingClientRect();
+            let maxLeftOverflow = 0;
+            let maxRightOverflow = 0;
+
+            $imgs.each(function () {
+                const $img = $(this);
+                if ($img.is(':hidden') || $img.css('visibility') === 'hidden') return;
+
+                const imgRect = this.getBoundingClientRect();
+                if (imgRect.width <= 0 || imgRect.height <= 0) return;
+
+                // 检测左侧向外突出距离
+                if (imgRect.left < tableRect.left - 2) {
+                    const diffLeft = tableRect.left - imgRect.left;
+                    if (diffLeft > maxLeftOverflow) maxLeftOverflow = diffLeft;
+                }
+                // 检测右侧向外突出距离
+                if (imgRect.right > tableRect.right + 2) {
+                    const diffRight = imgRect.right - tableRect.right;
+                    if (diffRight > maxRightOverflow) maxRightOverflow = diffRight;
+                }
+            });
+
+            // 3. 仅在检测到飘出时，动态计算精准的安全内边距（溢出距离 + 25px 余量）；无飘出则保持原样
+            if (maxLeftOverflow > 0 || maxRightOverflow > 0) {
+                const padLeft = maxLeftOverflow > 0 ? Math.ceil(maxLeftOverflow + 25) + 'px' : '0px';
+                const padRight = maxRightOverflow > 0 ? Math.ceil(maxRightOverflow + 25) + 'px' : '0px';
+                $tableEl.css({
+                    'padding-left': padLeft,
+                    'padding-right': padRight
+                });
+            }
+
+            // 4. 使用 2倍高清截图
+            html2canvas(el, {
+                backgroundColor: null,     // 100% 透明背景
+                useCORS: true,             // 支持跨域图片
+                scale: 2,                  // 2倍高清
+                width: el.scrollWidth,     // 捕获完整内容宽度
+                height: el.scrollHeight    // 捕获完整高度
+            }).then(canvas => {
+                // 5. 下载图片
+                const a = document.createElement('a');
+                const titleText = (typeof currentCiv !== 'undefined') ? currentCiv : currentUnitCategory;
+                a.download = `AOE4_${titleText}_Age${currentAge}.png`;
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+
+                // 6. 截图完毕，立刻恢复原样
+                $tableEl.css('padding', originalTablePadding);
+                originalStyles.forEach(item => {
+                    item.$img.css({
+                        width: item.width,
+                        height: item.height,
+                        'max-width': item.maxWidth,
+                        'object-fit': item.objectFit,
+                        'object-position': item.objectPosition
+                    });
+                });
+
+                $btn.text('导出PNG');
+            }).catch(err => {
+                console.error('导出失败:', err);
+                // 发生错误时也要还原样式
+                $tableEl.css('padding', originalTablePadding);
+                originalStyles.forEach(item => {
+                    item.$img.css({
+                        width: item.width,
+                        height: item.height,
+                        'max-width': item.maxWidth,
+                        'object-fit': item.objectFit,
+                        'object-position': item.objectPosition
+                    });
+                });
+                alert('导出图片失败，请检查网络或跨域设置。');
+                $btn.text('导出PNG');
+            });
+        });
+
+        $(document).on(
+            'click',
+            '.size-btn', // 仅监听百分比按钮
+            function () {
+                const $btn = $(this);
+                $('.size-btn').removeClass('active'); // 仅清除百分比按钮的高亮，不影响“限高”
+                $btn.addClass('active');
+                const widthPercent = parseInt($btn.data('width'));
+                $('#customers').css('width', widthPercent + '%');
+
+                // 先恢复默认宽度
+                $table.find('img').css({
+                    width: '',
+                    'max-width': '100%'
+                });
+                // 等 layout 更新后重新同步
+                requestAnimationFrame(function () {
+                    syncImageScales();
+                });
+            }
+        );
+
+        // “限高”按钮的独立开关事件
+        $(document).on('click', '#limitHeightBtn', function () {
+            $(this).toggleClass('active'); // 独立切换，互不干扰
+            syncImageScales();
+        });
+
+        // =========================================================
+        // 文明选择按钮点击事件
+        // =========================================================
+        $(document).on('click', '.civ-selector a', function (e) {
+            e.preventDefault();
+            $('.civactbtn').removeClass('active');
+            $(this).addClass('active');
+
+            const id = $(this).attr('id');
+            const civId = id.replace('Button0', '');
+            currentCiv = civId;
+
+            const civData = civTables.find(c => c.civname === civId);
+            currentCivLink = civData ? civData.civlinkname : civId;
+
+            generateTable();
+            updateImageSources(currentAge);
+        });
+
+        // =========================================================
+        // 文明数据
+        // =========================================================
+        const civTables = [
+            {
+                civname: 'chi',
+                civlinkname: 'chi',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '诸葛弩手', '火长矛骑兵', '掷弹兵', '朝廷命官'
+                ]
+            },
+            {
+                civname: 'zxl',
+                civlinkname: 'chi',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '诸葛弩手', '弩手', '掷弹兵', '僧侣', '村民男/村民女',
+                    '少林僧侣', '元朝掠夺者', '帝国卫队', '朝廷命官'
+                ]
+            },
+            {
+                civname: 'jin',
+                civlinkname: 'jin',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '骑射手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '斩马刀', '猛安谋克守军', '骑马掷弹兵', '使者', '乡骑'
+                ]
+            },
+            {
+                civname: 'jpn',
+                civlinkname: 'jpn',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '女武者', '火枪兵', '神道教神主/佛教僧侣', '村民男/村民女',
+                    '女武艺者', '大筒兵', '忍者',
+                    '标签2', '刀剑旗本武士', '骑马旗本武士', '弓箭旗本武士', '终止标签',
+                ]
+            },
+            {
+                civname: 'sen',
+                civlinkname: 'jpn',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '日本长枪骑兵', '骑士',
+                    '步弓手', '', '火绳枪足轻', '一向一揆僧侣', '村民男/村民女',
+                    '金碎棒日本武士', '大筒兵', '忍者', '大名', '屋台',
+                ]
+            },
+            {
+                civname: 'hre',
+                civlinkname: 'hre',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '国土佣仆', '黑骑兵',
+                ]
+            },
+            {
+                civname: 'otd',
+                civlinkname: 'hre',
+                civunits: [
+                    '镀金长矛兵', '镀金武士', '侦察兵', '镀金骑手', '镀金骑士',
+                    '镀金步弓手', '镀金弩手', '镀金火枪兵', '僧侣', '村民男/村民女',
+                    '镀金国土佣仆',
+                ]
+            },
+            {
+                civname: 'eng',
+                civlinkname: 'eng',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '国王', '温嘉德步兵', '温嘉德长弓兵',
+                ]
+            },
+            {
+                civname: 'hol',
+                civlinkname: 'eng',
+                civunits: [
+                    '长矛兵', '伯爵护卫', '侦察兵', '骑马步兵', '骑士',
+                    '英皇侍卫', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '兰开斯特领主', '短矛骑兵',
+                ]
+            },
+            {
+                civname: 'fre',
+                civlinkname: 'fre',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                ]
+            },
+            {
+                civname: 'jda',
+                civlinkname: 'fre',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '贞德的骑兵', '贞德的冠军剑士', '贞德1', '贞德2',
+                ]
+            },
+            {
+                civname: 'kcr',
+                civlinkname: 'kcr',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '', '僧侣', '村民男/村民女',
+                    '同伴骑士', '医院骑士', '萨金特卫兵', '标枪骑兵', '热那亚弩手',
+                    '重装长矛兵', '什拉赫塔骑兵', '条顿骑士', '意大利佣兵', '朝圣者男/朝圣者女',
+                ]
+            },
+            {
+                civname: 'abb',
+                civlinkname: 'abb',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '不裁切', '标签3', '骆驼骑兵', '骆驼射手', '终止标签', '不裁切结束',
+                ]
+            },
+            {
+                civname: 'ayy',
+                civlinkname: 'abb',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骆驼长矛骑兵',
+                    '步弓手', '弩手', '火枪兵', '不裁切', '德尔维希', '不裁切结束', '村民男/村民女',
+                    '不裁切', '标签3', '沙漠掠夺者', '阿塔贝格', '终止标签', '不裁切结束', '贝都因剑士', '贝都因掷矛手',
+                ]
+            },
+            {
+                civname: 'sul',
+                civlinkname: 'sul',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '不裁切', '标签4', '战象', '箭塔象', '苏丹的精锐箭塔象', '终止标签', '不裁切结束',
+                ]
+            },
+            {
+                civname: 'tug',
+                civlinkname: 'sul',
+                civunits: [
+                    '长矛兵', '图格鲁克王朝武士', '侦察兵', '突袭大象', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '不裁切', '战象', '弩炮大象', '医疗大象', '工作大象', '埃米尔战士', '不裁切结束',
+                ]
+            },
+            {
+                civname: 'mon',
+                civlinkname: 'mon',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '蒙古突骑', '汗的猎人', '汗',
+                ]
+            },
+            {
+                civname: 'goh',
+                civlinkname: 'mon',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '钦察弓兵', '土尔扈特', '拔都汗', '肉盾', '罗斯贡品',
+                ]
+            },
+            {
+                civname: 'byz',
+                civlinkname: 'byz',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                ]
+            },
+            {
+                civname: 'mac',
+                civlinkname: 'byz',
+                civunits: [
+                    '阿特盖尔', '武士', '侦察兵', '骑手', '瑞塔利',
+                    '波莫', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '骑士',
+                ]
+            },
+            {
+                civname: 'rus',
+                civlinkname: 'rus',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '骑射手', '民兵长戟兵', '民兵火枪兵',
+                ]
+            },
+            {
+                civname: 'ott',
+                civlinkname: 'ott',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '骑射手', '奥斯曼军乐队',
+                ]
+            },
+            {
+                civname: 'mal',
+                civlinkname: 'mal',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '', '骑士',
+                    '步弓手', '掷枪兵', '火枪兵', '僧侣', '村民男/村民女',
+                    '自由民战士',
+                ]
+            },
+            {
+                civname: 'vik',
+                civlinkname: 'vik',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '狂战士', '持盾女战士', '维勒尔',
+                ]
+            },
+            {
+                civname: 'sco',
+                civlinkname: 'sco',
+                civunits: [
+                    '长矛兵', '武士', '侦察兵', '骑手', '骑士',
+                    '步弓手', '弩手', '火枪兵', '僧侣', '村民男/村民女',
+                    '边境掠夺者', '卡特蓝', '武装侍从', '高地牛',
+                ]
+            },
+        ];
+        // =========================================================
+        // 文明图标映射
+        // =========================================================
+        const civIconMap = {
+            chi: 'Chinese',
+            zxl: 'ZhuXiLegacy',
+            jin: 'Jindynasty',
+            jpn: 'Japanese',
+            sen: 'Sengokudaimyo',
+            hre: 'Holyromanempire',
+            otd: 'Orderofthedragon',
+            eng: 'English',
+            hol: 'Houseoflancaster',
+            fre: 'French',
+            jda: 'Jeannedarc',
+            kcr: 'Knightstemplar',
+            abb: 'Abbasiddynasty',
+            ayy: 'Ayyubids',
+            sul: 'Delhisultanate',
+            tug: 'Tughlaqdynasty',
+            mon: 'Mongols',
+            goh: 'Goldenhorde',
+            byz: 'Byzantines',
+            mac: 'Macedoniandynasty',
+            rus: 'Rus',
+            ott: 'Ottomans',
+            mal: 'Malians',
+            vik: 'Vikings',
+            sco: 'Scots',
+        };
+        // =========================================================
+        // 当前状态
+        // =========================================================
+        let currentCiv = 'chi';
+        let currentCivLink = 'chi';
+        let currentAge = 4;
+        const $table = $('#customers');
+        // =========================================================
+        // 隐藏规则（保留）
+        // ========================================================= 
+        const hidingRules = [
+            {
+                conditions: { civ: 'chi', age: [1, 2] },
+                actions: [{ type: 'hideImage', imageName: '武士.png' },]
+            },
+            {
+                conditions: { civ: 'chi', age: [1, 2] },
+                actions: [{ type: 'hideImage', imageName: '火长矛骑兵.png' },]
+            },
+            {
+                conditions: { civ: 'chi', age: [1, 2, 3] },
+                actions: [{ type: 'hideImage', imageName: '掷弹兵.png' },]
+            },
+            {
+                conditions: { civ: 'eng', age: [1] },
+                actions: [{ type: 'hideImage', imageName: '长矛兵.png' },]
+            },
+            {
+                conditions: { civ: 'eng', age: [3] },
+                actions: [{ type: 'hideImage', imageName: '火枪兵.png' },]
+            },
+            {
+                conditions: { civ: 'jin', age: [3] },
+                actions: [{ type: 'hideImage', imageName: '火枪兵.png' },]
+            },
+            {
+                conditions: { civ: 'otd', age: [1, 2] },
+                actions: [{ type: 'hideImage', imageName: '僧侣.png' },]
+            },
+            {
+                conditions: { civ: 'tug', age: [1, 2] },
+                actions: [{ type: 'hideImage', imageName: '僧侣.png' },]
+            },
+            {
+                conditions: { civ: 'byz', age: [1, 2] },
+                actions: [{ type: 'hideImage', imageName: '武士.png' },]
+            },
+            {
+                conditions: { civ: 'jpn', age: [1, 2, 3] },
+                actions: [{ type: 'hideImage', imageName: '大筒兵.png' },]
+            },
+        ];
+        // =========================================================
+        // 家族规则
+        // =========================================================
+        const imageNameAliases = {};
+        const imageFamilyRules = {
+            '贞德1': {
+                1: '圣女贞德农民',
+                2: '圣女贞德披甲女战士',
+                3: '圣女贞德骑士',
+                4: '圣女贞德爆破加农炮'
+            },
+            '贞德2': {
+                1: '',
+                2: '圣女贞德猎人',
+                3: '圣女贞德骑射手',
+                4: '圣女贞德神射手'
+            }
+        };
+
+        const specialUnitRules = {
+            '高地牛.png': { noAgeSuffix: true, minAge: 1 },
+            '维勒尔.png': { noAgeSuffix: true, minAge: 2 },
+            '持盾女战士.png': { noAgeSuffix: true, minAge: 2 },
+
+            '国王.png': { noAgeSuffix: true, minAge: 2 },
+            '猛安谋克守军.png': { noAgeSuffix: true, minAge: 3 },
+            '骑马掷弹兵.png': { noAgeSuffix: true, minAge: 4 },
+            '忍者.png': { noAgeSuffix: true, minAge: 2 },
+            '刀剑旗本武士.png': { noAgeSuffix: true, minAge: 2 },
+            '弓箭旗本武士.png': { noAgeSuffix: true, minAge: 2 },
+            '骑马旗本武士.png': { noAgeSuffix: true, minAge: 2 },
+            '一向一揆僧侣.png': { noAgeSuffix: true, minAge: 3 },
+            '兰开斯特领主.png': { noAgeSuffix: true, minAge: 2 },
+            '贝都因剑士.png': { noAgeSuffix: true, minAge: 2 },
+            '贝都因掷矛手.png': { noAgeSuffix: true, minAge: 2 },
+            '埃米尔战士.png': { noAgeSuffix: true, minAge: 2 },
+            '肉盾.png': { noAgeSuffix: true, minAge: 1 },
+            '民兵长戟兵.png': { noAgeSuffix: true, minAge: 2 },
+            '民兵火枪兵.png': { noAgeSuffix: true, minAge: 3 },
+            '奥斯曼军乐队.png': { noAgeSuffix: true, minAge: 2 },
+            '朝圣者男.png': { noAgeSuffix: true, minAge: 1 },
+            '朝圣者女.png': { noAgeSuffix: true, minAge: 1 },
+            '使者.png': { noAgeSuffix: true, minAge: 1 },
+            '阿塔贝格.png': { noAgeSuffix: true, minAge: 2 },
+            '屋台.png': { noAgeSuffix: true, minAge: 1 },
+            '圣女贞德农民.png': { noAgeSuffix: true, minAge: 1 },
+            '圣女贞德披甲女战士.png': { noAgeSuffix: true, minAge: 2 },
+            '圣女贞德猎人.png': { noAgeSuffix: true, minAge: 2 },
+            '圣女贞德骑士.png': { noAgeSuffix: true, minAge: 3 },
+            '圣女贞德骑射手.png': { noAgeSuffix: true, minAge: 3 },
+            '圣女贞德爆破加农炮.png': { noAgeSuffix: true, minAge: 4 },
+            '圣女贞德神射手.png': { noAgeSuffix: true, minAge: 4 },
+            '渔船.png': { noAgeSuffix: true, minAge: 1 },
+            '商船.png': { noAgeSuffix: true, minAge: 2 },
+            '运输船.png': { noAgeSuffix: true, minAge: 2 },
+            '步弓手船.png': { noAgeSuffix: true, minAge: 2 },
+            '扭力弩炮船.png': { noAgeSuffix: true, minAge: 2 },
+            '爆破船.png': { noAgeSuffix: true, minAge: 2 },
+            '战船.png': { noAgeSuffix: true, minAge: 4 },
+            '战船王冠舰船.png': { noAgeSuffix: true, minAge: 4 },
+            '德罗蒙战舰.png': { noAgeSuffix: true, minAge: 2 },
+            '三桅战船.png': { noAgeSuffix: true, minAge: 3 },
+            '大型桨帆船.png': { noAgeSuffix: true, minAge: 3 },
+            '威尼斯箭船.png': { noAgeSuffix: true, minAge: 4 },
+            '君主.png': { noAgeSuffix: true, minAge: 1 },
+
+            '攻城塔.png': { noAgeSuffix: true, minAge: 2 },
+            '攻城锤.png': { noAgeSuffix: true, minAge: 2 },
+            '轻型投石车.png': { noAgeSuffix: true, minAge: 3 },
+            '扭力弩炮.png': { noAgeSuffix: true, minAge: 3 },
+            '配重式巨型投石机.png': { noAgeSuffix: true, minAge: 3 },
+            '风琴炮.png': { noAgeSuffix: true, minAge: 4 },
+            '手推炮.png': { noAgeSuffix: true, minAge: 4 },
+            '长管炮.png': { noAgeSuffix: true, minAge: 4 },
+            '一窝蜂.png': { noAgeSuffix: true, minAge: 3 },
+            '一窝蜂箭猪防御.png': { noAgeSuffix: true, minAge: 3 },
+            '加农炮.png': { noAgeSuffix: true, minAge: 4 },
+            '基耶罗喷火筒.png': { noAgeSuffix: true, minAge: 2 },
+            '战狼号巨型投石机.png': { noAgeSuffix: true, minAge: 3 },
+            '牵引式巨型投石机.png': { noAgeSuffix: true, minAge: 3 },
+            '回回炮.png': { noAgeSuffix: true, minAge: 4 },
+            '攻城锤就地坚守.png': { noAgeSuffix: true, minAge: 3 },
+            '苏丹之塔.png': { noAgeSuffix: true, minAge: 3 },
+            '重型火炮.png': { noAgeSuffix: true, minAge: 4 },
+            '贝都因掷矛手.png': { noAgeSuffix: true, minAge: 3 },
+
+            '沙漠掠夺者弓箭2.png': { noAgeSuffix: true, minAge: 2 },
+            '沙漠掠夺者弓箭3.png': { noAgeSuffix: true, minAge: 3 },
+            '沙漠掠夺者弓箭4.png': { noAgeSuffix: true, minAge: 4 },
+
+            '民兵长戟兵.png': { noAgeSuffix: true, minAge: 2 },
+            '民兵火枪兵.png': { noAgeSuffix: true, minAge: 3 },
+            '奥斯曼军乐队.png': { noAgeSuffix: true, minAge: 2 },
+            '猛安谋克守军.png': { noAgeSuffix: true, minAge: 3 },
+            '骑马掷弹兵.png': { noAgeSuffix: true, minAge: 4 },
+            '兰开斯特领主.png': { noAgeSuffix: true, minAge: 2 },
+            '埃米尔战士.png': { noAgeSuffix: true, minAge: 2 },
+            '贝都因剑士.png': { noAgeSuffix: true, minAge: 2 },
+            '贝都因掷矛手.png': { noAgeSuffix: true, minAge: 2 },
+            '肉盾.png': { noAgeSuffix: true, minAge: 2 },
+            '肉盾战场救援': { noAgeSuffix: true, minAge: 2 },
+            '罗斯贡品莫斯科贡赋3.png': { noAgeSuffix: true, minAge: 3 },
+            '罗斯贡品莫斯科贡赋4.png': { noAgeSuffix: true, minAge: 4 },
+            '土尔扈特莫斯科贡赋3.png': { noAgeSuffix: true, minAge: 3 },
+            '土尔扈特莫斯科贡赋4.png': { noAgeSuffix: true, minAge: 4 },
+            '镀金国土佣仆战戟3.png': { noAgeSuffix: true, minAge: 3 },
+            '镀金国土佣仆战戟4.png': { noAgeSuffix: true, minAge: 4 },
+            '靺鞨族人2.png': { noAgeSuffix: true, minAge: 2 },
+            '靺鞨族人3.png': { noAgeSuffix: true, minAge: 3 },
+            '靺鞨族人4.png': { noAgeSuffix: true, minAge: 4 },
+            '骑士胴丸护甲近战3.png': { noAgeSuffix: true, minAge: 3 },
+            '骑士胴丸护甲近战4.png': { noAgeSuffix: true, minAge: 4 },
+            '骑士野太刀3.png': { noAgeSuffix: true, minAge: 3 },
+            '骑士野太刀4.png': { noAgeSuffix: true, minAge: 4 },
+            '武士5.png': { noAgeSuffix: true, minAge: 1 },
+            '武士6.png': { noAgeSuffix: true, minAge: 2 },
+            '武士7.png': { noAgeSuffix: true, minAge: 3 },
+            '武士8.png': { noAgeSuffix: true, minAge: 4 },
+            '长矛兵日本长枪1.png': { noAgeSuffix: true, minAge: 1 },
+            '长矛兵日本长枪2.png': { noAgeSuffix: true, minAge: 2 },
+            '长矛兵日本长枪3.png': { noAgeSuffix: true, minAge: 3 },
+            '长矛兵日本长枪4.png': { noAgeSuffix: true, minAge: 4 },
+            '骆驼骑兵骆驼护盾3.png': { noAgeSuffix: true, minAge: 3 },
+            '骆驼骑兵骆驼护盾4.png': { noAgeSuffix: true, minAge: 4 },
+            '骆驼射手骆驼护盾3.png': { noAgeSuffix: true, minAge: 3 },
+            '骆驼射手骆驼护盾4.png': { noAgeSuffix: true, minAge: 4 },
+            '瑞塔利逆刀刃3.png': { noAgeSuffix: true, minAge: 3 },
+            '瑞塔利逆刀刃4.png': { noAgeSuffix: true, minAge: 4 },
+            '武士逆刀刃2.png': { noAgeSuffix: true, minAge: 2 },
+            '武士逆刀刃3.png': { noAgeSuffix: true, minAge: 3 },
+            '武士逆刀刃4.png': { noAgeSuffix: true, minAge: 4 },
+            '镀金国土佣仆战戟3.png': { noAgeSuffix: true, minAge: 3 },
+            '镀金国土佣仆战戟4.png': { noAgeSuffix: true, minAge: 4 },
+            '工作大象.png': { noAgeSuffix: true, minAge: 1 },
+            '武士双手武器重锤2.png': { noAgeSuffix: true, minAge: 2 },
+            '武士双手武器重锤3.png': { noAgeSuffix: true, minAge: 3 },
+            '武士双手武器重锤4.png': { noAgeSuffix: true, minAge: 4 },
+            '曼萨穆索法迪战士2.png': { noAgeSuffix: true, minAge: 2 },
+            '曼萨穆索法迪战士3.png': { noAgeSuffix: true, minAge: 3 },
+            '曼萨穆索法迪战士4.png': { noAgeSuffix: true, minAge: 4 },
+            '曼萨掷枪兵2.png': { noAgeSuffix: true, minAge: 2 },
+            '曼萨掷枪兵3.png': { noAgeSuffix: true, minAge: 3 },
+            '曼萨掷枪兵4.png': { noAgeSuffix: true, minAge: 4 },
+            '拔都汗莫斯科贡赋3.png': { noAgeSuffix: true, minAge: 3 },
+            '拔都汗莫斯科贡赋4.png': { noAgeSuffix: true, minAge: 4 },
+            '土尔扈特莫斯科贡赋3.png': { noAgeSuffix: true, minAge: 3 },
+            '土尔扈特莫斯科贡赋4.png': { noAgeSuffix: true, minAge: 4 },
+            '罗斯贡品莫斯科贡赋3.png': { noAgeSuffix: true, minAge: 3 },
+            '罗斯贡品莫斯科贡赋4.png': { noAgeSuffix: true, minAge: 4 },
+            '骑士近战莫斯科贡赋2.png': { noAgeSuffix: true, minAge: 2 },
+            '骑士近战莫斯科贡赋3.png': { noAgeSuffix: true, minAge: 3 },
+            '骑士近战莫斯科贡赋4.png': { noAgeSuffix: true, minAge: 4 },
+            '肉盾战场救援.png': { noAgeSuffix: true, minAge: 2 },
+            '武士莫斯科贡赋3.png': { noAgeSuffix: true, minAge: 3 },
+            '武士莫斯科贡赋4.png': { noAgeSuffix: true, minAge: 4 },
+            '武士印度坎达直剑训练3.png': { noAgeSuffix: true, minAge: 3 },
+            '武士印度坎达直剑训练4.png': { noAgeSuffix: true, minAge: 4 },
+            '武士研磨剑刃3.png': { noAgeSuffix: true, minAge: 3 },
+            '武士研磨剑刃4.png': { noAgeSuffix: true, minAge: 4 },
+            '长矛兵内扎兵训练1.png': { noAgeSuffix: true, minAge: 1 },
+            '长矛兵内扎兵训练2.png': { noAgeSuffix: true, minAge: 2 },
+            '长矛兵内扎兵训练3.png': { noAgeSuffix: true, minAge: 3 },
+            '长矛兵内扎兵训练4.png': { noAgeSuffix: true, minAge: 4 },
+            '骑士骑士长柄斧2.png': { noAgeSuffix: true, minAge: 2 },
+            '骑士骑士长柄斧3.png': { noAgeSuffix: true, minAge: 3 },
+            '骑士骑士长柄斧4.png': { noAgeSuffix: true, minAge: 4 },
+            '长矛兵水滴盾1.png': { noAgeSuffix: true, minAge: 1 },
+            '长矛兵水滴盾2.png': { noAgeSuffix: true, minAge: 2 },
+            '长矛兵水滴盾3.png': { noAgeSuffix: true, minAge: 3 },
+            '长矛兵水滴盾4.png': { noAgeSuffix: true, minAge: 4 },
+            '骑士水滴盾3.png': { noAgeSuffix: true, minAge: 3 },
+            '骑士水滴盾4.png': { noAgeSuffix: true, minAge: 4 },
+            '骑士5.png': { noAgeSuffix: true, minAge: 3 },
+            '骑士6.png': { noAgeSuffix: true, minAge: 4 },
+            '骑士土耳其弯刀3.png': { noAgeSuffix: true, minAge: 3 },
+            '骑士土耳其弯刀4.png': { noAgeSuffix: true, minAge: 4 },
+            '骑士近战2.png': { noAgeSuffix: true, minAge: 2 },
+            '骑士近战3.png': { noAgeSuffix: true, minAge: 3 },
+            '骑士近战4.png': { noAgeSuffix: true, minAge: 4 },
+            '镀金骑士近战3.png': { noAgeSuffix: true, minAge: 3 },
+            '镀金骑士近战4.png': { noAgeSuffix: true, minAge: 4 },
+            '骆驼长矛骑兵近战3.png': { noAgeSuffix: true, minAge: 3 },
+            '骆驼长矛骑兵近战4.png': { noAgeSuffix: true, minAge: 4 },
+            '长矛兵火长矛1.png': { noAgeSuffix: true, minAge: 1 },
+            '长矛兵火长矛2.png': { noAgeSuffix: true, minAge: 2 },
+            '长矛兵火长矛3.png': { noAgeSuffix: true, minAge: 3 },
+            '长矛兵火长矛4.png': { noAgeSuffix: true, minAge: 4 },
+            '长矛兵风暴长矛1.png': { noAgeSuffix: true, minAge: 1 },
+            '长矛兵风暴长矛2.png': { noAgeSuffix: true, minAge: 2 },
+            '长矛兵风暴长矛3.png': { noAgeSuffix: true, minAge: 3 },
+            '长矛兵风暴长矛4.png': { noAgeSuffix: true, minAge: 4 },
+            '骑手火长矛2.png': { noAgeSuffix: true, minAge: 2 },
+            '骑手火长矛3.png': { noAgeSuffix: true, minAge: 3 },
+            '骑手火长矛4.png': { noAgeSuffix: true, minAge: 4 },
+
+            '武士乌尔夫贝特剑2.png': { noAgeSuffix: true, minAge: 2 },
+            '武士乌尔夫贝特剑3.png': { noAgeSuffix: true, minAge: 3 },
+            '武士乌尔夫贝特剑4.png': { noAgeSuffix: true, minAge: 4 },
+            '卡特蓝笼手阔剑2.png': { noAgeSuffix: true, minAge: 2 },
+            '卡特蓝笼手阔剑3.png': { noAgeSuffix: true, minAge: 3 },
+            '卡特蓝笼手阔剑4.png': { noAgeSuffix: true, minAge: 4 },
+            '武士洛卡柏斧2.png': { noAgeSuffix: true, minAge: 2 },
+            '武士洛卡柏斧3.png': { noAgeSuffix: true, minAge: 3 },
+            '武士洛卡柏斧4.png': { noAgeSuffix: true, minAge: 4 },
+        };
+
+        const spFromRules = [
+            {
+                civ: 'jin',
+                fromMap: {
+                    '骑射手2': '靺鞨族人2',
+                    '骑射手3': '靺鞨族人3',
+                    '骑射手4': '靺鞨族人4',
+                    '长矛兵1': '长矛兵风暴长矛1',
+                    '长矛兵2': '长矛兵风暴长矛2',
+                    '长矛兵3': '长矛兵风暴长矛3',
+                    '长矛兵4': '长矛兵风暴长矛4',
+                },
+            },
+            {
+                civ: 'chi',
+                fromMap: {
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'zxl',
+                fromMap: {
+                    '长矛兵1': '长矛兵火长矛1',
+                    '长矛兵2': '长矛兵火长矛2',
+                    '长矛兵3': '长矛兵火长矛3',
+                    '长矛兵4': '长矛兵火长矛4',
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                    '骑手2': '骑手火长矛2',
+                    '骑手3': '骑手火长矛3',
+                    '骑手4': '骑手火长矛4',
+                }
+            },
+            {
+                civ: 'sul',
+                fromMap: {
+                    '武士3': '武士研磨剑刃3',
+                    '武士4': '武士研磨剑刃4',
+                    '骑士3': '骑士土耳其弯刀3',
+                    '骑士4': '骑士土耳其弯刀4',
+                }
+            },
+            {
+                civ: 'tug',
+                fromMap: {
+                    '图格鲁克王朝武士3': '武士印度坎达直剑训练3',
+                    '图格鲁克王朝武士4': '武士印度坎达直剑训练4',
+                    '长矛兵1': '长矛兵内扎兵训练1',
+                    '长矛兵2': '长矛兵内扎兵训练2',
+                    '长矛兵3': '长矛兵内扎兵训练3',
+                    '长矛兵4': '长矛兵内扎兵训练4',
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'mon',
+                fromMap: {
+                    '骑士2': '骑士近战2',
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'goh',
+                fromMap: {
+                    '拔都汗3': '拔都汗莫斯科贡赋3',
+                    '拔都汗4': '拔都汗莫斯科贡赋4',
+                    '罗斯贡品3': '罗斯贡品莫斯科贡赋3',
+                    '罗斯贡品4': '罗斯贡品莫斯科贡赋4',
+                    '骑士2': '骑士近战莫斯科贡赋2',
+                    '骑士3': '骑士近战莫斯科贡赋3',
+                    '骑士4': '骑士近战莫斯科贡赋4',
+                    '土尔扈特3': '土尔扈特莫斯科贡赋3',
+                    '土尔扈特4': '土尔扈特莫斯科贡赋4',
+                    '肉盾': '肉盾战场救援',
+                    '武士3': '武士莫斯科贡赋3',
+                    '武士4': '武士莫斯科贡赋4',
+                }
+            },
+            {
+                civ: 'rus',
+                fromMap: {
+                    '骑士2': '骑士骑士长柄斧2',
+                    '骑士3': '骑士骑士长柄斧3',
+                    '骑士4': '骑士骑士长柄斧4',
+                }
+            },
+            {
+                civ: 'mal',
+                fromMap: {
+                    '武士2': '曼萨穆索法迪战士2',
+                    '武士3': '曼萨穆索法迪战士3',
+                    '武士4': '曼萨穆索法迪战士4',
+                    '掷枪兵2': '曼萨掷枪兵2',
+                    '掷枪兵3': '曼萨掷枪兵3',
+                    '掷枪兵4': '曼萨掷枪兵4',
+                    '骑士3': '骑士5',
+                    '骑士4': '骑士6',
+                }
+            },
+            {
+                civ: 'ott',
+                fromMap: {
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+
+
+            {
+                civ: 'hre',
+                fromMap: {
+                    '武士2': '武士双手武器重锤2',
+                    '武士3': '武士双手武器重锤3',
+                    '武士4': '武士双手武器重锤4',
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'otd',
+                fromMap: {
+                    '镀金国土佣仆3': '镀金国土佣仆战戟3',
+                    '镀金国土佣仆4': '镀金国土佣仆战戟4',
+                    '镀金骑士3': '镀金骑士近战3',
+                    '镀金骑士4': '镀金骑士近战4',
+                }
+            },
+            {
+                civ: 'byz',
+                fromMap: {
+                    '骑士3': '骑士水滴盾3',
+                    '骑士4': '骑士水滴盾4',
+                    '长矛兵1': '长矛兵水滴盾1',
+                    '长矛兵2': '长矛兵水滴盾2',
+                    '长矛兵3': '长矛兵水滴盾3',
+                    '长矛兵4': '长矛兵水滴盾4',
+                }
+            },
+            {
+                civ: 'mac',
+                fromMap: {
+                    '瑞塔利3': '瑞塔利逆刀刃3',
+                    '瑞塔利4': '瑞塔利逆刀刃4',
+                    '武士2': '武士逆刀刃2',
+                    '武士3': '武士逆刀刃3',
+                    '武士4': '武士逆刀刃4',
+                }
+            },
+            {
+                civ: 'abb',
+                fromMap: {
+                    '骆驼骑兵3': '骆驼骑兵骆驼护盾3',
+                    '骆驼骑兵4': '骆驼骑兵骆驼护盾4',
+                    '骆驼射手3': '骆驼射手骆驼护盾3',
+                    '骆驼射手4': '骆驼射手骆驼护盾4',
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'ayy',
+                fromMap: {
+                    '骆驼骑兵3': '骆驼骑兵骆驼护盾3',
+                    '骆驼骑兵4': '骆驼骑兵骆驼护盾4',
+                    '骆驼射手3': '骆驼射手骆驼护盾3',
+                    '骆驼射手4': '骆驼射手骆驼护盾4',
+                    '骆驼长矛骑兵3': '骆驼长矛骑兵近战3',
+                    '骆驼长矛骑兵4': '骆驼长矛骑兵近战4',
+                    '沙漠掠夺者2': '沙漠掠夺者弓箭2',
+                    '沙漠掠夺者3': '沙漠掠夺者弓箭3',
+                    '沙漠掠夺者4': '沙漠掠夺者弓箭4',
+                }
+            },
+            {
+                civ: 'jpn',
+                fromMap: {
+                    '骑士3': '骑士胴丸护甲近战3',
+                    '骑士4': '骑士胴丸护甲近战4',
+                    '武士1': '武士5',
+                    '武士2': '武士6',
+                    '武士3': '武士7',
+                    '武士4': '武士8',
+                    '长矛兵1': '长矛兵日本长枪1',
+                    '长矛兵2': '长矛兵日本长枪2',
+                    '长矛兵3': '长矛兵日本长枪3',
+                    '长矛兵4': '长矛兵日本长枪4',
+                }
+            },
+            {
+                civ: 'sen',
+                fromMap: {
+                    '骑士3': '骑士野太刀3',
+                    '骑士4': '骑士野太刀4',
+                }
+            },
+            {
+                civ: 'eng',
+                fromMap: {
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'hol',
+                fromMap: {
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+
+            {
+                civ: 'kcr',
+                fromMap: {
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'fre',
+                fromMap: {
+                    '骑士2': '骑士近战3',
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'jda',
+                fromMap: {
+                    '骑士2': '骑士近战3',
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                }
+            },
+            {
+                civ: 'sco',
+                fromMap: {
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                    '武士2': '武士洛卡柏斧2',
+                    '武士3': '武士洛卡柏斧3',
+                    '武士4': '武士洛卡柏斧4',
+                    '卡特蓝2': '卡特蓝笼手阔剑2',
+                    '卡特蓝3': '卡特蓝笼手阔剑3',
+                    '卡特蓝4': '卡特蓝笼手阔剑4',
+                }
+            },
+            {
+                civ: 'vik',
+                fromMap: {
+                    '骑士3': '骑士近战3',
+                    '骑士4': '骑士近战4',
+                    '武士2': '武士乌尔夫贝特剑2',
+                    '武士3': '武士乌尔夫贝特剑3',
+                    '武士4': '武士乌尔夫贝特剑4',
+                }
+            },
+        ];
+
+        // “sp.from” 按钮独立开关事件
+        $(document).on('click', '#spFromBtn', function () {
+            $(this).toggleClass('active');
+            generateTable();
+            updateImageSources(currentAge);
+        });
+
+        // 检查并获取 sp.from 精准 1 对 1 替换形态
+        function getSpFromOverride(civKey, age, unitName) {
+            const isSpFrom = $('#spFromBtn').hasClass('active');
+            if (!isSpFrom || !unitName) return unitName;
+
+            const cleanUnit = unitName.replace('.png', '').trim();
+            const currentWithAge = cleanUnit + age; // 如 "武士4"
+
+            for (let rule of spFromRules) {
+                // 核心修改：严格判断 civKey，仅当规则的 civ 与当前选中的 civKey 完全匹配时才生效
+                let matchCiv = false;
+                if (Array.isArray(rule.civ)) {
+                    matchCiv = rule.civ.includes(civKey);
+                } else if (rule.civ) {
+                    matchCiv = (rule.civ === civKey || rule.civ === 'all');
+                }
+
+                if (!matchCiv) continue;
+
+                // 1. 匹配 fromMap 文件名 1 对 1 映射 (如 '武士4': '武士8')
+                if (rule.fromMap) {
+                    if (rule.fromMap[currentWithAge]) return rule.fromMap[currentWithAge];
+                    if (rule.fromMap[cleanUnit]) return rule.fromMap[cleanUnit];
+                }
+
+                // 2. 匹配 age 时代 1 对 1 映射
+                if (rule.unit === cleanUnit && rule.from) {
+                    if (typeof rule.from === 'object' && rule.from[age]) {
+                        return rule.from[age];
+                    } else if (typeof rule.from === 'string') {
+                        return rule.from;
+                    }
+                }
+            }
+
+            return unitName;
+        }
+
+        // =========================================================
+        // 自动生成表格（支持 世代进化、跨格标签、不裁切、''空白占位）
+        // =========================================================
+        function generateTable() {
+            $table.empty();
+            const civData = civTables.find(c => c.civname === currentCiv);
+            if (!civData) return;
+            const units = civData.civunits;
+
+            let $tr = $('<tr></tr>');
+            let currentSpans = 0; // 记录当前行已占用的列数(上限 5)
+
+            let inGroup = false;
+            let groupSpan = 1;
+            let groupUnits = [];
+
+            let inNoCrop = false; // 是否开启不裁切模式
+
+            // 渲染单元格闭包函数
+            function renderCell(cellSpan, unitObjs) {
+                if (currentSpans + cellSpan > 5) {
+                    while (currentSpans < 5) {
+                        $tr.append($('<td>&nbsp;</td>'));
+                        currentSpans++;
+                    }
+                    $table.append($tr);
+                    $tr = $('<tr></tr>');
+                    currentSpans = 0;
+                }
+
+                const $td = $('<td></td>');
+                if (cellSpan > 1) {
+                    $td.attr('colspan', cellSpan);
+                }
+
+                const validUnits = unitObjs.filter(u => u.name !== '');
+
+                // 多单位格
+                if (validUnits.length > 1) {
+                    const $box = $('<div class="multi-unit-box"></div>');
+
+                    validUnits.forEach(uObj => {
+                        const subName = uObj.name;
+                        const imgPath = `https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/${currentCivLink}/${subName}.png`;
+                        const $img = $('<img>');
+                        $img.addClass('multi-unit-img');
+                        if (uObj.noCrop) $img.addClass('no-crop');
+
+                        $img.attr('data-aoe4unit', imgPath);
+                        $img.attr('data-unit-name', subName); // 记录单位原始名称
+                        $img.data('original-src', imgPath);
+                        $box.append($img);
+                    });
+
+                    $td.append($box);
+                }
+                // 单单位格
+                else if (validUnits.length === 1) {
+                    const uObj = validUnits[0];
+                    const unitName = uObj.name;
+                    const imgPath = `https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/${currentCivLink}/${unitName}.png`;
+                    const $img = $('<img>');
+                    if (uObj.noCrop) $img.addClass('no-crop');
+
+                    $img.attr('data-aoe4unit', imgPath);
+                    $img.attr('data-unit-name', unitName); // 记录单位原始名称
+                    $img.data('original-src', imgPath);
+                    $td.append($img);
+                }
+                // 纯空白格 ''
+                else {
+                    $td.html('&nbsp;');
+                }
+
+                $tr.append($td);
+                currentSpans += cellSpan;
+            }
+
+            units.forEach(item => {
+                if (item === null || item === undefined) return;
+
+                // 核心改动：检查该单位是否定义了【世代进化规则】
+                let actualItem = item.trim();
+
+                actualItem = getSpFromOverride(currentCiv, currentAge, actualItem);
+
+                if (imageFamilyRules[actualItem] && imageFamilyRules[actualItem][currentAge]) {
+                    actualItem = imageFamilyRules[actualItem][currentAge];
+                }
+
+                // 1. 检查【不裁切开始标签】
+                if (/^(?:不裁切|nocrop|no-crop)$/i.test(actualItem)) {
+                    inNoCrop = true;
+                    return;
+                }
+                // 2. 检查【不裁切结束标签】
+                if (/^(?:不裁切结束|nocrop:end|endnocrop|\/nocrop)$/i.test(actualItem)) {
+                    inNoCrop = false;
+                    return;
+                }
+
+                // 3. 检查【跨格开头标签】(如 "标签5", "span:5")
+                const startMatch = actualItem.match(/^(?:span|标签)[:\s=]?(\d+)/i);
+                if (startMatch) {
+                    inGroup = true;
+                    groupSpan = Math.min(parseInt(startMatch[1]), 5);
+                    groupUnits = [];
+                    return;
+                }
+
+                // 4. 检查【跨格结束标签】(如 "终止标签", "span:end")
+                const isEnd = /^(?:end|span:end|终止标签|\/span)$/i.test(actualItem);
+                if (isEnd && inGroup) {
+                    renderCell(groupSpan, groupUnits);
+                    inGroup = false;
+                    groupSpan = 1;
+                    groupUnits = [];
+                    return;
+                }
+
+                // 5. 如果在跨格标签内部，收集单位
+                if (inGroup) {
+                    groupUnits.push({ name: actualItem, noCrop: inNoCrop });
+                    return;
+                }
+
+                // 6. 空白占位标签 '' 渲染为空格子
+                if (actualItem === '') {
+                    renderCell(1, [{ name: '', noCrop: false }]);
+                }
+                // 7. 斜杠单行多单位 "A/B" (包括进化出来的骑兵/冠军剑士)
+                else if (actualItem.includes('/')) {
+                    const subUnits = actualItem.split('/').map(s => s.trim());
+                    let cellSpan = 1;
+                    if (subUnits.length >= 6) cellSpan = 5;
+                    else if (subUnits.length === 5) cellSpan = 4;
+                    else if (subUnits.length === 4) cellSpan = 3;
+                    else if (subUnits.length === 3) cellSpan = 2;
+
+                    const uObjs = subUnits.map(name => ({ name: name, noCrop: inNoCrop }));
+                    renderCell(cellSpan, uObjs);
+                }
+                // 8. 普通单单位
+                else {
+                    renderCell(1, [{ name: actualItem, noCrop: inNoCrop }]);
+                }
+            });
+
+            if (inGroup && groupUnits.length > 0) {
+                renderCell(groupSpan, groupUnits);
+            }
+
+            if (currentSpans > 0) {
+                while (currentSpans < 5) {
+                    $tr.append($('<td>&nbsp;</td>'));
+                    currentSpans++;
+                }
+                $table.append($tr);
+            }
+        }
+        // =========================================================
+        // 时代按钮 (Ⅰ, Ⅱ, Ⅲ, IV)
+        // =========================================================
+        $(document).on(
+            'click',
+            '.age-select-btn',
+            function () {
+                const $btn = $(this);
+                if ($btn.hasClass('active')) return;
+                $('.age-select-btn').removeClass('active');
+                $btn.addClass('active');
+                currentAge = parseInt($btn.data('age'));
+
+                generateTable(); // 重新根据新时代渲染 DOM (触发贞德等英雄进化)
+                updateImageSources(currentAge);
+            }
+        );
+
+        // “对齐”按钮独立开关事件
+        $(document).on('click', '#alignBtn', function () {
+            $(this).toggleClass('active');
+            updateImageSources(currentAge);
+        });
+
+
+        // =========================================================
+        // 判断某个单位在指定时代是否被 hidingRules 屏蔽
+        // =========================================================
+        function isUnitHiddenByRule(civ, age, unitName) {
+            if (!civ || !unitName) return false;
+            const currentCivIcon = 'CivIcon-' + civIconMap[civ] + '.png';
+            let isHidden = false;
+            const cleanUnitName = unitName.replace('.png', '');
+
+            hidingRules.forEach(rule => {
+                let conditionsMet = true;
+                if (rule.conditions.age) {
+                    if (Array.isArray(rule.conditions.age)) {
+                        if (!rule.conditions.age.includes(age)) conditionsMet = false;
+                    } else if (rule.conditions.age != age) {
+                        conditionsMet = false;
+                    }
+                }
+                if (rule.conditions.civ && rule.conditions.civ != civ) conditionsMet = false;
+                if (rule.conditions.civIcon && rule.conditions.civIcon != currentCivIcon) conditionsMet = false;
+
+                if (conditionsMet) {
+                    rule.actions.forEach(action => {
+                        if (action.type === 'hideImage') {
+                            const ruleImageName = action.imageName.replace('.png', '');
+                            if (ruleImageName === cleanUnitName) {
+                                isHidden = true;
+                            }
+                        }
+                    });
+                }
+            });
+
+            return isHidden;
+        }
+
+        // =========================================================
+        // 应用隐藏规则
+        // =========================================================
+        function applyHidingRules(age) {
+            const isAlign = $('#alignBtn').hasClass('active');
+            // 开启“对齐”时，以 updateImageSources 算出的解锁时代为准，跳过二次强行隐藏
+            if (isAlign) return;
+
+            const currentCivIcon =
+                'CivIcon-' +
+                civIconMap[currentCiv] +
+                '.png';
+            hidingRules.forEach(rule => {
+                let conditionsMet = true;
+                if (rule.conditions.age) {
+                    if (Array.isArray(rule.conditions.age)) {
+                        if (!rule.conditions.age.includes(age)) conditionsMet = false;
+                    } else if (rule.conditions.age != age) {
+                        conditionsMet = false;
+                    }
+                }
+                if (
+                    rule.conditions.civ &&
+                    rule.conditions.civ != currentCiv
+                ) {
+                    conditionsMet = false;
+                }
+                if (
+                    rule.conditions.civIcon &&
+                    rule.conditions.civIcon != currentCivIcon
+                ) {
+                    conditionsMet = false;
+                }
+                if (!conditionsMet)
+                    return;
+
+                rule.actions.forEach(action => {
+                    if (
+                        action.type ===
+                        'hideImagesInColumns'
+                    ) {
+                        $table.find(
+                            'td:nth-child(n+' +
+                            action.from +
+                            ') img'
+                        ).css({
+                            'visibility': 'hidden',
+                            'display': 'none'
+                        });
+                    }
+                    if (
+                        action.type ===
+                        'hideImage'
+                    ) {
+                        $table.find('td img')
+                            .each(function () {
+                                const $img =
+                                    $(this);
+                                const currentSrc =
+                                    $img.attr('src') || '';
+                                if (
+                                    currentSrc.includes(
+                                        action.imageName.replace('.png', '')
+                                    )
+                                ) {
+                                    $img.css({
+                                        'visibility': 'hidden',
+                                        'display': 'none'
+                                    });
+                                }
+                            });
+                    }
+                });
+            });
+        }
+
+
+        // =========================================================
+        // 递归加载候选时代的图片
+        // =========================================================
+        function loadNextAgeImage($img, unitName, ageList, index, dfd) {
+            if (index >= ageList.length) {
+                $img.css({ 'visibility': 'hidden', 'display': 'none' });
+                dfd.resolve();
+                return;
+            }
+
+            const tryAge = ageList[index];
+            let finalFileName = unitName;
+
+            // 家族规则
+            const familyName = imageNameAliases[unitName];
+            if (familyName) {
+                const familyRule = imageFamilyRules[familyName];
+                if (familyRule && familyRule[tryAge]) {
+                    finalFileName = familyRule[tryAge];
+                }
+            } else {
+                const extension = unitName.substring(unitName.lastIndexOf('.'));
+                const filename = unitName.substring(0, unitName.lastIndexOf('.'));
+                const specialRule = specialUnitRules[unitName];
+
+                if (specialRule && specialRule.noAgeSuffix) {
+                    finalFileName = unitName;
+                } else {
+                    finalFileName = filename + tryAge + extension;
+                }
+            }
+
+            const newSrc = `https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/${currentCivLink}/${finalFileName}`;
+
+            $img.off('load error');
+            $img.one('load', function () {
+                $img.css({ 'visibility': 'visible', 'display': 'inline-block' });
+                syncImageScales();
+                dfd.resolve();
+            }).one('error', function () {
+                loadNextAgeImage($img, unitName, ageList, index + 1, dfd);
+            });
+
+            $img.attr('src', newSrc);
+        }
+
+
+
+        // =========================================================
+        // 更新图片
+        // =========================================================
+        function updateImageSources(age) {
+            const isAlign = $('#alignBtn').hasClass('active');
+            const imageLoadPromises = [];
+            const $imagesToLoad = $table.find('img');
+
+            $imagesToLoad.each(function () {
+                const $img = $(this);
+                const dfd = $.Deferred();
+                imageLoadPromises.push(dfd.promise());
+
+                const originalSrc = $img.data('original-src');
+                if (!originalSrc) {
+                    dfd.resolve();
+                    return;
+                }
+
+                const unitName = originalSrc.split('/').pop();
+                const specialRule = specialUnitRules[unitName];
+
+                let ageList = [];
+                if (isAlign) {
+                    let startAge = age;
+                    if (specialRule && specialRule.minAge) {
+                        startAge = Math.max(age, specialRule.minAge);
+                    }
+                    // 开启对齐：从当前时代开始往后找，跳过该文明在早期被屏蔽的时代
+                    for (let a = startAge; a <= 4; a++) {
+                        if (!isUnitHiddenByRule(currentCiv, a, unitName)) {
+                            ageList.push(a);
+                        }
+                    }
+                } else {
+                    // 未开启对齐：如果在当前时代被屏蔽或未达到最小时代，直接隐藏
+                    if (isUnitHiddenByRule(currentCiv, age, unitName)) {
+                        ageList = [];
+                    } else if (specialRule && specialRule.minAge && age < specialRule.minAge) {
+                        ageList = [];
+                    } else {
+                        ageList = [age];
+                    }
+                }
+
+                if (ageList.length === 0) {
+                    $img.css({ 'visibility': 'hidden', 'display': 'none' });
+                    dfd.resolve();
+                    return;
+                }
+
+                loadNextAgeImage($img, unitName, ageList, 0, dfd);
+            });
+
+            $.when.apply($, imageLoadPromises).done(function () {
+                applyHidingRules(age);
+                syncImageScales();
+            });
+        }
+
+
+        // =========================================================
+        // 同步缩放（支持限高豁免卡 .no-crop & 单位专属坐标偏移）
+        // =========================================================
+        function syncImageScales() {
+            // 重置基本样式
+            $table.find('img').each(function () {
+                if ($(this).is(':visible')) {
+                    $(this).css({
+                        width: '',
+                        height: '',
+                        'max-width': '100%',
+                        'object-fit': '',
+                        'object-position': ''
+                    });
+                }
+            });
+
+            let $refImage = null;
+            $table.find('img').each(function () {
+                const src = $(this).attr('src') || '';
+                if (src.includes('侦察兵') && $(this).is(':visible')) {
+                    $refImage = $(this);
+                    return false;
+                }
+            });
+
+            if (!$refImage || !$refImage.length) return;
+            const refNaturalWidth = $refImage[0].naturalWidth;
+            if (refNaturalWidth <= 0) return;
+
+            const scoutWidth = $refImage[0].getBoundingClientRect().width;
+            const scaleRatio = scoutWidth / refNaturalWidth;
+
+            // 检查“限高”按钮状态
+            const isHeightLimited = $('#limitHeightBtn').hasClass('active');
+            const maxAllowedHeight = scoutWidth * 1.5;
+
+            $table.find('img').each(function () {
+                const $img = $(this);
+                if ($img.is(':hidden') || $img.css('visibility') === 'hidden') return;
+
+                const naturalWidth = this.naturalWidth;
+                const naturalHeight = this.naturalHeight;
+                if (naturalWidth <= 0) return;
+
+                // 获取手动配置的缩放乘区系数
+                const multiplier = getUnitScaleMultiplier($img);
+
+                const newWidth = naturalWidth * scaleRatio * multiplier;
+                const currentRenderHeight = naturalHeight * scaleRatio * multiplier;
+
+                // 检查图片是否带有 'no-crop' (不裁切) 豁免标记
+                const isNoCrop = $img.hasClass('no-crop');
+
+                // 开启限高、且没有豁免标记、且超过上限时才执行裁切
+                if (isHeightLimited && !isNoCrop && currentRenderHeight > maxAllowedHeight) {
+                    $img.css({
+                        width: newWidth + 'px',
+                        height: maxAllowedHeight + 'px',   // 强制高度上限
+                        'max-width': 'none',
+                        'object-fit': 'cover',             // 保持原有宽度不变形
+                        'object-position': 'bottom center', // 底部对齐，裁切顶部
+                        'vertical-align': 'bottom',
+                        'display': 'inline-block'
+                    });
+                } else {
+                    // 未限高 或 拥有“不裁切”豁免权：完整展示高度！
+                    $img.css({
+                        width: newWidth + 'px',
+                        height: 'auto',
+                        'max-width': 'none',
+                        'object-fit': '',
+                        'object-position': '',
+                        'vertical-align': 'bottom',
+                        'display': 'inline-block'
+                    });
+                }
+
+                // =========================================================
+                // 应用特定单位坐标偏移
+                // =========================================================
+                const unitName = $img.attr('data-unit-name') || '';
+                const originalSrc = $img.data('original-src') || $img.attr('src') || '';
+                const fileName = originalSrc.split('/').pop() || '';
+
+                const offsetRule = getUnitOffsetRule(currentCiv, unitName) || getUnitOffsetRule(currentCiv, fileName);
+
+                if (offsetRule) {
+                    $img.css({
+                        'position': 'relative',
+                        'left': offsetRule.left || '',
+                        'right': offsetRule.right || '',
+                        'top': offsetRule.top || '',
+                        'bottom': offsetRule.bottom || '',
+                        'transform': offsetRule.transform || ''
+                    });
+                } else {
+                    $img.css({
+                        'position': '',
+                        'left': '',
+                        'right': '',
+                        'top': '',
+                        'bottom': '',
+                        'transform': ''
+                    });
+                }
+            });
+        }
+
+        // =========================================================
+        // resize
+        // =========================================================
+        $(window).on(
+            'resize',
+            function () {
+                $table.find('img')
+                    .css({
+                        width: '',
+                        'max-width':
+                            '100%'
+                    });
+                setTimeout(
+                    syncImageScales,
+                    50
+                );
+            }
+        );
+        // =========================================================
+        // 初始化
+        // =========================================================
+        generateTable();
+        updateImageSources(currentAge);
+    });
+
+
+    document.addEventListener(
+        'error',
+        function (e) {
+
+            const target = e.target;
+
+            if (
+                target.tagName === 'IMG' &&
+                target.closest('#customers')
+            ) {
+
+                target.src =
+                    'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+
+            }
+
+        },
+        true
+    );
+</script>
+
+</html>

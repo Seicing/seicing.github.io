@@ -1,0 +1,1281 @@
+﻿<!DOCTYPE html>
+<html style="height:100%;">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">树木</title>
+<link href="https://seicing.com/css/table_dnfclass.css" media="screen" rel="stylesheet" type="text/css">
+<script src="https://seicing.com/js/jquery-3.1.1.min.js" type="text/javascript"> </script>
+<style>
+    li {
+        line-height: 1.8
+    }
+
+    .tree-catalog {
+        --line: #888888;
+        width: 100%;
+        max-width: 850px;
+        box-sizing: border-box;
+        font-family: "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+    }
+
+    .tree-catalog__title {
+        margin: 0 0 12px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    .tree-grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+        box-sizing: border-box;
+    }
+
+    .tree-card {
+        display: flex;
+        flex: 0 0 20%;
+        flex-direction: column;
+        min-width: 0;
+        box-sizing: border-box;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .tree-card__art {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 108px;
+        padding: 4px;
+        box-sizing: border-box;
+    }
+
+    .tree-card__art img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100px;
+        max-height: 100px;
+        object-fit: contain;
+    }
+
+    .tree-card__meta {
+        min-height: 40px;
+        display: flex;
+        align-items: stretch;
+        box-sizing: border-box;
+        background: var(--bg-table-highlight);
+        border-top: 1px solid var(--line);
+    }
+
+    .tree-card__icon {
+        display: flex;
+        flex: 0 0 40px;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        min-height: 40px;
+        box-sizing: border-box;
+        background: #152530;
+        border-right: 1px solid var(--line);
+    }
+
+    .tree-card__icon img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+    }
+
+    .tree-card__name {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        padding: 4px 5px;
+        box-sizing: border-box;
+        text-align: center;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    @media (max-width: 759px) {
+        .tree-catalog {
+            max-width: none;
+        }
+
+        .tree-card {
+            flex-basis: 25%;
+        }
+    }
+
+    @media (max-width: 619px) {
+        .tree-card {
+            flex-basis: 33.3333%;
+        }
+    }
+
+    @media (max-width: 479px) {
+        .tree-card {
+            flex-basis: 50%;
+        }
+
+        .tree-card__name {
+            font-size: 14px;
+        }
+    }
+</style>
+</head>
+
+<body class="layout-headless" style="height:100%;" id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <button id="back-to-top-button">▲</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="height:auto;width:1280px ; margin:auto">
+        <div id="wrapper2" style="height:auto;">
+            <div id="page" style="height:100%;">
+                <div id="content">
+                    <div class="post">
+                        <div style="clear: both;">&nbsp;</div>
+                        <div class="entry"><div style="display: none;" data-pagefind-weight="30">帝国时代4 地图元素</div>
+<div class="rightline">
+    <table id="celp255">
+        <tr class="bcF5F8FA textce">
+            <td colspan="5">
+                <span class="aoe4title" data-pagefind-weight="99999">树木(Tree)</span>
+            </td>
+        </tr>
+        <tr class="textce">
+            <td colspan="5"><img data-pagefind-meta="image[src]" src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/树木.png"
+                    width="48px">
+            </td>
+        </tr>
+        <tr class="bcF5F8FA textce">
+            <td colspan="5"><span class="aoe4title">状态数据</span></td>
+        </tr>
+        <tr class="textle">
+            <td class="bcF5F8FA crychic"><span class="aoe4title">资源存量</span></td>
+            <td colspan="4">
+                <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/木.png" width="20px">150
+            </td>
+        </tr>
+        <tr class="textle">
+            <td class="bcF5F8FA crychic"><span class="aoe4title aoe4stats"><img width=20px
+                        src=https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/stats/alle.png>单位标签</span></td>
+            <td colspan="4">木材来源</td>
+        </tr>
+    </table>
+</div>
+<div>
+    <div id="techno"></div>
+    “派遣村民砍伐树木以采集木材”
+    <br>
+    <div class="textrg">——游戏内说明</div>
+    <div id="Layer1" style="display: none; position: absolute; z-index: 100;"></div>
+</div>
+
+<br><br><br>
+
+<div>
+    <h1>
+        <a id="jia"></a><b><span>简介</span></b>
+    </h1>
+    <hr class="hrsty">
+    在帝国时代4中，树木是最主要的获取木材的来源，不同的地貌会生成不同的树木，但不同的树木仅有外观上的不同，皆提供150的木材供村民采集(猴面包树除外)，村民采集树木的基础效率为0.75<br>
+    马达加斯加地貌中出现的猴面包树提供250的木材，是唯一的提供更多木材的树木种类<br>
+    <br>
+
+    <b>树林</b>：茂密树林是帝国时代系列的树木最常见的散布方式，大量的树形成无法通行障碍地形，玩家必须将树木全部开采完毕才能通行。建筑物无法通过直接盖在树林上的方式使得树木永久性消失<br><br>
+
+    <b>散木</b>：散木是零星地散布在地图上的树木，通常在玩家开始游戏后，首都城镇中心附近总是会生成3根散木(部分地图会更多)，散木可以直接将建筑物建造在上面以使得该散木永久性消失<br><br>
+
+    <b>隐秘树林</b>：隐秘树林是帝国时代4独特的树林分布，其表现形式为稀疏散布的森林，地面上有提示范围用的红褐色植被，隐秘树林的树木本质和散木一样，可以被建筑替代掉永久消失<br>
+    进入隐秘树林的单位会进入“隐匿”状态，显示为单位会有一层蓝色的内描边，“隐匿”状态下无法被敌人发现<br>
+    进入隐秘树林的单位视野会降低到0，无法获得自身周围外的视野，因此打算进行伏击的话，需要用其他办法获取树林外的视野。隐秘树林内部离得足够近的两支“隐匿”部队0距离接触时，会强制解除“隐匿”状态且显形<br>
+    隐秘树林和“隐匿”本身不会对单位的战斗力本身提供额外收益，仅能隐藏自己的身形对敌人发动突然袭击，有一些文明可以通过隐秘树林获得加成：<br>
+    <ul>
+        <li><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/mal.png"
+                width="25px">马里的穆索法迪系列部队可以在非隐秘树林的地方通过主动技能进入“隐匿”状态，在建造女猎手要塞后，从“隐匿”状态中解除发动的攻击造成的伤害更高，研发“本地知识”后会在“隐匿”状态解除后获得持续5秒的战斗恢复能力
+        </li>
+        <li><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/civicon/sco.png"
+                width="25px">苏格兰可以通过斯凯岛之塔获得主动生成隐秘树林的能力“仙子之佑”，处于隐秘树林的苏格兰单位不会受到视野变成0的惩罚且移动速度+10%，在研发科技后获得其他额外加成，例如“氏族传统”科技可以让移动速度增益在脱离森林后继续维持10秒，“卡特蓝的足迹”科技可以让隐秘树林里的步兵恢复生命值
+        </li>
+    </ul>
+    侦察兵、哨塔、石墙塔和首都城镇中心拥有“高视野”能力，它们可以无视隐秘树林的视野惩罚看到树林内外的所有东西，也可以让处于“隐匿”状态的部队强制显形<br>
+    <br>
+
+    树木在最早的时候和帝国时代2一样，被砍倒的树木会成为“尸体”，玩家的部队可以直接从树木的尸体上走过，这一点在第六季9.1.176补丁更新后改动，现在树木尸体无法通行，必须从被砍倒的树木上完全采集所有木头后让树木消失才能通行<br><br>
+</div>
+<br><br><br>
+
+<div>
+    <h1>
+        <a id="oth"></a><b><span>杂项</span></b>
+    </h1>
+    <hr class="hrsty">
+    <section class="tree-catalog" aria-labelledby="tree-catalog-title">
+        <div class="tree-grid">
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/acacia_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/acacia_med_wild.png" alt="acacia_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/acacia_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="acacia_med_wild">金合欢树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/acacia_small_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/acacia_small_wild.png" alt="acacia_small_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/acacia_small_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="acacia_small_wild">金合欢树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/acacia_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/acacia_tall_wild.png" alt="acacia_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/acacia_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="acacia_tall_wild">金合欢树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/bamboo_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/bamboo_med_wild.png" alt="bamboo_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/bamboo_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="bamboo_med_wild">竹子</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/bamboo_small_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/bamboo_small_wild.png" alt="bamboo_small_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/bamboo_small_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="bamboo_small_wild">竹子</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/bamboo_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/bamboo_tall_wild.png" alt="bamboo_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/bamboo_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="bamboo_tall_wild">竹子</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/banana_med.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/banana_med.png" alt="banana_med">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/banana_med.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="banana_med">香蕉树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/banana_small.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/banana_small.png" alt="banana_small">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/banana_small.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="banana_small">香蕉树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/baobab_tall.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/baobab_tall.png" alt="baobab_tall">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/baobab_tall.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="baobab_tall">猴面包树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/baobab_young.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/baobab_young.png" alt="baobab_young">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/baobab_young.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="baobab_young">猴面包树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/birch_med_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/birch_med_dead.png" alt="birch_med_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/birch_med_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="birch_med_dead">白桦树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/birch_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/birch_med_wild.png" alt="birch_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/birch_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="birch_med_wild">白桦树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/birch_small_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/birch_small_wild.png" alt="birch_small_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/birch_small_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="birch_small_wild">白桦树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/birch_tall_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/birch_tall_dead.png" alt="birch_tall_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/birch_tall_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="birch_tall_dead">白桦树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/birch_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/birch_tall_wild.png" alt="birch_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/birch_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="birch_tall_wild">白桦树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/cherry_old.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/cherry_old.png" alt="cherry_old">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/cherry_old.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="cherry_old">樱桃树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/cherry_young.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/cherry_young.png" alt="cherry_young">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/cherry_young.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="cherry_young">樱桃树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/cherry_young_2.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/cherry_young_2.png" alt="cherry_young_2">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/cherry_young.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="cherry_young_2">樱桃树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/cherry_young_tall.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/cherry_young_tall.png" alt="cherry_young_tall">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/cherry_young_tall.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="cherry_young_tall">樱桃树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/cypress_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/cypress_med_wild.png" alt="cypress_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/cypress_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="cypress_med_wild">柏树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/cypress_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/cypress_tall_wild.png" alt="cypress_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/cypress_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="cypress_tall_wild">柏树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/dove_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/dove_med_wild.png" alt="dove_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/dove_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="dove_med_wild">珙桐</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/elm_med_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/elm_med_dead.png" alt="elm_med_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/elm_med_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="elm_med_dead">榆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/elm_med_stealth.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/elm_med_stealth.png" alt="elm_med_stealth">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/elm_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="elm_med_stealth">榆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/elm_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/elm_med_wild.png" alt="elm_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/elm_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="elm_med_wild">榆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/elm_med_wild_minspec.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/elm_med_wild_minspec.png"
+                            alt="elm_med_wild_minspec">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/elm_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="elm_med_wild_minspec">榆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/elm_small_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/elm_small_dead.png" alt="elm_small_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/elm_small_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="elm_small_dead">榆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/elm_small_tame.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/elm_small_tame.png" alt="elm_small_tame">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/elm_small_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="elm_small_tame">榆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/elm_small_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/elm_small_wild.png" alt="elm_small_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/elm_small_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="elm_small_wild">榆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/elm_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/elm_tall_wild.png" alt="elm_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/elm_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="elm_tall_wild">榆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/ghostpine_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/ghostpine_med_wild.png" alt="ghostpine_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/ghostpine_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="ghostpine_med_wild">幽灵松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/ghostpine_tall_crooked.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/ghostpine_tall_crooked.png"
+                            alt="ghostpine_tall_crooked">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/ghostpine_tall_crooked.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="ghostpine_tall_crooked">幽灵松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/ghostpine_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/ghostpine_tall_wild.png"
+                            alt="ghostpine_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/ghostpine_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="ghostpine_tall_wild">幽灵松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/greetingpine_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/greetingpine_med_wild.png"
+                            alt="greetingpine_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/greetingpine_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="greetingpine_med_wild">黄山松</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/greetingpine_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/greetingpine_tall_wild.png"
+                            alt="greetingpine_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/greetingpine_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="greetingpine_tall_wild">黄山松</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/gutta_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/gutta_med_wild.png" alt="gutta_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/gutta_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="gutta_med_wild">杜仲树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/gutta_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/gutta_tall_wild.png" alt="gutta_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/gutta_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="gutta_tall_wild">杜仲树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/gutta_vines_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/gutta_vines_dead.png" alt="gutta_vines_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/gutta_vines_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="gutta_vines_dead">杜仲树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/larch_med_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/larch_med_dead.png" alt="larch_med_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/larch_med_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="larch_med_dead">落叶松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/larch_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/larch_med_wild.png" alt="larch_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/larch_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="larch_med_wild">落叶松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/larch_small_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/larch_small_wild.png" alt="larch_small_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/larch_small_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="larch_small_wild">落叶松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/larch_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/larch_tall_wild.png" alt="larch_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/larch_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="larch_tall_wild">落叶松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mangrove_med.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/mangrove_med.png" alt="mangrove_med">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/mangrove_med.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="mangrove_med">红树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mangrove_small.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/mangrove_small.png" alt="mangrove_small">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/mangrove_small.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="mangrove_small">红树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/oak_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/oak_med_wild.png" alt="oak_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/oak_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="oak_med_wild">橡树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/oak_old_small.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/oak_old_small.png" alt="oak_old_small">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/oak_old_small.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="oak_old_small">橡树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/oak_old_tall.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/oak_old_tall.png" alt="oak_old_tall">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/oak_old_tall.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="oak_old_tall">橡树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/oak_old_wide.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/oak_old_wide.png" alt="oak_old_wide">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/oak_old_wide.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="oak_old_wide">橡树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/olive_med_old.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/olive_med_old.png" alt="olive_med_old">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/olive_med_old.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="olive_med_old">橄榄树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/olive_med_young.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/olive_med_young.png" alt="olive_med_young">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/olive_med_young.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="olive_med_young">橄榄树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/palm_date_med.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/palm_date_med.png" alt="palm_date_med">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/palm_date_med.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="palm_date_med">枣椰树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/palm_date_small.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/palm_date_small.png" alt="palm_date_small">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/palm_date_small.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="palm_date_small">枣椰树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/palm_date_tall.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/palm_date_tall.png" alt="palm_date_tall">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/palm_date_tall.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="palm_date_tall">枣椰树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/palm_doum_med.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/palm_doum_med.png" alt="palm_doum_med">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/palm_doum_med.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="palm_doum_med">姜果棕树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/palm_doum_small.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/palm_doum_small.png" alt="palm_doum_small">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/palm_doum_small.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="palm_doum_small">姜果棕树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/palm_doum_tall.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/palm_doum_tall.png" alt="palm_doum_tall">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/palm_doum_tall.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="palm_doum_tall">姜果棕树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/saxaul_med_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/saxaul_med_dead.png" alt="saxaul_med_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/saxaul_med_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="saxaul_med_dead">梭梭树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/saxaul_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/saxaul_med_wild.png" alt="saxaul_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/saxaul_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="saxaul_med_wild">梭梭树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/saxaul_small_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/saxaul_small_wild.png" alt="saxaul_small_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/saxaul_small_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="saxaul_small_wild">梭梭树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/snow_cherry_med.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/snow_cherry_med.png" alt="snow_cherry_med">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/snow_cherry_med.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="snow_cherry_med">覆雪樱桃树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/snow_maple_med.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/snow_maple_med.png" alt="snow_maple_med">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/snow_maple_med.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="snow_maple_med">覆雪枫树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/snow_pine_med.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/snow_pine_med.png" alt="snow_pine_med">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/snow_pine_med.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="snow_pine_med">覆雪松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/snow_pine_small.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/snow_pine_small.png" alt="snow_pine_small">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/snow_pine_small.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="snow_pine_small">覆雪松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/snow_pine_tall.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/snow_pine_tall.png" alt="snow_pine_tall">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/snow_pine_tall.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="snow_pine_tall">覆雪松树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/spruce_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/spruce_med_wild.png" alt="spruce_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/spruce_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="spruce_med_wild">云杉</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/spruce_small_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/spruce_small_wild.png" alt="spruce_small_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/spruce_small_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="spruce_small_wild">云杉</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/spruce_tall_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/spruce_tall_dead.png" alt="spruce_tall_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/spruce_tall_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="spruce_tall_dead">云杉</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/spruce_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/spruce_tall_wild.png" alt="spruce_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/spruce_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="spruce_tall_wild">云杉</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/tamarisk_med_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/tamarisk_med_dead.png" alt="tamarisk_med_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/tamarisk_med_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="tamarisk_med_dead">柽柳树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/tamarisk_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/tamarisk_med_wild.png" alt="tamarisk_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/tamarisk_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="tamarisk_med_wild">柽柳树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/tualang_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/tualang_med_wild.png" alt="tualang_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/tualang_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="tualang_med_wild">大甘巴豆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/tualang_tall_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/tualang_tall_wild.png" alt="tualang_tall_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/tualang_tall_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="tualang_tall_wild">大甘巴豆树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/willow_med_dead.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/willow_med_dead.png" alt="willow_med_dead">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/willow_med_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="willow_med_dead">柳树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/willow_med_wild.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/willow_med_wild.png" alt="willow_med_wild">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/willow_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="willow_med_wild">柳树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/willow_med_dead_2.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/willow_med_dead_2.png" alt="willow_med_dead_2">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/willow_med_dead.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="willow_med_dead_2">魔法柳树</div>
+                </div>
+            </article>
+            <article class="tree-card">
+                <div class="tree-card__art">
+                    <a href="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/willow_med_wild_2.png">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/unit/tree/mini/willow_med_wild_2.png" alt="willow_med_wild_2">
+                    </a>
+                </div>
+                <div class="tree-card__meta">
+                    <div class="tree-card__icon">
+                        <img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/map/tree/willow_med_wild.png" width="32px">
+                    </div>
+                    <div class="tree-card__name" title="willow_med_wild_2">魔法柳树</div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+
+</div>
+
+                        </div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:fixed; height:100%; width:220px">
+                    <div id='scroll-1'
+                        style="position:relative; left:-30px; height:90%; overflow-x:hidden; overflow-y:auto;">
+                        <b>
+    <!--内部标记-->
+    <a id="bigfonter" style="color:#857E6E;cursor:pointer;">大字体</a>
+    <a id="darkmoder" style="color:#857E6E;cursor:pointer;">夜间模式</a>
+</b>
+<br><br>
+<a href="https://seicing.com/html/aoe2/index-aoe4map2.html" id="blacktou1"><b>返回上一页</b></a><br><br>
+<a href="#jia">简介</a><br>
+<a href="#oth">杂项</a><br>
+                    </div>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div style="float:right; width:850px; text-align:right; border-top: 1px dashed #CACACA;"><br>
+                    
+<a href="https://seicing.com/html/aoe2/index-aoe4map2.html" id="blacktou2"><b>返回上一页</b></a>
+
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+
+<script language="javascript" src="https://seicing.com/js/sound.js"></script>
+<script language="javascript" src="https://seicing.com/js/tech.js" onload="aoetechPoeRush()"></script>
+<script language="javascript" src="https://seicing.com/js/aoe4button.js"></script>
+
+</html>

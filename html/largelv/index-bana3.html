@@ -1,0 +1,677 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://seicing.com/res/favicon.ico" />
+    <script language="javascript" src="https://seicing.com/js/defaultall2.js"></script>
+    <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
+    <link href="https://seicing.com/css/style_lavivagnarlarge2.css" rel="stylesheet" type="text/css" media="screen" /> 
+<title data-pagefind-meta="title">乌尔斯</title>
+<link href="https://seicing.com/css/table.css" rel="stylesheet" type="text/css" media="screen" />
+<link href="https://seicing.com/css/leaflet.css" rel="stylesheet" type="text/css" media="screen" />
+<script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"> </script>
+<script type="text/javascript" src="https://seicing.com/js/leaflet.js"> </script>
+<style>
+    /* 提示框：地名标题样式 */
+    .aaposbo-title {
+        text-align: center;
+        font-size: 12px;
+    }
+
+    /* 提示框：额外说明的样式 */
+    .aaposbo {
+        font-size: 12px;
+        margin-top: 3px;
+        min-width: 180px;
+        max-width: 260px;
+        white-space: normal;
+        text-align: left;
+        color: #eee;
+        line-height: 1.2;
+    }
+
+    /* 修改 Leaflet 默认提示框的整体样式 */
+    .leaflet-tooltip {
+        background-color: rgba(0, 0, 0, 0.8) !important;
+        border: 1px solid #555 !important;
+        color: #fff !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    /* 统一修改所有方向小三角的颜色，让其与背景色融合 */
+    .leaflet-tooltip-top:before {
+        border-top-color: rgba(0, 0, 0, 0.8) !important;
+    }
+
+    .leaflet-tooltip-bottom:before {
+        border-bottom-color: rgba(0, 0, 0, 0.8) !important;
+    }
+
+    .leaflet-tooltip-left:before {
+        border-left-color: rgba(0, 0, 0, 0.8) !important;
+    }
+
+    .leaflet-tooltip-right:before {
+        border-right-color: rgba(0, 0, 0, 0.8) !important;
+    }
+
+    html,
+    body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+
+    #map {
+        position: fixed;
+        inset: 0;
+    }
+
+    /* 坐标显示面板 */
+    #coordBox {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 8px 12px;
+        color: #fff;
+        border-radius: 6px;
+        font-family: monospace;
+        z-index: 9999;
+    }
+
+    #content,
+    .post,
+    .entry {
+        height: 1000px;
+        position: relative;
+    }
+
+    #map {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
+
+    #filterBar {
+        position: absolute;
+        top: 10px;
+        left: 50px;
+        z-index: 1000;
+    }
+
+    #filterBar button {
+        margin: 2px;
+    }
+
+    #filterBar button.off {
+        opacity: 0.4;
+    }
+
+    @media only screen and (max-width: 767px) {
+        #sidebar-toggle-button {
+            display: none !important;
+        }
+    }
+
+    @media only screen and (min-width: 768px) and (max-width: 1279px) {
+        #sidebar-toggle-button {
+            display: none !important;
+        }
+
+        #content,
+        .post,
+        .entry {
+            position: static !important;
+        }
+    }
+
+    .mapText {
+        color: #ffffff;
+        font-weight: bold;
+        white-space: nowrap;
+        pointer-events: auto;
+        user-select: none;
+
+        /* 1px 描边 */
+        text-shadow:
+            -2px 0 #000,
+            2px 0 #000,
+            0 -2px #000,
+            0 2px #000;
+    }
+
+    /* 默认大小 */
+    .mapText.normal {
+        font-size: 32px;
+    }
+
+    /* 大地名 */
+    .mapText.large {
+        font-size: 48px;
+    }
+
+    /* 小地名 */
+    .mapText.small {
+        font-size: 24px;
+    }
+
+    /* --- 修改：覆盖 divIcon 默认背景，并关闭外层大盒子的鼠标事件 --- */
+    .custom-div-icon {
+        background: transparent !important;
+        border: none !important;
+        /* 关键修复：让固定尺寸的透明外壳不再拦截鼠标 */
+        pointer-events: none !important;
+    }
+
+    /* --- 修改：图片类型的缩放控制，开启图片自身的鼠标事件 --- */
+    .scalable-image {
+        transform-origin: bottom center;
+        transform: scale(var(--map-scale, 1));
+        display: block;
+        /* 关键修复：只让缩放后的图片实体响应鼠标和 Hover (气泡提示) */
+        pointer-events: auto !important;
+    }
+
+    /* --- 修改：文字类型的缩放控制，开启文字自身的鼠标事件 --- */
+    .scalable-text {
+        position: absolute;
+        left: 0;
+        top: 0;
+
+        transform-origin: center;
+
+        transform:
+            translate(-50%, -50%) scale(var(--map-scale, 1));
+
+        pointer-events: auto !important;
+        white-space: nowrap;
+    }
+
+    @font-face {
+        font-family: 'Tangut';
+        src: url('https://seicing.com/res/Tangut.ttf');
+        unicode-range: U+17000-187FF;
+    }
+
+    @font-face {
+        font-family: 'lavivagnar';
+        src: url('https://seicing.com/res/ScriptwideKyokashoCJK-A.ttf');
+    }
+
+    @font-face {
+        font-family: 'Illazurydr';
+        src: url('https://seicing.com/res/Ponomar-Regular.ttf');
+        unicode-range: U+0400-04FF, U+0500-052F;
+    }
+
+    @font-face {
+        font-family: 'Iuire';
+        src: url('https://seicing.com/res/UniHentaiKana-Regular.otf');
+        unicode-range: U+1B001-1B11E;
+    }
+
+    .mapText {
+        font-family: 'Tangut', 'Illazurydr', 'Iuire', 'lavivagnar';
+    }
+</style>
+</head>
+
+<body id='scroll-2'>
+    <script>
+        (function () {
+            const getCookie = (name) => {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            };
+            const theme = getCookie('theme') || 'light';
+            if (theme === 'dark') {
+                document.body.classList.add('theme-dark');
+            }
+        })();
+    </script>
+    <button id="sidebar-toggle-button">☰</button>
+    <div id="sidebar-overlay"></div>
+    <div id="wrapper" style="width:1850px ; margin:auto">
+        <div id="wrapper2">
+            <div id="page">
+                <div id="content">
+                    <div class="post">
+                        <h2 class="title"><a href="#"><b></b></a></h2>
+                        <div class="entry"><div id="lavipage" page="15"></div>
+
+<div id="map"></div>
+<div id="coordBox">X: -, Y: -</div>
+
+<div id="filterBar">
+    <button data-filter="aoe2">帝国元</button>
+
+    <br>
+    <button data-filter="aoe3" data-layer="district">政区</button>
+    <button data-lang="zh">中文</button>
+    <button data-lang="en">原文</button>
+    <!--
+
+    <button data-layer="monster">怪物</button>
+
+    <button data-filter="aoe3">探索时代</button>
+    <button data-filter="aoe4">近世时代</button>
+   <button data-filter="aoem">原子时代</button>
+
+
+-->
+</div>
+
+
+<br></div>
+                    </div>
+                </div>
+                <div id="sidebar" style="position:relative; left:-20px">
+                    
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+                <div
+                    style="float:right; width:1800px; text-align:right; border-top: 0px dashed #FFF49F; position:relative; right:20px">
+                    <br>
+                    
+<a href="https://seicing.com/html/index.html"><b>返回上一页</b></a>
+                </div>
+                <div style="clear: both;">&nbsp;</div>
+            </div>
+            <div id="wrapper3">
+                <div id="lowder" class="container">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+</body>
+
+<script>
+    // ============================
+    // 地图尺寸
+    // ============================
+    const IMG_W = 5484;
+    const IMG_H = 3085;
+    const bounds = [[0, 0], [IMG_H, IMG_W]];
+
+    // ============================
+    // 初始化地图
+    // ============================
+    var map = L.map('map', {
+        crs: L.CRS.Simple,
+        minZoom: -3,
+        maxZoom: 3,
+        zoomSnap: 0.1,
+        attributionControl: false
+    });
+
+    map.setView([0, 0], 0, { animate: false });
+
+    // ============================
+    // 底图
+    // ============================
+    const baseMap = L.imageOverlay(
+        'https://data.seicing.com/seicingdepot/essay/补充/纯粹地图巴那.jpg',
+        bounds
+    ).addTo(map);
+
+    baseMap.once("load", () => {
+        map.fitBounds(bounds, { animate: false });
+        setTimeout(() => {
+            map.invalidateSize(true);
+            map.setZoom(map.getZoom(), { animate: false });
+        }, 150);
+    });
+
+    // ============================
+    // 装饰图层
+    // ============================
+    const districtLayer = L.imageOverlay(
+        'https://data.seicing.com/seicingdepot/essay/补充/纯粹地图巴那政区.png',
+        bounds
+    );
+
+    const monsterLayer = L.imageOverlay(
+        'https://data.seicing.com/seicingdepot/essay/补充/地图怪物.png',
+        bounds
+    );
+
+    const extraLayers = {
+        district: districtLayer,
+        monster: monsterLayer
+    };
+
+    // ❗ 默认全部关闭（你之前逻辑是错位的）
+    const layerState = {
+        district: false,
+        monster: false
+    };
+
+    // ============================
+    // 缩放
+    // ============================
+    function updateMapScale() {
+        let scale = Math.pow(2, map.getZoom());
+        document.getElementById('map')
+            .style.setProperty('--map-scale', scale);
+    }
+
+    map.on('zoom', updateMapScale);
+    updateMapScale();
+
+    // ============================
+    // 坐标
+    // ============================
+    var tempMarker = null;
+
+    map.on('click', function (e) {
+        let x = e.latlng.lng;
+        let y = e.latlng.lat;
+
+        document.getElementById("coordBox").innerText =
+            `X: ${Math.round(x)} ,  Y: ${Math.round(y)}`;
+
+        if (tempMarker) map.removeLayer(tempMarker);
+
+        tempMarker = L.circleMarker([y, x], {
+            radius: 0.5,
+            color: "#3D2425",
+            fillColor: "#3D2425",
+            fillOpacity: 1
+        }).addTo(map);
+    });
+
+    // ============================
+    // Marker系统
+    // ============================
+    const dynamicMarkers = [];
+    let currentDataFile = "";
+    let currentLanguage = "zh";
+
+    const FILTERS = {
+        aoe2: { match: n => n.startsWith("帝国元") },
+        aoe3: { match: n => n.startsWith("政区") },
+        aoe4: { match: n => n.startsWith("近世时代") },
+        aoem: { match: n => n.startsWith("原子时代") }
+    };
+
+    const filterState = {
+        aoe2: true,
+        aoe3: false,
+        aoe4: false,
+        aoem: false
+    };
+
+    function detectSeries(name) {
+        for (const k in FILTERS) {
+            if (FILTERS[k].match(name)) return k;
+        }
+        return null;
+    }
+
+    function getDisplayName(name) {
+        return name ? name.replace(/^[^ ]+\s*/, "") : "";
+    }
+
+    function getLocalizedText(p) {
+
+        switch (currentLanguage) {
+
+            case "en":
+                return p.texten
+                    || p.text
+                    || getDisplayName(p.name);
+
+            default:
+                return p.text
+                    || getDisplayName(p.name);
+        }
+    }
+
+    function applyFilters() {
+        dynamicMarkers.forEach(obj => {
+
+            const show = obj.series === null
+                ? true
+                : filterState[obj.series];
+
+            if (show && !obj.visible) {
+                obj.marker.addTo(map);
+                obj.visible = true;
+            } else if (!show && obj.visible) {
+                map.removeLayer(obj.marker);
+                obj.visible = false;
+            }
+        });
+    }
+
+    // ============================
+    // 加载JSON
+    // ============================
+    function loadLocations(file) {
+
+        currentDataFile = file;
+
+        dynamicMarkers.forEach(o => map.removeLayer(o.marker));
+        dynamicMarkers.length = 0;
+
+        fetch(file)
+            .then(r => r.json())
+            .then(list => {
+
+                for (const p of list) {
+
+                    const w = p.width || 36;
+                    const h = p.height || 36;
+
+                    let mk;
+                    if (p.type === "text") {
+
+                        const angle = p.angle || 0;
+                        const vertical = p.vertical || false;
+
+                        mk = L.marker([p.y, p.x], {
+                            icon: L.divIcon({
+                                className: "custom-div-icon",
+                                iconSize: [0, 0],
+
+                                html: `
+            <div
+                class="mapText ${p.size || "normal"} scalable-text"
+                style="
+                    transform:
+                        translate(-50%, -50%)
+                        scale(var(--map-scale, 1))
+                        rotate(${angle}deg);
+
+                    writing-mode:
+                        ${vertical
+                                        ? "vertical-rl"
+                                        : "horizontal-tb"};
+                ">
+                ${getLocalizedText(p)}
+            </div>
+            `
+                            })
+                        });
+                    } else {
+
+                        mk = L.marker([p.y, p.x], {
+                            icon: L.divIcon({
+                                className: "custom-div-icon",
+                                iconSize: [w, h],
+                                iconAnchor: [w / 2, h],
+                                html: `<img src="${p.icon}"
+                                    class="scalable-image"
+                                    style="width:${w}px;height:${h}px;" />`
+                            })
+                        });
+                    }
+
+                    let tooltip =
+                        `<div class="aaposbo-title">
+        <b>${p.text || getDisplayName(p.name || "无名地点")}</b>
+    </div>`;
+
+                    if (p.desc) {
+                        tooltip += `<div class="aaposbo">${p.desc}</div>`;
+                    }
+
+                    mk.addTo(map)
+                        .bindTooltip(tooltip, {
+                            direction: "auto",
+                            opacity: 0.95
+                        })
+                        .on("click", () => {
+                            if (p.url) location.href = p.url;
+                        });
+
+                    dynamicMarkers.push({
+                        marker: mk,
+                        series: detectSeries(p.name || ""),
+                        visible: true
+                    });
+                }
+
+                applyFilters();
+                syncButtonUI();
+            });
+    }
+
+    loadLocations("https://seicing.com/js/locationsbana.json");
+
+    // ============================
+    // 🔥 统一按钮系统（核心修复）
+    // ============================
+    document.querySelectorAll("#filterBar button").forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+            const f = btn.dataset.filter;
+            const l = btn.dataset.layer;
+            const lang = btn.dataset.lang;
+
+            // ====================
+            // filter
+            // ====================
+            if (f) {
+                filterState[f] = !filterState[f];
+                applyFilters();
+            }
+
+            // ====================
+            // layer
+            // ====================
+            if (l) {
+                layerState[l] = !layerState[l];
+
+                const layer = extraLayers[l];
+
+                if (layerState[l]) {
+                    map.addLayer(layer);
+                } else {
+                    map.removeLayer(layer);
+                }
+            }
+
+            // ====================
+            // lang
+            // ====================
+            if (lang) {
+
+                currentLanguage = lang;
+
+                loadLocations(currentDataFile);
+
+                syncButtonUI();
+
+                return;
+            }
+
+            // ====================
+            // UI状态
+            // ====================
+            const active =
+                (f ? filterState[f] : false) ||
+                (l ? layerState[l] : false);
+
+            btn.classList.toggle("off", !active);
+        });
+    });
+
+    // ============================
+    // 返回按钮
+    // ============================
+    const JumpControl = L.Control.extend({
+        options: { position: 'topleft' },
+        onAdd: function () {
+            const c = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+            const a = L.DomUtil.create('a', '', c);
+
+            a.innerHTML = '←';
+            a.href = '#';
+
+            L.DomEvent.on(a, 'click', e => {
+                L.DomEvent.stop(e);
+                location.href = 'https://seicing.com/html/index.html';
+            });
+
+            return c;
+        }
+    });
+
+    map.addControl(new JumpControl());
+
+
+    function syncButtonUI() {
+
+        document
+            .querySelectorAll("#filterBar button")
+            .forEach(btn => {
+
+                const f = btn.dataset.filter;
+                const l = btn.dataset.layer;
+                const lang = btn.dataset.lang;
+
+                let active = false;
+
+                if (f) {
+                    active = filterState[f];
+                }
+
+                if (l) {
+                    active = layerState[l];
+                }
+
+                if (lang) {
+                    active =
+                        lang === currentLanguage;
+                }
+
+                btn.classList.toggle(
+                    "off",
+                    !active
+                );
+            });
+    }
+
+    syncButtonUI();
+
+</script>
+
+</html>
