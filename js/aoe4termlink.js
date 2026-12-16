@@ -173,7 +173,7 @@
         // 总开关：true = 把更新日志里的「数字+资源」（如 200肉）换成「图标 + 数字」；
         // false = 完全不动，随时改这里就能关闭
         enableResourceIcons: true,
-        // 图标名 -> 行文里可能出现的词（图片只有 肉 / 木 / 金 / 石 四个）
+        // 图标名 -> 行文里可能出现的词
         // 写法：'图标名': ['行文词1', '行文词2', ...]
         resourceIconMap: {
             '肉': ['肉', '食物'],
@@ -184,6 +184,14 @@
             '石': ['石', '石头', '石材', '石料'],
             '时间': ['时间', '秒',],
         },
+        // 图标宽度（px）：没列出的用默认 20px；时间图标偏大，用 16px
+        resourceIconWidths: {
+            '时间': 16
+        },
+        resourceIconDefaultWidth: 20,
+        // 这些图标如果后面紧跟数字（例：每5秒4点生命值 里的「5秒」），就不做转换
+        // 只对列出的图标生效
+        resourceIconSkipIfNextDigit: ['时间'],
         // 图标目录前缀
         resourceIconPath: 'https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/',
         // 复制还原：复制更新日志时，把「图标 + 数字」还原成原来的「数字 + 资源」文字
@@ -926,9 +934,17 @@
 
     function makeResourceIcon(word, num, orig) {
         var wordToIcon = getResourceWordIconMap();
+        var iconName = wordToIcon[word];
+        var widths = CONFIG.resourceIconWidths || {};
+        var width = Object.prototype.hasOwnProperty.call(widths, iconName)
+            ? widths[iconName]
+            : CONFIG.resourceIconDefaultWidth;
+        var widthText = String(width);
+        if (!/px$/i.test(widthText)) widthText += 'px';
+
         var img = document.createElement('img');
-        img.setAttribute('src', CONFIG.resourceIconPath + wordToIcon[word] + '.png');
-        img.setAttribute('width', '20px');
+        img.setAttribute('src', CONFIG.resourceIconPath + iconName + '.png');
+        img.setAttribute('width', widthText);
         // 复制还原用：记录图标前的原始文字（含数字）
         img.setAttribute('data-aoe4res', word);
         img.setAttribute('data-aoe4num', num);
@@ -941,6 +957,9 @@
         var text = node.nodeValue;
         if (!text) return 0;
 
+        var wordToIcon = getResourceWordIconMap();
+        var skipNextDigitIcons = CONFIG.resourceIconSkipIfNextDigit || [];
+
         regex.lastIndex = 0;
         var match;
         var last = 0;
@@ -952,12 +971,21 @@
                 regex.lastIndex++;
                 continue;
             }
+
+            var num = match[1];
+            var word = match[2];
+            var iconName = wordToIcon[word];
+
+            // 例：每5秒4点生命值 —— 「秒」后面紧跟数字时，这个「5秒」不转时间图标
+            if (skipNextDigitIcons.indexOf(iconName) >= 0 &&
+                /^\s*\d/.test(text.slice(regex.lastIndex))) {
+                continue;
+            }
+
             if (frag === null) frag = document.createDocumentFragment();
             if (match.index > last) {
                 frag.appendChild(document.createTextNode(text.slice(last, match.index)));
             }
-            var num = match[1];
-            var word = match[2];
             frag.appendChild(makeResourceIcon(word, num, match[0]));
             frag.appendChild(document.createTextNode(num));
             last = regex.lastIndex;
