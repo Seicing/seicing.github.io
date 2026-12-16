@@ -182,7 +182,7 @@
             '银': ['银', '白银'],
             '油': ['油', '橄榄油'],
             '石': ['石', '石头', '石材', '石料'],
-            '时间': ['时间',],
+            '时间': ['时间', '秒',],
         },
         // 图标目录前缀
         resourceIconPath: 'https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/',
