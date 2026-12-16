@@ -11,6 +11,8 @@
  *      showPic()/hiddenPic()，生成的写法与页面里已有的科技 <a> 完全一致）
  *   3) 从文明页点进单位/建筑时，自动带上本页的 ?civ=xxx
  *   4) 处理范围可切换：只处理「更新日志 + 文明简介」，或整篇文章正文
+ *   5) 更新日志里的「数字+资源」（如 200肉）转成「资源图标 + 数字」，带独立开关，
+ *      并支持复制时还原为原文（见 CONFIG.resourceIcon* 相关配置）
  *
  * 处理范围：
  *   restrictToSections = true  → 只处理 sectionAnchors 里列出的区块（默认）：
@@ -166,6 +168,23 @@
         // 目标页没有当前文明变体时（例如 蒙古 页链到 农田?civ=mon），
         // 自动退回该页第一个文明按钮，避免按钮放大 / 内容不切换
         fixUnsupportedCiv: true,
+
+        /* ---------- 资源图标（独立功能，仅处理「更新日志」） ---------- */
+        // 总开关：true = 把更新日志里的「数字+资源」（如 200肉）换成「图标 + 数字」；
+        // false = 完全不动，随时改这里就能关闭
+        enableResourceIcons: true,
+        // 图标名 -> 行文里可能出现的词（图片只有 肉 / 木 / 金 / 石 四个）
+        // 写法：'图标名': ['行文词1', '行文词2', ...]
+        resourceIconMap: {
+            '肉': ['肉', '食物'],
+            '木': ['木', '木头', '木材'],
+            '金': ['金', '黄金'],
+            '石': ['石', '石头', '石材', '石料']
+        },
+        // 图标目录前缀
+        resourceIconPath: 'https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/tech/',
+        // 复制还原：复制更新日志时，把「图标 + 数字」还原成原来的「数字 + 资源」文字
+        resourceCopyRestore: true,
 
         /* ---------- 其它 ---------- */
         jsonFile: 'aoe4_names.json',
@@ -855,6 +874,207 @@
     }
 
     /* ================================================================
+     * 资源图标（独立功能）：只处理「更新日志」（#change）
+     * ================================================================ */
+
+    // 只跳过这些标签，避免误改已有链接/脚本
+    var RES_SKIP_TAGS = {
+        A: 1, SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, PRE: 1
+    };
+    var resourceCopyBound = false;
+
+    // 把配置展开成「行文词 -> 图标名」（兼容旧的“行文词 -> 图标名”写法）
+    var resourceWordIconCache = null;
+
+    function getResourceWordIconMap() {
+        if (resourceWordIconCache) return resourceWordIconCache;
+
+        var source = CONFIG.resourceIconMap || {};
+        var out = Object.create(null);
+
+        for (var key in source) {
+            if (!Object.prototype.hasOwnProperty.call(source, key)) continue;
+            var value = source[key];
+            if (Array.isArray(value)) {
+                // 新写法：'肉': ['肉', '食物']
+                for (var i = 0; i < value.length; i++) {
+                    var word = String(value[i] || '').trim();
+                    if (word && !(word in out)) out[word] = key;
+                }
+            } else if (typeof value === 'string') {
+                // 旧写法：'食物': '肉'
+                out[key] = value;
+            }
+        }
+
+        resourceWordIconCache = out;
+        return out;
+    }
+
+    function buildResourceRegex() {
+        var map = getResourceWordIconMap();
+        var words = Object.keys(map).sort(function (a, b) {
+            return b.length - a.length;
+        });
+        if (!words.length) return null;
+        return new RegExp('(\\d+(?:\\.\\d+)?)\\s*(' +
+            words.map(escapeRegExp).join('|') + ')', 'g');
+    }
+
+    function makeResourceIcon(word, num, orig) {
+        var wordToIcon = getResourceWordIconMap();
+        var img = document.createElement('img');
+        img.setAttribute('src', CONFIG.resourceIconPath + wordToIcon[word] + '.png');
+        img.setAttribute('width', '20px');
+        // 复制还原用：记录图标前的原始文字（含数字）
+        img.setAttribute('data-aoe4res', word);
+        img.setAttribute('data-aoe4num', num);
+        img.setAttribute('data-aoe4orig', orig);
+        return img;
+    }
+
+    // 单段文本节点：「150肉250金」-> [icon肉]150[icon金]250
+    function convertResourceTextNode(node, regex) {
+        var text = node.nodeValue;
+        if (!text) return 0;
+
+        regex.lastIndex = 0;
+        var match;
+        var last = 0;
+        var frag = null;
+        var count = 0;
+
+        while ((match = regex.exec(text)) !== null) {
+            if (match[0].length === 0) {
+                regex.lastIndex++;
+                continue;
+            }
+            if (frag === null) frag = document.createDocumentFragment();
+            if (match.index > last) {
+                frag.appendChild(document.createTextNode(text.slice(last, match.index)));
+            }
+            var num = match[1];
+            var word = match[2];
+            frag.appendChild(makeResourceIcon(word, num, match[0]));
+            frag.appendChild(document.createTextNode(num));
+            last = regex.lastIndex;
+            count++;
+        }
+
+        if (frag === null) return 0;
+        if (last < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(last)));
+        }
+        node.parentNode.replaceChild(frag, node);
+        return count;
+    }
+
+    function applyResourceIcons() {
+        if (!CONFIG.enableResourceIcons) return 0;
+
+        // 不受 sectionAnchors / restrictToSections / ?termlink 影响，只认更新日志
+        var scope = findScope('change');
+        if (!scope) return 0;
+        if (scope.getAttribute('data-aoe4resicons') === '1') return 0;
+
+        var regex = buildResourceRegex();
+        if (!regex) return 0;
+        scope.setAttribute('data-aoe4resicons', '1');
+
+        var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (node) {
+                if (!node.nodeValue || !/\S/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+                var el = node.parentElement;
+                while (el && el !== scope) {
+                    if (RES_SKIP_TAGS[el.tagName]) return NodeFilter.FILTER_REJECT;
+                    el = el.parentElement;
+                }
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        }, false);
+
+        var nodes = [];
+        var n;
+        while ((n = walker.nextNode())) nodes.push(n);
+
+        var total = 0;
+        for (var i = 0; i < nodes.length; i++) {
+            total += convertResourceTextNode(nodes[i], regex);
+        }
+        if (CONFIG.debug && window.console) {
+            console.info('[aoe4termlink] 资源图标：' + total + ' 处');
+        }
+        return total;
+    }
+
+    // 复制还原：选中内容里如果包含「[icon]数字」，把图标替换回原来的「数字+资源」文字，
+    // 这样复制出来的纯文本和转换前一致（只处理包含转换结果的选择）。
+    function restoreResourceCopy(sel) {
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+        var frag;
+        try {
+            frag = sel.getRangeAt(0).cloneContents();
+        } catch (err) {
+            return null;
+        }
+        var imgs = frag.querySelectorAll ? frag.querySelectorAll('img[data-aoe4res]') : [];
+        if (!imgs.length) return null;
+
+        for (var i = 0; i < imgs.length; i++) {
+            var img = imgs[i];
+            var orig = img.getAttribute('data-aoe4orig') || '';
+            var num = img.getAttribute('data-aoe4num') || '';
+            var next = img.nextSibling;
+            if (next && next.nodeType === 3 && num && next.nodeValue.indexOf(num) === 0) {
+                // 图标在前、数字在后：把数字改成「数字+资源」，再删掉图标
+                next.nodeValue = orig + next.nodeValue.slice(num.length);
+                img.parentNode.removeChild(img);
+            } else {
+                img.parentNode.replaceChild(document.createTextNode(orig), img);
+            }
+        }
+
+        var plain = frag.textContent;
+        var holder = document.createElement('div');
+        holder.appendChild(frag);
+        return { plain: plain, html: holder.innerHTML };
+    }
+
+    function installResourceCopyRestore() {
+        if (resourceCopyBound) return;
+        resourceCopyBound = true;
+        document.addEventListener('copy', function (e) {
+            if (!CONFIG.enableResourceIcons || !CONFIG.resourceCopyRestore) return;
+            if (!e.clipboardData) return;
+
+            var sel = window.getSelection ? window.getSelection() : null;
+            var restored = restoreResourceCopy(sel);
+            if (!restored) return;
+
+            try {
+                e.clipboardData.setData('text/plain', restored.plain);
+                e.clipboardData.setData('text/html', restored.html);
+                e.preventDefault();
+            } catch (err) {
+                // 设置失败就让浏览器走默认复制
+            }
+        }, false);
+    }
+
+    // 与词库加载无关，DOM 就绪就执行，只认更新日志
+    function initResourceIcons() {
+        if (!CONFIG.enableResourceIcons) return;
+        applyResourceIcons();
+        installResourceCopyRestore();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initResourceIcons);
+    } else {
+        initResourceIcons();
+    }
+
+    /* ================================================================
      * 五、主流程
      * ================================================================ */
 
@@ -914,6 +1134,7 @@
     window.AOE4TermLink = {
         __installed: true,
         config: CONFIG,
-        apply: run
+        apply: run,
+        applyResourceIcons: applyResourceIcons
     };
 })();
