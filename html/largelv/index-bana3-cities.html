@@ -780,10 +780,13 @@
     const EMPIRE_ICON_SIZE = 64;
     const EMPIRE_ICON_HALF = EMPIRE_ICON_SIZE / 2;
 
-    // 旧 JSON 里的资源路径是 https://data.seicing.com/seicingdepot/essay/... 和 https://seicing.com/html/...；fetch 回来不会经过站点模板替换，
-    // 所以这里用 HTML 中同名字面量（构建时会被替换）作为基址，运行时再替换。
+    // 旧数据里的旧资源写法带 "https://data.seicing.com/seicingdepot/essay/" / "https://seicing.com/html/" 前缀（这些字符串不能直接写进
+    // 正则字面量：站点构建会盲目替换 https://seicing.com/res / https://seicing.com/html，把正则改坏导致 SyntaxError）。
+    // 所以在源码里用拼接生成旧前缀；基址才用站点模板的 https://data.seicing.com/seicingdepot/essay/ 字面量。
     const LEGACY_BASE_ESSAY = 'https://data.seicing.com/seicingdepot/essay/';
     const LEGACY_BASE_HTML = 'https://seicing.com/html/';
+    const LEGACY_OLD_ESSAY_PREFIX = '$' + 'res/essay/';
+    const LEGACY_OLD_HTML_PREFIX = '$' + 'html/';
 
     function escapeAttr(value) {
         return String(value == null ? '' : value)
@@ -792,9 +795,14 @@
     }
 
     function resolveLegacyUrl(url) {
-        return String(url || '')
-            .replace(/^\https://seicing.com/res\/essay\//, LEGACY_BASE_ESSAY)
-            .replace(/^\https://seicing.com/html\//, LEGACY_BASE_HTML);
+        const u = String(url || '');
+        if (u.indexOf(LEGACY_OLD_ESSAY_PREFIX) === 0) {
+            return LEGACY_BASE_ESSAY + u.slice(LEGACY_OLD_ESSAY_PREFIX.length);
+        }
+        if (u.indexOf(LEGACY_OLD_HTML_PREFIX) === 0) {
+            return LEGACY_BASE_HTML + u.slice(LEGACY_OLD_HTML_PREFIX.length);
+        }
+        return u;
     }
 
     function makeRegionIcon() {
