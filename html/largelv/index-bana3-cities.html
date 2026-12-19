@@ -259,6 +259,29 @@
         font-size: 38px;
     }
 
+    /* 帝国元开启时追加的帝国元名字：暖金色，与白色王国元城市名区分；字号跟随城市名 */
+    .city-label .empire-name-zh,
+    .city-label .empire-name-orig {
+        font-size: 38px;
+        color: #ffd98c;
+    }
+
+    .city-label .empire-name-en {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.015em;
+        color: #ffd98c;
+    }
+
+    .city-label.mode-en .empire-name-en {
+        font-size: 38px;
+    }
+
+    .city-label.with-empire-name .empire-name-zh,
+    .city-label.with-empire-name .empire-name-orig {
+        margin-top: 1px;
+    }
+
     /* 纯中文、或西夏文原文：竖排（从上到下，字头朝上） */
     .city-label.vertical {
         gap: 0;
@@ -648,8 +671,9 @@
         });
     }
 
-    // 按四个开关更新：全画布图片层、84 个城市红点/城市名、12 个帝国元图标、29 个政区名称。
-    // 帝国元开 + 王国元开：11 个首都城市红点被帝国元图标替换，同时隐藏那 11 个城市名；
+    // 按四个开关更新：全画布图片层、84 个城市红点/城市名、12 个帝国元图标、14 个国名。
+    // 帝国元开 + 王国元开：11 个首都城市红点被帝国元图标替换，但保留原王国元城市名，
+    // 并在城市名下方追加一个金色的帝国元名字（中文+英文，随语言开关变化）；
     // 只开帝国元：显示 12 个帝国元图标（其中 11 个仍在各自首都城市的坐标），不显示 84 个红点。
     function applyLayerState() {
         if (layerState.empire) { if (!map.hasLayer(districtOverlay)) map.addLayer(districtOverlay); }
@@ -661,9 +685,9 @@
 
         labelItems.forEach(function (item) {
             const replaced = layerState.empire && empireByCityName.has(item.city.name);
-            const showCity = layerState.kingdom && !replaced;
-            item.dotMarker.getElement().style.display = showCity ? '' : 'none';
-            item.el.style.display = showCity ? '' : 'none';
+            // 红点：被帝国元图标替换时隐藏；城市名：只要王国元开就一直显示。
+            item.dotMarker.getElement().style.display = (layerState.kingdom && !replaced) ? '' : 'none';
+            item.el.style.display = layerState.kingdom ? '' : 'none';
         });
         empireItems.forEach(function (e) {
             e.marker.getElement().style.display = layerState.empire ? '' : 'none';
@@ -831,11 +855,13 @@
     function buildLegacyLayers(list) {
         if (!Array.isArray(list)) return;
 
-        // 1) 政区名称：沿用原 bana3 的文字位置与角度，跳过内容为空白的测试点。
+        // 1) 国名（原 bana3 的政区名称）：已统一成 name / name_en / name_orig 字段。
+        //    位置与角度仍沿用原数据；旧的空白“测试”条目跳过。
         list.forEach(function (p) {
             if (!p || p.type !== 'text') return;
-            const zh = (p.text || '').trim();
+            const zh = (p.name || p.text || '').trim();
             if (!zh) return;
+            if (zh === '测试' && !(p.name_orig || '').trim()) return;
             const marker = L.marker([Number(p.y), Number(p.x)], {
                 icon: makeRegionIcon(),
                 pane: 'regionLabels',
@@ -845,7 +871,7 @@
             const el = marker.getElement().querySelector('.region-label');
             el.style.setProperty('--region-angle', (Number(p.angle) || 0) + 'deg');
             el.setAttribute('data-region-name', zh);
-            regionItems.push({ data: p, marker: marker, el: el, nameEn: cityEnglishByZh.get(zh) || '' });
+            regionItems.push({ data: p, marker: marker, el: el, nameEn: p.name_en || cityEnglishByZh.get(zh) || '' });
         });
 
         // 2) 帝国元图标：11 个替换对应首都红点（链接到原帝国元页面），匈奴放在东海。
@@ -892,15 +918,20 @@
             if (targetCity) empireByCityName.set(targetCity.name, record);
         });
 
+        // 把对应的帝国元记录挂到 11 个首都城市的标签项上，供城市名后面追加“帝国元名字”。
+        labelItems.forEach(function (item) {
+            item.empire = empireByCityName.get(item.city.name) || null;
+        });
+
         applyLayerState();
     }
 
-    // 原 bana3 政区名称的文字（中文/英文/原文）与竖排规则。
+    // 国名文字（中文 name / 英文 name_en / 原文 name_orig）与竖排规则。
     function setRegionLabelContent(region, mode) {
         const p = region.data;
         const el = region.el;
-        const zh = (p.text || '').trim();
-        const nameEn = region.nameEn || '';
+        const zh = (p.name || p.text || '').trim();
+        const nameEn = region.nameEn || p.name_en || '';
         el.textContent = '';
         el.className = 'region-label mode-' + mode;
         let vertical = false;
@@ -914,18 +945,20 @@
         }
 
         if (mode === 'orig') {
-            const origText = p.texten || zh;
-            addSpan('region-orig', origText);
+            // texten 已转换为 name_orig（来自 terms.json 的 ad）。
+            // 有的国名原文含多个文字系统，用 <br> 分隔；显示时拆成多行，不能吐字面 <br>。
+            const origText = p.name_orig || p.texten || zh;
+            const origParts = String(origText).split(/<br\s*\/?>/gi);
+            origParts.forEach(function (part) { addSpan('region-orig', part); });
             vertical = isTangut(origText) || isHanOnly(origText);
         } else if (mode === 'zh') {
             addSpan('region-zh', zh);
             vertical = isHanOnly(zh);
         } else if (mode === 'en') {
-            // 原政区数据没有英文名时回退中文（与城市名的英文回退思路一致）
             addSpan('region-en', nameEn || zh);
             vertical = false;
         } else {
-            // 中文+英文：两行横向。没有英文名的旧政区只显示中文。
+            // 中文+英文：两行横向。
             addSpan('region-zh', zh);
             if (nameEn) addSpan('region-en', nameEn);
             vertical = false;
@@ -962,6 +995,24 @@
             // 只有“纯中文”（只开中文）竖排；中文+英文、纯英文保持横向
             vertical = (mode === 'zh' && isHanOnly(c.name));
         }
+
+        // 帝国元开启时：王国元城市名照常保留，再追加一个额外的帝国元名字（金色）。
+        // 语言跟随同一套规则：中文 / 英文 / 中文+英文 / 原文。
+        if (layerState.empire && item.empire) {
+            const emp = item.empire;
+            const empZh = emp.name || '';
+            const empEn = emp.data.name_en || '';
+            const empOrig = emp.data.name_orig || emp.name_orig || empZh;
+            el.classList.add('with-empire-name');
+            if (mode === 'orig') {
+                const empParts = String(empOrig).split(/<br\s*\/?>/gi);
+                empParts.forEach(function (part) { addSpan('empire-name-orig', part); });
+            } else {
+                if (langState.zh) addSpan('empire-name-zh', empZh);
+                if (langState.en) addSpan('empire-name-en', empEn);
+            }
+        }
+
         if (vertical) el.classList.add('vertical');
     }
 
