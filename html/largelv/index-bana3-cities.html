@@ -82,21 +82,35 @@
         pointer-events: none;
     }
 
-    /* 三个语言按钮 */
+    /* 两排开关：第一排图层开关，第二排语言按钮 */
     #filterBar {
         position: absolute;
         top: 10px;
         left: 50px;
         z-index: 1000;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 6px;
+        max-width: calc(100vw - 70px);
         padding: 6px;
         border-radius: 9px;
         background: rgba(24, 18, 12, 0.74);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
         -webkit-backdrop-filter: blur(4px);
         backdrop-filter: blur(4px);
+    }
+
+    #filterBar .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+
+    #filterBar .filter-row+.filter-row {
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        padding-top: 6px;
     }
 
     #filterBar button {
@@ -256,6 +270,106 @@
         text-orientation: upright;
     }
 
+    /* ------------------------------------------------------------------
+       原 bana3 · 政区名称：沿用原地图的文字风格，位置/角度来自原 locationsbana.json
+       ------------------------------------------------------------------ */
+    .region-label-icon {
+        background: transparent !important;
+        border: none !important;
+        pointer-events: none !important;
+        overflow: visible !important;
+    }
+
+    .region-label {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 1px;
+        width: max-content;
+        white-space: nowrap;
+        /* 帝国元时代的政区名称：暖金色，与白色的王国元城市名区分 */
+        color: #ffd98c;
+        font-family: 'Tangut', 'Illazurydr', 'Iuire', 'lavivagnar', 'Segoe UI Historic', 'Segoe UI', serif;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: 0.01em;
+        text-shadow: -2px 0 #000, 2px 0 #000, 0 -2px #000, 0 2px #000;
+        transform: translate(-50%, -50%) rotate(var(--region-angle, 0deg));
+        transform-origin: center;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .region-label span {
+        display: block;
+    }
+
+    .region-label .region-zh,
+    .region-label .region-orig {
+        font-size: 48px;
+    }
+
+    .region-label .region-en {
+        font-size: 30px;
+        letter-spacing: 0.015em;
+    }
+
+    .region-label.vertical {
+        gap: 0;
+    }
+
+    .region-label.vertical span {
+        writing-mode: vertical-rl;
+        -webkit-writing-mode: vertical-rl;
+        text-orientation: upright;
+    }
+
+    /* ------------------------------------------------------------------
+       原 bana3 · 帝国元图标：显示时替换对应首都的红点（64×64，中心对齐）
+       ------------------------------------------------------------------ */
+    .empire-marker-icon {
+        background: transparent !important;
+        border: none !important;
+        overflow: visible !important;
+        pointer-events: none !important;
+    }
+
+    .empire-link {
+        position: absolute;
+        left: -32px;
+        top: -32px;
+        width: 64px;
+        height: 64px;
+        display: block;
+        pointer-events: auto !important;
+        cursor: pointer;
+        outline: none;
+    }
+
+    .empire-link:focus-visible {
+        outline: 2px solid #ffe3a3;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+
+    .empire-icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 64px;
+        height: 64px;
+        display: block;
+        pointer-events: auto !important;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+    }
+
     .leaflet-control-history a,
     .leaflet-bar a {
         text-decoration: none;
@@ -296,10 +410,19 @@
 <div id="coordBox">X: -, Y: -</div>
 <div id="mapStatus" hidden></div>
 
-<div id="filterBar" role="group" aria-label="城市地名文字显示">
-    <button type="button" data-lang="zh" class="active" aria-pressed="true" title="显示中文地名">中文</button>
-    <button type="button" data-lang="en" class="active" aria-pressed="true" title="显示英文地名">英文</button>
-    <button type="button" data-lang="orig" aria-pressed="false" title="显示原文地名（开启后覆盖中文与英文）">原文</button>
+<div id="filterBar" role="group" aria-label="地图显示">
+    <div class="filter-row layer-row" role="group" aria-label="图层开关">
+        <button type="button" data-layer="empire" aria-pressed="false" title="显示帝国元图标、原政区名称和政区涂色地图">帝国元</button>
+        <button type="button" data-layer="kingdom" class="active" aria-pressed="true"
+            title="显示 84 个城市红点和城市名">王国元</button>
+        <button type="button" data-layer="sea" class="active" aria-pressed="true" title="显示海路">海路</button>
+        <button type="button" data-layer="land" class="active" aria-pressed="true" title="显示陆路">陆路</button>
+    </div>
+    <div class="filter-row lang-row" role="group" aria-label="城市地名文字显示">
+        <button type="button" data-lang="zh" class="active" aria-pressed="true" title="显示中文地名">中文</button>
+        <button type="button" data-lang="en" class="active" aria-pressed="true" title="显示英文地名">英文</button>
+        <button type="button" data-lang="orig" aria-pressed="false" title="显示原文地名（开启后覆盖中文与英文）">原文</button>
+    </div>
 </div>
 
 <br></div>
@@ -361,21 +484,26 @@
     // 注意：如果你的站点生成器会替换 https://seicing.com/res/...，保持这个写法即可。
     // ============================================================
     const MAP_IMAGES = {
-        base:  'https://data.seicing.com/seicingdepot/essay/补充/纯粹地图巴那.jpg',
-        land:  'https://data.seicing.com/seicingdepot/essay/补充/bana-map-land-routes.png',
+        base: 'https://data.seicing.com/seicingdepot/essay/补充/纯粹地图巴那.jpg',
+        land: 'https://data.seicing.com/seicingdepot/essay/补充/bana-map-land-routes.png',
         water: 'https://data.seicing.com/seicingdepot/essay/补充/bana-map-water-routes.png',
-        dotsDir: 'https://data.seicing.com/seicingdepot/essay/补充/bana-map-dots/'
+        dotsDir: 'https://data.seicing.com/seicingdepot/essay/补充/bana-map-dots/',
+        // 原 bana3 的政区涂色地图（显示层级最低，盖在底图上、低于海路/陆路）
+        district: 'https://data.seicing.com/seicingdepot/essay/补充/纯粹地图巴那政区.png'
     };
     let mapAssetError = '';
 
     // ============================
-    // 三张全画布图叠加：底图 → 水路 → 陆路
-    // 红点不在这里叠加：下面由 JSON 逐城创建 84 个独立 marker（每个城市一个 DOM/图片）。
+    // 全画布图叠加（从低到高）：底图 → 政区涂色图 → 海路 → 陆路
+    // 红点、原政区名称和帝国元图标是 marker，图层的上下关系由 pane 控制。
     // （CRS.Simple，zoom 0 时 1 像素 = 1 地图单位）
     // ============================
     const baseMap = L.imageOverlay(MAP_IMAGES.base, bounds, {
-        zIndex: 10, className: 'map-layer map-layer-base'
+        zIndex: 1, className: 'map-layer map-layer-base'
     }).addTo(map);
+    const districtOverlay = L.imageOverlay(MAP_IMAGES.district, bounds, {
+        zIndex: 2, className: 'map-layer map-layer-district'
+    });
     const waterOverlay = L.imageOverlay(MAP_IMAGES.water, bounds, {
         zIndex: 20, className: 'map-layer map-layer-water'
     }).addTo(map);
@@ -384,7 +512,7 @@
     }).addTo(map);
 
     // 图片加载失败时提示（一般是路径改错了）
-    [['base', baseMap], ['water', waterOverlay], ['land', landOverlay]].forEach(function (pair) {
+    [['base', baseMap], ['district', districtOverlay], ['water', waterOverlay], ['land', landOverlay]].forEach(function (pair) {
         pair[1].on('error', function () {
             mapAssetError = MAP_IMAGES[pair[0]];
             console.error('地图图片加载失败：', mapAssetError);
@@ -440,7 +568,14 @@
 
     // 红点不再是整幅合成图：每个城市用 JSON 里的 dot_file 独立建一个 marker。
 
-    // 文字单独放在一个 pane 中，保证所有文字都在所有红点之上
+    // 文字分层（从低到高）：
+    //   regionLabels 590 → 城市红点/帝国元 markerPane 600 → cityLabels 650
+    // 这样 城市名 > 帝国元图标/城市红点 > 政区名称 > 陆路 > 海路 > 政区涂色图 > 底图。
+    map.createPane('regionLabels');
+    const regionPane = map.getPane('regionLabels');
+    regionPane.style.zIndex = 590;
+    regionPane.style.pointerEvents = 'none';
+
     map.createPane('cityLabels');
     const labelPane = map.getPane('cityLabels');
     labelPane.style.zIndex = 650;
@@ -448,15 +583,41 @@
 
     // 默认：中文 + 英文；原文开启时覆盖前两者
     const langState = { zh: true, en: true, orig: false };
-    const langButtons = Array.from(document.querySelectorAll('#filterBar button'));
+    const langButtons = Array.from(document.querySelectorAll('#filterBar button[data-lang]'));
+    const layerButtons = Array.from(document.querySelectorAll('#filterBar button[data-layer]'));
+
+    // 四个图层开关。默认保持当前“王国元(城市名) + 海路 + 陆路”的画面，
+    // 原 bana3 的帝国元/政区图层默认关闭，点“帝国元”后再叠加显示。
+    const layerState = {
+        empire: false,  // 原 bana3：帝国元图标 + 政区名称 + 政区涂色图
+        kingdom: true,  // 84 个城市红点 + 城市名
+        sea: true,      // 海路
+        land: true      // 陆路
+    };
+
     const cityList = [];
+    const cityByName = new Map();
+    const cityEnglishByZh = new Map();
     const labelItems = [];
+    const regionItems = [];
+    const empireItems = [];
+    const empireByCityName = new Map();
 
     function currentMode() {
         if (langState.orig) return 'orig';
         if (langState.zh && langState.en) return 'both';
         if (langState.zh) return 'zh';
         return 'en';
+    }
+
+    // 原文为西夏文（Tangut 区段）→ 竖排；其他原文横向。
+    // 中文回退、纯中文模式也按纯中文竖排。
+    function isTangut(text) {
+        return /[\u{17000}-\u{187FF}]/u.test(text || '');
+    }
+
+    function isHanOnly(text) {
+        return !!text && /^[\p{Script=Han}\u3000-\u303F\uFF00-\uFFEF\s]+$/u.test(text);
     }
 
     function syncButtons() {
@@ -476,6 +637,41 @@
         } else {
             el.hidden = true;
         }
+    }
+
+    function syncLayerButtons() {
+        layerButtons.forEach(function (btn) {
+            const key = btn.dataset.layer;
+            const on = !!layerState[key];
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+    }
+
+    // 按四个开关更新：全画布图片层、84 个城市红点/城市名、12 个帝国元图标、29 个政区名称。
+    // 帝国元开 + 王国元开：11 个首都城市红点被帝国元图标替换，同时隐藏那 11 个城市名；
+    // 只开帝国元：显示 12 个帝国元图标（其中 11 个仍在各自首都城市的坐标），不显示 84 个红点。
+    function applyLayerState() {
+        if (layerState.empire) { if (!map.hasLayer(districtOverlay)) map.addLayer(districtOverlay); }
+        else if (map.hasLayer(districtOverlay)) map.removeLayer(districtOverlay);
+        if (layerState.sea) { if (!map.hasLayer(waterOverlay)) map.addLayer(waterOverlay); }
+        else if (map.hasLayer(waterOverlay)) map.removeLayer(waterOverlay);
+        if (layerState.land) { if (!map.hasLayer(landOverlay)) map.addLayer(landOverlay); }
+        else if (map.hasLayer(landOverlay)) map.removeLayer(landOverlay);
+
+        labelItems.forEach(function (item) {
+            const replaced = layerState.empire && empireByCityName.has(item.city.name);
+            const showCity = layerState.kingdom && !replaced;
+            item.dotMarker.getElement().style.display = showCity ? '' : 'none';
+            item.el.style.display = showCity ? '' : 'none';
+        });
+        empireItems.forEach(function (e) {
+            e.marker.getElement().style.display = layerState.empire ? '' : 'none';
+        });
+        regionItems.forEach(function (r) {
+            r.marker.getElement().style.display = layerState.empire ? '' : 'none';
+        });
+        syncLayerButtons();
     }
 
     function makeLabelIcon() {
@@ -521,6 +717,8 @@
             const city = Object.assign({}, c, { px: px, py: py, lat: lat });
             city.x = px;
             city.y = py;
+            cityByName.set(city.name, city);
+            cityEnglishByZh.set(city.name, c.name_en || '');
 
             // 红点：每个城市一个独立的 Leaflet marker / <img class="city-dot">，
             // 图标中心（32×32 图标的中心）对准该城市的 (x, lat)。
@@ -558,6 +756,175 @@
         });
     }
 
+
+    // ============================================================
+    // 原 bana3：政区名称 + 帝国元图标（已整合在 locationsbana-cities.json 中）
+    // ============================================================
+    // 用户确认的 11 个帝国元首都对应（图标显示在对应城市红点的位置，替换红点）。
+    const EMPIRE_CAPITAL_BY_NAME = {
+        '西景': '泖支於',
+        '合扎儿': '高州',
+        '伊奥那尼亚': '坎斯坦穆',
+        '伊拉修莱德': '伊拉修莱德',
+        '艾特拉塔': '奥雷帕提亚',
+        '卡哈扎塔': '阿格拉巴德',
+        '任那': '摄崎',
+        '室利刹陀罗': '俱苏摩补罗',
+        '伊萨赫尔': '帕尔萨那',
+        '马奇比亚露塔': '刻耶哈卡',
+        '尤伊': '萨塔瓦尔塔'
+    };
+    // 匈奴是特殊的：它没有对应的新城市红点，放在摄崎东面的大海海面上。
+    // PSD 像素坐标 (3050, 690) 位于摄崎 (2778, 754) 正东的海域；转成 Leaflet lat：IMG_H - 690。
+    const EMPIRE_SEA_SPECIAL = { '匈奴': { lng: 3050, py: 690 } };
+    const EMPIRE_ICON_SIZE = 64;
+    const EMPIRE_ICON_HALF = EMPIRE_ICON_SIZE / 2;
+
+    // 旧 JSON 里的资源路径是 https://data.seicing.com/seicingdepot/essay/... 和 https://seicing.com/html/...；fetch 回来不会经过站点模板替换，
+    // 所以这里用 HTML 中同名字面量（构建时会被替换）作为基址，运行时再替换。
+    const LEGACY_BASE_ESSAY = 'https://data.seicing.com/seicingdepot/essay/';
+    const LEGACY_BASE_HTML = 'https://seicing.com/html/';
+
+    function escapeAttr(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+            .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function resolveLegacyUrl(url) {
+        return String(url || '')
+            .replace(/^\https://seicing.com/res\/essay\//, LEGACY_BASE_ESSAY)
+            .replace(/^\https://seicing.com/html\//, LEGACY_BASE_HTML);
+    }
+
+    function makeRegionIcon() {
+        return L.divIcon({
+            className: 'region-label-icon',
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
+            html: '<div class="city-anchor"><div class="region-label"></div></div>'
+        });
+    }
+
+    function makeEmpireIcon(p, empireName) {
+        const href = resolveLegacyUrl(p.url || '');
+        const src = resolveLegacyUrl(p.icon || '');
+        const title = '帝国元 ' + empireName;
+        return L.divIcon({
+            className: 'empire-marker-icon',
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
+            html: '<div class="city-anchor"><a class="empire-link" href="' + escapeAttr(href) +
+                '" title="' + escapeAttr(title) + '" aria-label="' + escapeAttr(title) +
+                '"><img class="empire-icon" src="' + escapeAttr(src) + '" alt="" draggable="false"></a></div>'
+        });
+    }
+
+    function buildLegacyLayers(list) {
+        if (!Array.isArray(list)) return;
+
+        // 1) 政区名称：沿用原 bana3 的文字位置与角度，跳过内容为空白的测试点。
+        list.forEach(function (p) {
+            if (!p || p.type !== 'text') return;
+            const zh = (p.text || '').trim();
+            if (!zh) return;
+            const marker = L.marker([Number(p.y), Number(p.x)], {
+                icon: makeRegionIcon(),
+                pane: 'regionLabels',
+                interactive: false,
+                keyboard: false
+            }).addTo(map);
+            const el = marker.getElement().querySelector('.region-label');
+            el.style.setProperty('--region-angle', (Number(p.angle) || 0) + 'deg');
+            el.setAttribute('data-region-name', zh);
+            regionItems.push({ data: p, marker: marker, el: el, nameEn: cityEnglishByZh.get(zh) || '' });
+        });
+
+        // 2) 帝国元图标：11 个替换对应首都红点（链接到原帝国元页面），匈奴放在东海。
+        list.forEach(function (p) {
+            if (!p || !p.name || p.name.indexOf('帝国元') !== 0) return;
+            const empireName = p.name.replace(/^帝国元\s*/, '').trim();
+            let lat = null, lng = null, targetCity = null;
+            if (EMPIRE_CAPITAL_BY_NAME[empireName]) {
+                targetCity = cityByName.get(EMPIRE_CAPITAL_BY_NAME[empireName]) || null;
+                if (!targetCity) {
+                    console.warn('帝国元找不到对应的城市：', empireName, EMPIRE_CAPITAL_BY_NAME[empireName]);
+                    return;
+                }
+                lng = targetCity.px;
+                lat = targetCity.lat;
+            } else if (EMPIRE_SEA_SPECIAL[empireName]) {
+                const sea = EMPIRE_SEA_SPECIAL[empireName];
+                lng = sea.lng;
+                lat = IMG_H - sea.py;
+            } else {
+                console.warn('帝国元没有配置显示位置：', empireName);
+                return;
+            }
+
+            const marker = L.marker([lat, lng], {
+                icon: makeEmpireIcon(p, empireName),
+                interactive: true,
+                keyboard: true
+            }).addTo(map);
+            const el = marker.getElement();
+            el.setAttribute('data-empire-name', empireName);
+            if (targetCity) el.setAttribute('data-empire-city', targetCity.name);
+            if (empireName === '匈奴') el.setAttribute('data-empire-sea', 'east-of-sekki');
+            const link = el.querySelector('.empire-link');
+            const img = el.querySelector('.empire-icon');
+            img.addEventListener('error', function () {
+                mapAssetError = img.getAttribute('src') || '';
+                console.error('帝国元图标加载失败：', mapAssetError, p.name);
+                showStatus('帝国元图标加载失败：' + mapAssetError);
+            });
+
+            const record = { data: p, name: empireName, marker: marker, el: el, link: link, img: img, city: targetCity };
+            empireItems.push(record);
+            if (targetCity) empireByCityName.set(targetCity.name, record);
+        });
+
+        applyLayerState();
+    }
+
+    // 原 bana3 政区名称的文字（中文/英文/原文）与竖排规则。
+    function setRegionLabelContent(region, mode) {
+        const p = region.data;
+        const el = region.el;
+        const zh = (p.text || '').trim();
+        const nameEn = region.nameEn || '';
+        el.textContent = '';
+        el.className = 'region-label mode-' + mode;
+        let vertical = false;
+
+        function addSpan(cls, text) {
+            if (text === undefined || text === null || text === '') return;
+            const s = document.createElement('span');
+            s.className = cls;
+            s.textContent = text;
+            el.appendChild(s);
+        }
+
+        if (mode === 'orig') {
+            const origText = p.texten || zh;
+            addSpan('region-orig', origText);
+            vertical = isTangut(origText) || isHanOnly(origText);
+        } else if (mode === 'zh') {
+            addSpan('region-zh', zh);
+            vertical = isHanOnly(zh);
+        } else if (mode === 'en') {
+            // 原政区数据没有英文名时回退中文（与城市名的英文回退思路一致）
+            addSpan('region-en', nameEn || zh);
+            vertical = false;
+        } else {
+            // 中文+英文：两行横向。没有英文名的旧政区只显示中文。
+            addSpan('region-zh', zh);
+            if (nameEn) addSpan('region-en', nameEn);
+            vertical = false;
+        }
+        if (vertical) el.classList.add('vertical');
+    }
+
     // ----- 文字内容 -----
     function setLabelContent(item, mode) {
         const c = item.city;
@@ -565,14 +932,6 @@
         el.textContent = '';
         el.className = 'city-label mode-' + mode;
 
-        // 原文为西夏文（Tangut 区段）→ 竖排；其它原文横向。
-        // 没有 name_orig 时的中文回退、以及“纯中文”模式也按竖排。
-        function isTangut(text) {
-            return /[\u{17000}-\u{187FF}]/u.test(text || '');
-        }
-        function isHanOnly(text) {
-            return !!text && /^[\p{Script=Han}\u3000-\u303F\uFF00-\uFFEF\s]+$/u.test(text);
-        }
         let vertical = false;
 
         function addSpan(cls, text) {
@@ -655,13 +1014,22 @@
     function placeLabels() {
         if (!labelItems.length) return;
 
-        // 把每个城市红点当作障碍（其 32×32 方框）
+        // 把每个城市红点当作障碍；帝国元开启时，11 个被替换的首都按 64×64 图标作为障碍。
+        // 匈奴的海面图标同样作为障碍，避免城市名压到它。
         const dotRects = cityList.map(function (c) {
+            const half = (layerState.empire && empireByCityName.has(c.name)) ? EMPIRE_ICON_HALF : DOT_HALF;
             return {
-                left: c.x - DOT_HALF, top: c.y - DOT_HALF,
-                right: c.x + DOT_HALF, bottom: c.y + DOT_HALF
+                left: c.x - half, top: c.y - half,
+                right: c.x + half, bottom: c.y + half
             };
         });
+        if (layerState.empire && EMPIRE_SEA_SPECIAL['匈奴']) {
+            const sea = EMPIRE_SEA_SPECIAL['匈奴'];
+            dotRects.push({
+                left: sea.lng - EMPIRE_ICON_HALF, top: sea.py - EMPIRE_ICON_HALF,
+                right: sea.lng + EMPIRE_ICON_HALF, bottom: sea.py + EMPIRE_ICON_HALF
+            });
+        }
 
         // 先排邻点较多、位置更拥挤的，让它们优先选位置
         const order = labelItems.slice().sort(function (a, b) {
@@ -727,6 +1095,7 @@
     function refreshLabels() {
         const mode = currentMode();
         labelItems.forEach(function (item) { setLabelContent(item, mode); });
+        regionItems.forEach(function (region) { setRegionLabelContent(region, mode); });
         placeLabels();
         // 字体可能尚未加载完成，加载后重新量一次宽度
         requestAnimationFrame(placeLabels);
@@ -754,6 +1123,17 @@
         });
     });
 
+    // ----- 四个图层开关 -----
+    layerButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const key = btn.dataset.layer;
+            if (!(key in layerState)) return;
+            layerState[key] = !layerState[key];
+            applyLayerState();
+            refreshLabels();
+        });
+    });
+
     // 字体加载完成后重新排一次字
     if (document.fonts && document.fonts.addEventListener) {
         document.fonts.addEventListener('loadingdone', function () {
@@ -762,9 +1142,11 @@
     }
 
     syncButtons();
+    applyLayerState();
 
     // ============================
-    // 读取 PSD 导出的城市 JSON
+    // 读取整合后的 locationsbana-cities.json：84 个城市 + 帝国元图标 + 政区名称
+    // （原 bana3 的 locationsbana.json 内容已合并进来，不再单独 fetch。）
     // ============================
     fetch(DATA_URL)
         .then(function (r) {
@@ -772,14 +1154,19 @@
             return r.json();
         })
         .then(function (list) {
-            if (!Array.isArray(list)) throw new Error('城市数据格式不正确');
-            buildCityLayers(list);
+            if (!Array.isArray(list)) throw new Error('地图数据格式不正确');
+            // 城市条目带 dot_file；其余为原 bana3 的帝国元图标 / 政区 / 测试条目。
+            const cityItems = list.filter(function (item) { return item && item.dot_file; });
+            const legacyItems = list.filter(function (item) { return !(item && item.dot_file); });
+            buildCityLayers(cityItems);
+            buildLegacyLayers(legacyItems);
             if (!mapAssetError) showStatus('');
+            applyLayerState();
             refreshLabels();
         })
         .catch(function (err) {
-            console.error('城市数据加载失败', err);
-            showStatus('城市数据加载失败：' + DATA_URL + (mapAssetError ? '；图片加载失败：' + mapAssetError : ''));
+            console.error('地图数据加载失败', err);
+            showStatus('地图数据加载失败：' + DATA_URL + (mapAssetError ? '；图片加载失败：' + mapAssetError : ''));
         });
 
     // ============================
