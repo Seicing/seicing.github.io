@@ -8,7 +8,7 @@
     <script language="javascript" src="https://seicing.com/js/defaultall2.js"></script>
     <script language="javascript" src="https://seicing.com/js/sheetcore.js"></script>
     <link href="https://seicing.com/css/style_lavivagnarlarge2.css" rel="stylesheet" type="text/css" media="screen" /> 
-<title data-pagefind-meta="title">乌尔斯 · 城市地名</title>
+<title data-pagefind-meta="title">乌尔斯</title>
 <link href="https://seicing.com/css/table.css" rel="stylesheet" type="text/css" media="screen" />
 <link href="https://seicing.com/css/leaflet.css" rel="stylesheet" type="text/css" media="screen" />
 <script type="text/javascript" src="https://seicing.com/js/jquery-3.1.1.min.js"> </script>
@@ -245,6 +245,17 @@
         font-size: 38px;
     }
 
+    /* 纯中文、或西夏文原文：竖排（从上到下，字头朝上） */
+    .city-label.vertical {
+        gap: 0;
+    }
+
+    .city-label.vertical span {
+        writing-mode: vertical-rl;
+        -webkit-writing-mode: vertical-rl;
+        text-orientation: upright;
+    }
+
     .leaflet-control-history a,
     .leaflet-bar a {
         text-decoration: none;
@@ -338,13 +349,48 @@
 
     map.setView([0, 0], 0, { animate: false });
 
+    // ============================================================
+    // 图片位置（可自定义）
+    // ------------------------------------------------------------
+    // base：服务器上已有的底图。
+    // land / water：新版 PSD 导出的两张全画布透明 PNG（陆路、水路）。
+    // dotsDir：84 个城市的独立红点 PNG 所在目录（每个城市一张 32×32 图，
+    //          文件名由 JSON 的 dot_file 给出，例如 043_千叶.png）。
+    // 想换上传位置时只改下面这四个值；可以写 https://seicing.com/res/... 模板路径、
+    // 相对本页面的路径，或完整 https:// 地址；dotsDir 末尾保留斜杠。
+    // 注意：如果你的站点生成器会替换 https://seicing.com/res/...，保持这个写法即可。
+    // ============================================================
+    const MAP_IMAGES = {
+        base:  'https://data.seicing.com/seicingdepot/essay/补充/纯粹地图巴那.jpg',
+        land:  'https://data.seicing.com/seicingdepot/essay/补充/bana-map-land-routes.png',
+        water: 'https://data.seicing.com/seicingdepot/essay/补充/bana-map-water-routes.png',
+        dotsDir: 'https://data.seicing.com/seicingdepot/essay/补充/bana-map-dots/'
+    };
+    let mapAssetError = '';
+
     // ============================
-    // 底图：与 PSD 同一坐标系（CRS.Simple，zoom 0 时 1 像素 = 1 地图单位）
+    // 三张全画布图叠加：底图 → 水路 → 陆路
+    // 红点不在这里叠加：下面由 JSON 逐城创建 84 个独立 marker（每个城市一个 DOM/图片）。
+    // （CRS.Simple，zoom 0 时 1 像素 = 1 地图单位）
     // ============================
-    const baseMap = L.imageOverlay(
-        'https://data.seicing.com/seicingdepot/essay/补充/纯粹地图巴那.jpg',
-        bounds
-    ).addTo(map);
+    const baseMap = L.imageOverlay(MAP_IMAGES.base, bounds, {
+        zIndex: 10, className: 'map-layer map-layer-base'
+    }).addTo(map);
+    const waterOverlay = L.imageOverlay(MAP_IMAGES.water, bounds, {
+        zIndex: 20, className: 'map-layer map-layer-water'
+    }).addTo(map);
+    const landOverlay = L.imageOverlay(MAP_IMAGES.land, bounds, {
+        zIndex: 30, className: 'map-layer map-layer-land'
+    }).addTo(map);
+
+    // 图片加载失败时提示（一般是路径改错了）
+    [['base', baseMap], ['water', waterOverlay], ['land', landOverlay]].forEach(function (pair) {
+        pair[1].on('error', function () {
+            mapAssetError = MAP_IMAGES[pair[0]];
+            console.error('地图图片加载失败：', mapAssetError);
+            showStatus('地图图片加载失败：' + mapAssetError);
+        });
+    });
 
     baseMap.once("load", () => {
         map.fitBounds(bounds, { animate: false });
@@ -392,8 +438,7 @@
     // ============================
     const DATA_URL = 'https://seicing.com/js/locationsbana-cities.json';
 
-    // 直接从 大地图地名.psd 的圆点图层导出的 32×32 图标（所有圆点图层像素相同）
-    const DOT_ICON = 'data:image/png;base64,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';
+    // 红点不再是整幅合成图：每个城市用 JSON 里的 dot_file 独立建一个 marker。
 
     // 文字单独放在一个 pane 中，保证所有文字都在所有红点之上
     map.createPane('cityLabels');
@@ -433,21 +478,34 @@
         }
     }
 
-    function makeDotIcon() {
-        return L.divIcon({
-            className: 'city-marker-icon',
-            iconSize: [0, 0],
-            iconAnchor: [0, 0],
-            html: '<div class="city-anchor"><img class="city-dot" src="' + DOT_ICON + '" alt="" draggable="false"></div>'
-        });
-    }
-
     function makeLabelIcon() {
         return L.divIcon({
             className: 'city-label-icon',
             iconSize: [0, 0],
             iconAnchor: [0, 0],
             html: '<div class="city-anchor"><div class="city-label"></div></div>'
+        });
+    }
+
+    // ----- 84 个独立红点 -----
+    // JSON 的 dot_file 是红点 PNG 的文件名；目录由 MAP_IMAGES.dotsDir 指定。
+    function dotFileFor(c) {
+        if (c.dot_file) return c.dot_file;
+        return String(c.psd_layer_id).padStart(3, '0') + '_' + c.name + '.png';
+    }
+
+    function dotUrlFor(c) {
+        let dir = MAP_IMAGES.dotsDir || '';
+        if (dir && dir.charAt(dir.length - 1) !== '/') dir += '/';
+        return encodeURI(dir + dotFileFor(c));
+    }
+
+    function makeDotIcon(c) {
+        return L.divIcon({
+            className: 'city-marker-icon',
+            iconSize: [0, 0],
+            iconAnchor: [0, 0],
+            html: '<div class="city-anchor"><img class="city-dot" src="' + dotUrlFor(c) + '" alt="" draggable="false"></div>'
         });
     }
 
@@ -464,12 +522,25 @@
             city.x = px;
             city.y = py;
 
-            // 红点：32px 图标的中心对准地图点 (x, lat)
+            // 红点：每个城市一个独立的 Leaflet marker / <img class="city-dot">，
+            // 图标中心（32×32 图标的中心）对准该城市的 (x, lat)。
+            // 84 个红点各是独立 DOM 元素，可单独响应/替换/加事件。
             const dotMarker = L.marker([lat, px], {
-                icon: makeDotIcon(),
+                icon: makeDotIcon(c),
                 interactive: false,
                 keyboard: false
             }).addTo(map);
+            const dotEl = dotMarker.getElement();
+            const dotImg = dotEl.querySelector('.city-dot');
+            dotEl.setAttribute('data-city-id', String(c.psd_layer_id));
+            dotEl.setAttribute('data-city-name', c.name);
+            dotEl.setAttribute('data-city-layer', c.layer_name || c.name);
+            dotEl.setAttribute('data-dot-file', dotFileFor(c));
+            dotImg.addEventListener('error', function () {
+                mapAssetError = dotUrlFor(c);
+                console.error('红点图片加载失败：', mapAssetError, c.name);
+                showStatus('红点图片加载失败：' + mapAssetError);
+            });
 
             // 地名：文字盒由 placeLabels() 在红点周围自动选择不遮挡的位置
             const labelMarker = L.marker([lat, px], {
@@ -480,7 +551,7 @@
             }).addTo(map);
 
             const el = labelMarker.getElement().querySelector('.city-label');
-            const item = { city: city, el: el, marker: labelMarker, dotMarker: dotMarker, dx: 0, dy: 0 };
+            const item = { city: city, el: el, marker: labelMarker, dotMarker: dotMarker, dotImg: dotImg, dx: 0, dy: 0 };
             labelItems.push(item);
             cityList.push(city);
             el.setAttribute('data-city-layer', c.layer_name || c.name);
@@ -494,6 +565,16 @@
         el.textContent = '';
         el.className = 'city-label mode-' + mode;
 
+        // 原文为西夏文（Tangut 区段）→ 竖排；其它原文横向。
+        // 没有 name_orig 时的中文回退、以及“纯中文”模式也按竖排。
+        function isTangut(text) {
+            return /[\u{17000}-\u{187FF}]/u.test(text || '');
+        }
+        function isHanOnly(text) {
+            return !!text && /^[\p{Script=Han}\u3000-\u303F\uFF00-\uFFEF\s]+$/u.test(text);
+        }
+        let vertical = false;
+
         function addSpan(cls, text) {
             if (text === undefined || text === null || text === '') return;
             const s = document.createElement('span');
@@ -503,12 +584,18 @@
         }
 
         if (mode === 'orig') {
-            // 没有独立 name_orig 的少数新城，沿用旧页面的回退方式：显示中文名
-            addSpan('name-orig', c.name_orig || c.name);
+            // 没有独立 name_orig 的条目，沿用旧页面的回退方式：显示中文名
+            const origText = c.name_orig || c.name;
+            addSpan('name-orig', origText);
+            // 西夏文竖排；中文回退也按纯中文竖排；其余原文横向
+            vertical = isTangut(origText) || isHanOnly(origText);
         } else {
             if (langState.zh) addSpan('name-zh', c.name);
             if (langState.en) addSpan('name-en', c.name_en);
+            // 只有“纯中文”（只开中文）竖排；中文+英文、纯英文保持横向
+            vertical = (mode === 'zh' && isHanOnly(c.name));
         }
+        if (vertical) el.classList.add('vertical');
     }
 
     // ----- 自动排字：在红点附近挑选不与其它字/红点重叠的位置 -----
@@ -526,22 +613,43 @@
 
     function candidatePositions(w, h) {
         const g = LABEL_GAP, hd = DOT_HALF;
-        return [
-            { dx: hd + g, dy: -h / 2 },              // 右
-            { dx: -hd - g - w, dy: -h / 2 },         // 左
-            { dx: -w / 2, dy: -hd - g - h },         // 上
-            { dx: -w / 2, dy: hd + g },              // 下
-            { dx: hd + g, dy: -h + 6 },              // 右，偏上
-            { dx: hd + g, dy: -6 },                  // 右，偏下
-            { dx: -hd - g - w, dy: -h + 6 },         // 左，偏上
-            { dx: -hd - g - w, dy: -6 },             // 左，偏下
-            { dx: hd + g, dy: -hd - g - h },         // 右上
-            { dx: hd + g, dy: hd + g },              // 右下
-            { dx: -hd - g - w, dy: -hd - g - h },    // 左上
-            { dx: -hd - g - w, dy: hd + g },         // 左下
-            { dx: hd + 4, dy: -h / 2 },              // 右（紧贴）
-            { dx: -hd - 4 - w, dy: -h / 2 }          // 左（紧贴）
-        ];
+        const list = [];
+        function add(dx, dy, cost) { list.push({ dx: dx, dy: dy, cost: cost }); }
+
+        // 结构化候选：右、左、上、下优先；再尝试不同间距、错开对齐和四角
+        const gaps = [g, g + 6, g + 14, g + 24];
+        for (let gi = 0; gi < gaps.length; gi++) {
+            const gg = gaps[gi], extra = gi * 5;
+            add(hd + gg, -h / 2, 0 + extra);             // 右中
+            add(-hd - gg - w, -h / 2, 1 + extra);        // 左中
+            add(-w / 2, -hd - gg - h, 2 + extra);        // 上中
+            add(-w / 2, hd + gg, 3 + extra);             // 下中
+            add(hd + gg, -h + 8, 4 + extra);             // 右，贴上
+            add(hd + gg, -8, 5 + extra);                 // 右，贴下
+            add(-hd - gg - w, -h + 8, 5 + extra);
+            add(-hd - gg - w, -8, 6 + extra);
+            add(hd + gg, -hd - gg - h, 6 + extra);       // 右上
+            add(hd + gg, hd + gg, 7 + extra);            // 右下
+            add(-hd - gg - w, -hd - gg - h, 7 + extra);
+            add(-hd - gg - w, hd + gg, 8 + extra);
+        }
+
+        // 兜底：红点四周细网格（6px）。结构化候选都冲突时，才会用到。
+        // cost 40+，保证优先使用上面的自然位置；网格点按离红点越近越优先。
+        const step = 6, reach = 120;
+        const hdSafe = hd + DOT_CLEARANCE;
+        for (let dy = Math.ceil((-h - hd - reach) / step) * step; dy <= hd + reach; dy += step) {
+            for (let dx = Math.ceil((-w - hd - reach) / step) * step; dx <= hd + reach; dx += step) {
+                const left = dx, right = dx + w, top = dy, bottom = dy + h;
+                // 不覆盖自己的红点
+                if (left < hdSafe && right > -hdSafe && top < hdSafe && bottom > -hdSafe) continue;
+                const nx = Math.max(left, Math.min(0, right));
+                const ny = Math.max(top, Math.min(0, bottom));
+                add(dx, dy, 40 + Math.hypot(nx, ny) * 0.6);
+            }
+        }
+        list.sort(function (a, b) { return a.cost - b.cost; });
+        return list;
     }
 
     function placeLabels() {
@@ -573,35 +681,37 @@
             const cy = item.city.y;
             const cands = candidatePositions(w, h);
             let best = null;
-            let bestScore = Infinity;
+            let bestPenalty = Infinity;
 
+            // 候选已按偏好（cost）排序：第一个完全不冲突的就是最好的位置。
             for (let i = 0; i < cands.length; i++) {
                 const left = Math.round(cx + cands[i].dx);
                 const top = Math.round(cy + cands[i].dy);
                 const rect = { left: left, top: top, right: left + w, bottom: top + h };
 
-                let score = 0;
+                let penalty = 0;
                 // 文字与文字
                 for (let p = 0; p < placed.length; p++) {
-                    score += collisionArea(rect, placed[p], LABEL_CLEARANCE) * 8;
+                    penalty += collisionArea(rect, placed[p], LABEL_CLEARANCE) * 8;
                 }
                 // 文字与红点
                 for (let d = 0; d < dotRects.length; d++) {
-                    score += collisionArea(rect, dotRects[d], DOT_CLEARANCE) * 12;
+                    penalty += collisionArea(rect, dotRects[d], DOT_CLEARANCE) * 12;
                 }
                 // 超出画布
                 const over = Math.max(0, CANVAS_MARGIN - rect.left) + Math.max(0, rect.right - (IMG_W - CANVAS_MARGIN))
                     + Math.max(0, CANVAS_MARGIN - rect.top) + Math.max(0, rect.bottom - (IMG_H - CANVAS_MARGIN));
-                score += over * 100000;
+                penalty += over * 100000;
 
-                // 同等条件下优先靠前的候选（右、左、上、下…）
-                score += i * 0.001;
-
-                if (score < bestScore) {
-                    bestScore = score;
+                if (penalty === 0) {
+                    best = { rect: rect, dx: left - cx, dy: top - cy };
+                    bestPenalty = 0;
+                    break;
+                }
+                if (penalty < bestPenalty) {
+                    bestPenalty = penalty;
                     best = { rect: rect, dx: left - cx, dy: top - cy };
                 }
-                if (score === 0) break; // 第一个完全不冲突的位置
             }
 
             if (!best) return;
@@ -664,12 +774,12 @@
         .then(function (list) {
             if (!Array.isArray(list)) throw new Error('城市数据格式不正确');
             buildCityLayers(list);
-            showStatus('');
+            if (!mapAssetError) showStatus('');
             refreshLabels();
         })
         .catch(function (err) {
             console.error('城市数据加载失败', err);
-            showStatus('城市数据加载失败：' + DATA_URL);
+            showStatus('城市数据加载失败：' + DATA_URL + (mapAssetError ? '；图片加载失败：' + mapAssetError : ''));
         });
 
     // ============================
