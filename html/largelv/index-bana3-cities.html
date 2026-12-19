@@ -259,29 +259,6 @@
         font-size: 38px;
     }
 
-    /* 帝国元开启时追加的帝国元名字：暖金色，与白色王国元城市名区分；字号跟随城市名 */
-    .city-label .empire-name-zh,
-    .city-label .empire-name-orig {
-        font-size: 38px;
-        color: #ffd98c;
-    }
-
-    .city-label .empire-name-en {
-        font-size: 24px;
-        font-weight: 700;
-        letter-spacing: 0.015em;
-        color: #ffd98c;
-    }
-
-    .city-label.mode-en .empire-name-en {
-        font-size: 38px;
-    }
-
-    .city-label.with-empire-name .empire-name-zh,
-    .city-label.with-empire-name .empire-name-orig {
-        margin-top: 1px;
-    }
-
     /* 纯中文、或西夏文原文：竖排（从上到下，字头朝上） */
     .city-label.vertical {
         gap: 0;
@@ -672,8 +649,8 @@
     }
 
     // 按四个开关更新：全画布图片层、84 个城市红点/城市名、12 个帝国元图标、14 个国名。
-    // 帝国元开 + 王国元开：11 个首都城市红点被帝国元图标替换，但保留原王国元城市名，
-    // 并在城市名下方追加一个金色的帝国元名字（中文+英文，随语言开关变化）；
+    // 帝国元开 + 王国元开：11 个首都城市红点被帝国元图标替换，但保留原王国元城市名；
+    // 帝国元名字只由原 bana3 的国名（大号金色标签）显示，不再往城市名里追加小号帝国元名字。
     // 只开帝国元：显示 12 个帝国元图标（其中 11 个仍在各自首都城市的坐标），不显示 84 个红点。
     function applyLayerState() {
         if (layerState.empire) { if (!map.hasLayer(districtOverlay)) map.addLayer(districtOverlay); }
@@ -918,11 +895,6 @@
             if (targetCity) empireByCityName.set(targetCity.name, record);
         });
 
-        // 把对应的帝国元记录挂到 11 个首都城市的标签项上，供城市名后面追加“帝国元名字”。
-        labelItems.forEach(function (item) {
-            item.empire = empireByCityName.get(item.city.name) || null;
-        });
-
         applyLayerState();
     }
 
@@ -994,23 +966,6 @@
             if (langState.en) addSpan('name-en', c.name_en);
             // 只有“纯中文”（只开中文）竖排；中文+英文、纯英文保持横向
             vertical = (mode === 'zh' && isHanOnly(c.name));
-        }
-
-        // 帝国元开启时：王国元城市名照常保留，再追加一个额外的帝国元名字（金色）。
-        // 语言跟随同一套规则：中文 / 英文 / 中文+英文 / 原文。
-        if (layerState.empire && item.empire) {
-            const emp = item.empire;
-            const empZh = emp.name || '';
-            const empEn = emp.data.name_en || '';
-            const empOrig = emp.data.name_orig || emp.name_orig || empZh;
-            el.classList.add('with-empire-name');
-            if (mode === 'orig') {
-                const empParts = String(empOrig).split(/<br\s*\/?>/gi);
-                empParts.forEach(function (part) { addSpan('empire-name-orig', part); });
-            } else {
-                if (langState.zh) addSpan('empire-name-zh', empZh);
-                if (langState.en) addSpan('empire-name-en', empEn);
-            }
         }
 
         if (vertical) el.classList.add('vertical');
