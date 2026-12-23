@@ -306,14 +306,6 @@
         </td>
     </tr>
     <tr>
-        <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/crucible/boons/给养.png" width="48px"></td>
-        <td>给养</td>
-        <td>
-            Lv1：所有单位每分钟永久恢复 45 的生命值<br>
-            Lv2：所有单位每分钟永久恢复 45 生命值，每收集一件圣物额外恢复 15 生命值<br>
-        </td>
-    </tr>
-    <tr>
         <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/crucible/boons/神圣重击.png" width="48px"></td>
         <td>神圣重击</td>
         <td>
@@ -323,6 +315,18 @@
             同一个单位可以多次命中，每次闪电都会造成1000攻城伤害<br>
             炼狱合作模式最多生命值的单位是炼狱级的多头喷火器，生命值高达28000，收集12个圣物全部命中它可以直接秒杀<br>
             大部分炼狱合作模式的BOSS生命值在2万上下，秒杀他们只需要8个圣物<br>
+            仅计算自己拥有的圣物，队友修道院里的圣物是不计算的，取得增益后和队友进行交流是最稳妥的做法<br>
+            存放到特殊圣物容纳建筑(中国宝塔、神罗的防御设施)会正常计算圣物的数量，但是存放到圣物推车里不会计算圣物的数量，顺便一提，圣物推车爆炸时里面的圣物会全部消失，请确保用僧侣拿走后再让它消失<br>
+        </td>
+    </tr>
+    <tr>
+        <td><img src="https://data.seicing.com/seicingdepot/3fatcatpool/aoe4/crucible/boons/给养.png" width="48px"></td>
+        <td>给养</td>
+        <td>
+            Lv1：所有单位每分钟永久恢复 45 的生命值<br>
+            Lv2：所有单位每分钟永久恢复 45 生命值，每收集一件圣物额外恢复 15 生命值<br>
+            <br>
+            圣物作用机制请参考神圣重击<br>
         </td>
     </tr>
     <tr>
@@ -497,6 +501,7 @@
             Lv2：火枪兵获得穿透射击技能，能够击穿多个敌方单位，并且武器射程提升1格<br>
             <br>
             作用于“handcannon”标签，所有文明的火枪兵及其独特版本(包括战国大名火绳枪足轻)都能获得加成<br>
+            攻击时子弹会产生穿刺判定命中多个敌人，每穿过1个敌人减少10%的伤害，因为bug，这个伤害可以作用于友军和自己的单位<br>
             但是，黑骑兵、边境掠夺者和苏丹的精锐箭塔象没有这个标签，它们拥有独特的cavalry_handcannon和elephant_handcannon标签，不会受到火枪巧兵加成<br>
             在大于第2次抽取时出现<br>
             圣殿骑士团、朱子遗训无法抽取<br>
@@ -510,7 +515,8 @@
             Lv2：弩手伤害无视所有护甲，造成 20% 的额外伤害<br>
             <br>
             作用于“crossbowman”标签，所有文明的弩手都受到加成，中国诸葛弩手也有crossbowman标签，也能受到加成<br>
-            实际效果是提供10000点伤害穿透率，飞升版作用域是“weapon_damage_per_unit_type_modifier”，仅作用于附加伤害，不加成基础伤害<br>
+            实际效果是提供10000点护甲穿透，所以无法作用于拥有百分比减伤的boss和攻城器等<br>
+            飞升版作用域是“weapon_damage_per_unit_type_modifier”，仅作用于附加伤害，不加成基础伤害<br>
             在大于第2次抽取时出现<br>
             日本、战国大名、马里无法抽取<br>
         </td>
@@ -565,6 +571,7 @@
             不是针对“cavalry”标签进行作用，而是专门指定unit_knight / unit_horseman / unit_horsearcher / unit_camel / unit_camel_archer /
             unit_firelancer / unit_mehter / unit_monk_3_rus / unit_war_elephant / unit_wynguard_raiders_eng /
             unit_banner_samurai_cavalry这些单位进行降价<br>
+            和黄金妙计进行联动，先减少骑士征兵的资源，然后再转化为黄金资源<br>
         </td>
     </tr>
     <tr>
@@ -671,6 +678,7 @@
             Lv1：获得能力：霸权。当前所有村民永久变为武士，并授予精锐武士升级<br>
             Lv2：获得能力：霸权。当前所有村民永久变为+2护甲的武士，并授予精锐武士升级<br>
             <br>
+            +2护甲的作用仅作用于霸权变成的武士，不会影响出兵建筑<br>
             在大于或等于第2次抽取时出现<br>
         </td>
     </tr>
@@ -802,6 +810,7 @@
             Lv2：立即进入封建时代并获得所有封建时代升级。随后获得足够资源以进入城堡时代。您将无法建造封建时代地标<br>
             <br>
             仅能在黑暗时代状态下被抽取，但是可以在放置封建时代地标地基后抽取，同时获得封建时代地标和封建化提供的资源值<br>
+            中国和朱子遗训无法建造所有的封建时代地标<br>
             黑衣大食王朝、阿尤布、金帐汗国、圣殿骑士团无法抽取<br>
         </td>
     </tr>
