@@ -153,6 +153,10 @@ function AutoTermLink() {
             if (node.nodeType !== Node.ELEMENT_NODE)
                 return;
 
+            // 跳过指定容器：其内部文本不参与自动链接
+            if (node.id === "customers" || node.classList.contains("no-autolink"))
+                return;
+
             const tag = node.tagName.toLowerCase();
 
             if ([
