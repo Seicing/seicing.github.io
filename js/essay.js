@@ -31,6 +31,7 @@ function overstep(a, b) {
     document.getElementById("wenttobutton").style.display = "block";
     document.getElementById("sanbutton").style.display = "block";
     document.getElementById("zibanyabutton").style.display = "block";
+    document.getElementById("starfishbutton").style.display = "block";
     document.getElementById(a).style.display = "none";
     document.getElementById("hajimediv").style.display = "none";
     document.getElementById("hattendiv").style.display = "none";
@@ -40,6 +41,7 @@ function overstep(a, b) {
     document.getElementById("wenttodiv").style.display = "none";
     document.getElementById("sandiv").style.display = "none";
     document.getElementById("zibanyadiv").style.display = "none";
+    document.getElementById("starfishdiv").style.display = "none";
     document.getElementById(b).style.display = "block";
 }
 
@@ -56,6 +58,7 @@ function overstep2(a, b) {
     document.getElementById("wenttobutton2").style.display = "block";
     document.getElementById("sanbutton2").style.display = "block";
     document.getElementById("zibanyabutton2").style.display = "block";
+    document.getElementById("starfishbutton2").style.display = "block";
     document.getElementById(a).style.display = "none";
     document.getElementById("hajimediv2").style.display = "none";
     document.getElementById("hattendiv2").style.display = "none";
@@ -65,6 +68,7 @@ function overstep2(a, b) {
     document.getElementById("wenttodiv2").style.display = "none";
     document.getElementById("sandiv2").style.display = "none";
     document.getElementById("zibanyadiv2").style.display = "none";
+    document.getElementById("starfishdiv2").style.display = "none";
     document.getElementById(b).style.display = "block";
 }
 
